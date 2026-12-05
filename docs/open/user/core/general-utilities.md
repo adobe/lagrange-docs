@@ -402,7 +402,7 @@ over a raw pointer, while tracking the actual owner object via a different `std:
 [span]: ../../{{ dox_folder }}/group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26
 [shared-span]: ../../{{ dox_folder }}/classlagrange_1_1_shared_span.html
 
-[range]: ../../{{ dox_folder }}/group__group-utils-misc.html#ga68084717e646e9a6073e533d0b83a2b7
+[range]: ../../{{ dox_folder }}/namespacelagrange.html#a41568d17fc48cea4a31db0e40cd93cf8
 [spdlog]: https://github.com/gabime/spdlog
 [CLI11]: https://github.com/CLIUtils/CLI11
 [chrono]: https://en.cppreference.com/w/cpp/chrono

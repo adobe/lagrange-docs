@@ -827,15 +827,13 @@ auto distortion_id = lagrange::compute_uv_distortion(mesh, options);
     See also `disconnect_uv_charts()`, `unflip_uv_charts()`, `compute_uv_orientation()`, and
     `uv_mesh_view()` / `uv_mesh_ref()` for extracting the UV layout as a standalone mesh.
 
-## References
-
-\bibliography{docs/open/user/core/mesh-utilities.bib}{true}
+\pagebibliography
 
 [attr-utils]: ../../{{ dox_folder }}/group__group-surfacemesh-attr-utils.html
 [mesh-utils]: ../../{{ dox_folder }}/group__group-surfacemesh-utils.html
 [compute-components]: ../../{{ dox_folder }}/group__group-surfacemesh-utils.html#gafedc8c0d66af62d6f3d540465c0018c6
 [combine-meshes]: ../../{{ dox_folder }}/group__group-surfacemesh-utils.html#ga363707c2e65474638292c738c072868c
 [compute-vertex-valence]: ../../{{ dox_folder }}/group__group-surfacemesh-utils.html#ga6a2a7d7f5165ef7f5433ef67efad4306
-[compute-vertex-vertex-adjacency]: ../../{{ dox_folder }}/group__group-surfacemesh-utils.html#ga203af050581e879b52d339558b788a08
+[compute-vertex-vertex-adjacency]: ../../{{ dox_folder }}/group__group-surfacemesh-utils.html#ga0c89ec682fb87c8939f7b4ae0724f181
 [compute-facet-facet-adjacency]: ../../{{ dox_folder }}/group__group-surfacemesh-utils.html
 [extract-boundary-loops]: ../../{{ dox_folder }}/group__group-surfacemesh-utils.html#gab32ca760af612ea529943197c79f719b

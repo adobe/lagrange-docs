@@ -58,7 +58,7 @@ automatically downloaded by our CMake system depending on which Lagrange module 
 | [span-lite](https://github.com/martinmoene/span-lite)                                          | Boost                             | Core                                                  |
 | [spdlog](https://github.com/gabime/spdlog)                                                     | MIT                               | Core, Unit Tests (Core)                               |
 | [spectra](https://github.com/yixuan/spectra)                                                   | MPL2                              | Solver                                                |
-| [stb](https://github.com/nothings/stb)                                                         | Public domain                     | Image_IO, UI, Unit Tests (IO)                         |
+| [stb](https://github.com/nothings/stb)                                                         | Public domain                     | IO, Image_IO, UI, Unit Tests (IO)                     |
 | [tinygltf](https://github.com/syoyo/tinygltf)                                                  | MIT                               | IO                                                    |
 | [tinyobjloader](https://github.com/tinyobjloader/tinyobjloader)                                | MIT                               | IO                                                    |
 | [ufbx](https://github.com/ufbx/ufbx)                                                           | MIT                               | IO                                                    |
@@ -66,7 +66,7 @@ automatically downloaded by our CMake system depending on which Lagrange module 
 
 [^0_assimp]:          Assimp is an optional dependency of the IO module.
 [^1_blas]:            Either MKL or Accelerate depending on the platform.
-[^2_cli11_examples]:  CLI11 is used by the examples in the following modules: BVH, Core, Filtering, IO, Image, Image_IO, Partitioning, Poisson, Polyscope, Primitive, Raycasting, Sampling, Subdivision, Texproc, UI, Volume, Winding, Xatlas
+[^2_cli11_examples]:  CLI11 is used by the examples in the following modules: BVH, Core, Filtering, IO, Image, Image_IO, Partitioning, Poisson, Polyddg, Polyscope, Primitive, Raycasting, Sampling, Subdivision, Texproc, UI, Volume, Winding, Xatlas
 [^3_pcdio]:           PcdIO provides PCD (Point Cloud Data) read/write for the IO module.
 [^4_tracy]:           Tracy is an optional dependency of the core module.
 

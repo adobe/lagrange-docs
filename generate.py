@@ -16,14 +16,13 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 
-
 JAVASCRIPT_REGISTRY = (
     "https://artifactory-uw2.adobeitc.com/artifactory/api/npm/npm-adobe-release/"
 )
 
 
-def javascript_install_env():
-    registry = urlsplit(JAVASCRIPT_REGISTRY)
+def javascript_install_env(registry_url=JAVASCRIPT_REGISTRY):
+    registry = urlsplit(registry_url)
     prefix = f"npm_config_//{registry.netloc}{registry.path}:"
     env = os.environ.copy()
     auth_keys = {f"{prefix}_auth".lower(), f"{prefix}_authToken".lower()}

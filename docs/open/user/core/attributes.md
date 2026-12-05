@@ -584,11 +584,11 @@ auto attr_ptr3 = mesh.delete_and_export_attribute<Scalar>(
     AttributeExportPolicy::KeepExternalPtr);
 ```
 
-[Attribute usage]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#ga35b5eb426384b257452ee0ffdb732c27
+[Attribute usage]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#ga5a2f28c8b9e2f8fce6e70b2418c46e45
 [Attribute iteration]: ../../{{ dox_folder }}/group__group-surfacemesh-iterate.html
-[Create policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#ga809dfcec94612491ec5be8bb8614ceab
-[Growth policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#gaee0f51b5f793101c19bd6dede5db7a7a
-[Write policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#ga3018d576f81897e1712c3601b9625cb9
-[Export policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#gade3ae5b7e72e9d4f92f29c6563551c10
-[Delete policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#gad17b213b11e78aeb807ad3ece7e67e84
-[Copy policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#ga450ef027eac01dd93a89a15ff55de63f
+[Create policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#ga3c6b1487bdfd6da7e65b5d05c9d45537
+[Growth policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#ga790f065d45f011268208d588a8251846
+[Write policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#gae33502272f9bf0b7ca929b1418472853
+[Export policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#ga4ffa0a4eff5003941fab38ce5e9fd3e6
+[Delete policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#gaa5f89459aeed8658ab8daf64e9b570e9
+[Copy policy]: ../../{{ dox_folder }}/group__group-surfacemesh-attr.html#ga7f5c3f54af0c081c331ab314f6e8813d

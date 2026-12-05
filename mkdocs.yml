@@ -8,20 +8,29 @@ theme:
   icon:
     repo: fontawesome/brands/github
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
+    - media: "(prefers-color-scheme)"
       primary: red
       accent: red
+      toggle:
+        icon: lucide/sun-moon
+        name: Switch to light mode
+
+    - media: "(prefers-color-scheme: light)"
+      primary: red
+      accent: red
+      scheme: default
       toggle:
         icon: lucide/sun
         name: Switch to dark mode
+
     - media: "(prefers-color-scheme: dark)"
-      scheme: slate
       primary: red
       accent: red
+      scheme: slate
       toggle:
         icon: lucide/moon
-        name: Switch to light mode
+        name: Switch to system preference
+
   features:
     - navigation.instant
     - navigation.tabs
@@ -43,7 +52,7 @@ markdown_extensions:
   - codehilite
   - footnotes
   - prodockit.bibliography:
-      bib_file: docs/open/user/core/mesh-utilities.bib
+      bib_file: references.bib
       csl_style: acm-siggraph.csl
   - md_in_html
   - pymdownx.inlinehilite

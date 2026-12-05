@@ -33,9 +33,10 @@ with captions.
 
 ### References
 
-Store references in a `.bib` file beside the page and cite them with `\cite{key}`. Add
-`\bibliography{docs/path/page.bib}{true}` under a References heading to generate the reference list.
-Bibliography paths are relative to the repository root.
+Store references in the shared `references.bib` at the repository root and cite them with
+`\cite{key}`. Add `\pagebibliography` on its own line to generate a References section at the
+bottom of the page, containing only sources cited on that page, with links back to each citation.
+The heading is generated automatically; do not add a separate References heading.
 
 ## Building locally
 
