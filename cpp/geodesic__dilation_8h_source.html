@@ -140,41 +140,42 @@ $(function(){initNavTree('geodesic__dilation_8h_source.html',''); initResizable(
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;lagrange/SurfaceMesh.h&gt;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;lagrange/image/View3D.h&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">namespace </span>lagrange::texproc {</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
-<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structlagrange_1_1texproc_1_1_dilation_options.html">   27</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structlagrange_1_1texproc_1_1_dilation_options.html">DilationOptions</a></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>{</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structlagrange_1_1texproc_1_1_dilation_options.html#aafe07fb996dbe96587928bfcb3014225">   30</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structlagrange_1_1texproc_1_1_dilation_options.html#aafe07fb996dbe96587928bfcb3014225">dilation_radius</a> = 10;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structlagrange_1_1texproc_1_1_dilation_options.html#a704ca18e65e47f1ecd632e64e95c867a">   33</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structlagrange_1_1texproc_1_1_dilation_options.html#a704ca18e65e47f1ecd632e64e95c867a">output_position_map</a> = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>};</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;lagrange/texproc/api.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">namespace </span>lagrange::texproc {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structlagrange_1_1texproc_1_1_dilation_options.html">   28</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structlagrange_1_1texproc_1_1_dilation_options.html">DilationOptions</a></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structlagrange_1_1texproc_1_1_dilation_options.html#aafe07fb996dbe96587928bfcb3014225">   31</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="structlagrange_1_1texproc_1_1_dilation_options.html#aafe07fb996dbe96587928bfcb3014225">dilation_radius</a> = 10;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structlagrange_1_1texproc_1_1_dilation_options.html#a704ca18e65e47f1ecd632e64e95c867a">   34</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structlagrange_1_1texproc_1_1_dilation_options.html#a704ca18e65e47f1ecd632e64e95c867a">output_position_map</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
 </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Scalar, <span class="keyword">typename</span> Index, <span class="keyword">typename</span> ValueType&gt;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keywordtype">void</span> <a class="code hl_function" href="group__module-texproc.html#gafaf64c79dd34d7d6fa0ce97f0508a00f">geodesic_dilation</a>(</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keyword">const</span> <a class="code hl_class" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh&lt;Scalar, Index&gt;</a>&amp; mesh,</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    image::experimental::View3D&lt;ValueType&gt; texture,</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structlagrange_1_1texproc_1_1_dilation_options.html">DilationOptions</a>&amp; options = {});</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>} <span class="comment">// namespace lagrange::texproc</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Scalar, <span class="keyword">typename</span> Index, <span class="keyword">typename</span> ValueType&gt;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>LA_TEXPROC_API <span class="keywordtype">void</span> <a class="code hl_function" href="group__module-texproc.html#gafaf64c79dd34d7d6fa0ce97f0508a00f">geodesic_dilation</a>(</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">const</span> <a class="code hl_class" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh&lt;Scalar, Index&gt;</a>&amp; mesh,</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    image::experimental::View3D&lt;ValueType&gt; texture,</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structlagrange_1_1texproc_1_1_dilation_options.html">DilationOptions</a>&amp; options = {});</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>} <span class="comment">// namespace lagrange::texproc</span></div>
 <div class="ttc" id="aclasslagrange_1_1_surface_mesh_html"><div class="ttname"><a href="classlagrange_1_1_surface_mesh.html">lagrange::SurfaceMesh</a></div><div class="ttdoc">A general purpose polygonal mesh class.</div><div class="ttdef"><b>Definition</b> SurfaceMesh.h:73</div></div>
 <div class="ttc" id="agroup__module-texproc_html_gafaf64c79dd34d7d6fa0ce97f0508a00f"><div class="ttname"><a href="group__module-texproc.html#gafaf64c79dd34d7d6fa0ce97f0508a00f">lagrange::texproc::geodesic_dilation</a></div><div class="ttdeci">void geodesic_dilation(const SurfaceMesh&lt; Scalar, Index &gt; &amp;mesh, image::experimental::View3D&lt; ValueType &gt; texture, const DilationOptions &amp;options={})</div><div class="ttdoc">Extend pixels of a texture beyond the defined UV mesh by walking along the 3D surface.</div><div class="ttdef"><b>Definition</b> geodesic_dilation.cpp:204</div></div>
-<div class="ttc" id="astructlagrange_1_1texproc_1_1_dilation_options_html"><div class="ttname"><a href="structlagrange_1_1texproc_1_1_dilation_options.html">lagrange::texproc::DilationOptions</a></div><div class="ttdoc">Options for geodesic texture dilation and position map computation.</div><div class="ttdef"><b>Definition</b> geodesic_dilation.h:28</div></div>
-<div class="ttc" id="astructlagrange_1_1texproc_1_1_dilation_options_html_a704ca18e65e47f1ecd632e64e95c867a"><div class="ttname"><a href="structlagrange_1_1texproc_1_1_dilation_options.html#a704ca18e65e47f1ecd632e64e95c867a">lagrange::texproc::DilationOptions::output_position_map</a></div><div class="ttdeci">bool output_position_map</div><div class="ttdoc">If true, write a dilated position map instead to the output texture image.</div><div class="ttdef"><b>Definition</b> geodesic_dilation.h:33</div></div>
-<div class="ttc" id="astructlagrange_1_1texproc_1_1_dilation_options_html_aafe07fb996dbe96587928bfcb3014225"><div class="ttname"><a href="structlagrange_1_1texproc_1_1_dilation_options.html#aafe07fb996dbe96587928bfcb3014225">lagrange::texproc::DilationOptions::dilation_radius</a></div><div class="ttdeci">unsigned int dilation_radius</div><div class="ttdoc">The radius by which the texture should be dilated into the gutter.</div><div class="ttdef"><b>Definition</b> geodesic_dilation.h:30</div></div>
+<div class="ttc" id="astructlagrange_1_1texproc_1_1_dilation_options_html"><div class="ttname"><a href="structlagrange_1_1texproc_1_1_dilation_options.html">lagrange::texproc::DilationOptions</a></div><div class="ttdoc">Options for geodesic texture dilation and position map computation.</div><div class="ttdef"><b>Definition</b> geodesic_dilation.h:29</div></div>
+<div class="ttc" id="astructlagrange_1_1texproc_1_1_dilation_options_html_a704ca18e65e47f1ecd632e64e95c867a"><div class="ttname"><a href="structlagrange_1_1texproc_1_1_dilation_options.html#a704ca18e65e47f1ecd632e64e95c867a">lagrange::texproc::DilationOptions::output_position_map</a></div><div class="ttdeci">bool output_position_map</div><div class="ttdoc">If true, write a dilated position map instead to the output texture image.</div><div class="ttdef"><b>Definition</b> geodesic_dilation.h:34</div></div>
+<div class="ttc" id="astructlagrange_1_1texproc_1_1_dilation_options_html_aafe07fb996dbe96587928bfcb3014225"><div class="ttname"><a href="structlagrange_1_1texproc_1_1_dilation_options.html#aafe07fb996dbe96587928bfcb3014225">lagrange::texproc::DilationOptions::dilation_radius</a></div><div class="ttdeci">unsigned int dilation_radius</div><div class="ttdoc">The radius by which the texture should be dilated into the gutter.</div><div class="ttdef"><b>Definition</b> geodesic_dilation.h:31</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_f6ff394d9c0c9fa29578eb32cb053367.html">lagrange</a></li><li class="navelem"><a class="el" href="dir_0c29b42345ebd6f4ef5cc1e819cd478a.html">texproc</a></li><li class="navelem"><b>geodesic_dilation.h</b></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

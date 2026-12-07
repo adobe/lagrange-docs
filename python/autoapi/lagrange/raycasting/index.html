@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="lagrange.scene" href="../scene/index.html"><link rel="prev" title="lagrange.primitive" href="../primitive/index.html">
+<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="lagrange.sampling" href="../sampling/index.html"><link rel="prev" title="lagrange.primitive" href="../primitive/index.html">
 
     <!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
         <title>lagrange.raycasting - Lagrange documentation</title>
@@ -205,9 +205,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../polyddg/index.html">lagrange.polyddg</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../primitive/index.html">lagrange.primitive</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">lagrange.raycasting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sampling/index.html">lagrange.sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../scene/index.html">lagrange.scene</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../scripts/index.html">lagrange.scripts</a><input aria-label="Toggle navigation of lagrange.scripts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../scripts/meshstat/index.html">lagrange.scripts.meshstat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scripts/remeshing_utils/index.html">lagrange.scripts.remeshing_utils</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">lagrange.serialization</a></li>
@@ -279,6 +281,12 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#lagrange.raycasting.InstancingPolicy" title="lagrange.raycasting.InstancingPolicy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InstancingPolicy</span></code></a></p></td>
 <td><p>How a facet's measure is reconciled across the instances of its source mesh.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.raycasting.OccludedFacetViewErrorResult" title="lagrange.raycasting.OccludedFacetViewErrorResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OccludedFacetViewErrorResult</span></code></a></p></td>
+<td><p>Chosen view-error filtering parameters, output statistics, and budget feasibility.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#lagrange.raycasting.OccludedFacetsFilter" title="lagrange.raycasting.OccludedFacetsFilter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OccludedFacetsFilter</span></code></a></p></td>
+<td><p>Estimate per-facet visibility by sampling rays, then cache the results for later filtering.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.raycasting.ProjectMode" title="lagrange.raycasting.ProjectMode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectMode</span></code></a></p></td>
 <td><p>Main projection mode.</p></td>
 </tr>
@@ -306,7 +314,7 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.raycasting.compute_local_feature_size" title="lagrange.raycasting.compute_local_feature_size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_local_feature_size</span></code></a>(mesh, *[, ...])</p></td>
 <td><p>Compute local feature size for each vertex using medial axis approximation.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#lagrange.raycasting.estimate_occluded_facet_measures" title="lagrange.raycasting.estimate_occluded_facet_measures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_occluded_facet_measures</span></code></a>(scene, *[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#lagrange.raycasting.estimate_facet_visibility" title="lagrange.raycasting.estimate_facet_visibility"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_facet_visibility</span></code></a>(scene, *[, attribute_name, ...])</p></td>
 <td><p>Estimate each facet's visibility measure and write it to a named per-facet attribute.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.raycasting.estimate_occluded_instance_measures" title="lagrange.raycasting.estimate_occluded_instance_measures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_occluded_instance_measures</span></code></a>(scene, *[, ...])</p></td>
@@ -330,7 +338,10 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.raycasting.remove_occluded_facets" title="lagrange.raycasting.remove_occluded_facets"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_occluded_facets</span></code></a>(scene, *[, num_rays, ...])</p></td>
 <td><p>Build a new scene with facets not visible from the outside removed.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#lagrange.raycasting.remove_occluded_instances" title="lagrange.raycasting.remove_occluded_instances"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_occluded_instances</span></code></a>(scene, *[, num_rays, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#lagrange.raycasting.remove_occluded_facets_with_view_error" title="lagrange.raycasting.remove_occluded_facets_with_view_error"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_occluded_facets_with_view_error</span></code></a>(scene, evaluate, *)</p></td>
+<td><p>Sample visibility once and filter facets using a user-supplied view-error budget.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.raycasting.remove_occluded_instances" title="lagrange.raycasting.remove_occluded_instances"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remove_occluded_instances</span></code></a>(scene, *[, num_rays, ...])</p></td>
 <td><p>Remove instances whose exterior visibility measure is below <code class="docutils literal notranslate"><span class="pre">threshold</span></code>.</p></td>
 </tr>
 </tbody>
@@ -589,6 +600,215 @@ The surface point is: <code class="docutils literal notranslate"><span class="pr
 <dt class="sig sig-object py" id="lagrange.raycasting.InstancingPolicy.Max">
 <span class="sig-name descname"><span class="pre">Max</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#lagrange.raycasting.InstancingPolicy.Max" title="Link to this definition">¶</a></dt>
 <dd><p>Preserve instancing; measure is the max (most visible) over its instances.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetViewErrorResult">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lagrange.raycasting.</span></span><span class="sig-name descname"><span class="pre">OccludedFacetViewErrorResult</span></span><a class="headerlink" href="#lagrange.raycasting.OccludedFacetViewErrorResult" title="Link to this definition">¶</a></dt>
+<dd><p>Chosen view-error filtering parameters, output statistics, and budget feasibility.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetViewErrorResult.graphcut_smoothness">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">graphcut_smoothness</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#lagrange.raycasting.OccludedFacetViewErrorResult.graphcut_smoothness" title="Link to this definition">¶</a></dt>
+<dd><p>Chosen graph-cut weight; 0 for threshold-only filtering or an all-kept fallback.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetViewErrorResult.num_isolated_facets">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_isolated_facets</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#lagrange.raycasting.OccludedFacetViewErrorResult.num_isolated_facets" title="Link to this definition">¶</a></dt>
+<dd><p>Kept facets with no kept edge-neighbor, not the number of disconnected components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetViewErrorResult.removed_fraction">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">removed_fraction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#lagrange.raycasting.OccludedFacetViewErrorResult.removed_fraction" title="Link to this definition">¶</a></dt>
+<dd><p>Fraction of input instance-facets removed, not weighted by area.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetViewErrorResult.threshold">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">threshold</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#lagrange.raycasting.OccludedFacetViewErrorResult.threshold" title="Link to this definition">¶</a></dt>
+<dd><p>Chosen score cutoff, not constrained by the sampling retirement cutoff.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetViewErrorResult.within_error_budget">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">within_error_budget</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#lagrange.raycasting.OccludedFacetViewErrorResult.within_error_budget" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the returned mask satisfies the error budget; not an optimality guarantee.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetViewErrorResult.worst_view_error">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">worst_view_error</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#lagrange.raycasting.OccludedFacetViewErrorResult.worst_view_error" title="Link to this definition">¶</a></dt>
+<dd><p>Achieved worst error across all views for the returned mask, including failed baselines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetsFilter">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lagrange.raycasting.</span></span><span class="sig-name descname"><span class="pre">OccludedFacetsFilter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_rays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1600000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_adaptive_per_cosine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmf_kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_visibility_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size_influence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_occluder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.raycasting.OccludedFacetsFilter" title="Link to this definition">¶</a></dt>
+<dd><p>Estimate per-facet visibility by sampling rays, then cache the results for later filtering.</p>
+<p>The source scene is borrowed and kept alive by this object. Keep the scene and its backing arrays
+unchanged while the filter is in use. Estimates are stored in double precision for each instance.
+This class is move-only in C++. Adjacency is cached lazily for graph cuts and view-error statistics;
+every cut builds a fresh graph, with no residual graph retained. External attribute policies must
+permit copying or creating internal buffers as needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scene</strong> (<a class="reference internal" href="../scene/index.html#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D"><em>lagrange.scene.SimpleScene3D</em></a>)</p></li>
+<li><p><strong>num_rays</strong> (<em>int</em>)</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>adaptive</strong> (<em>bool</em>)</p></li>
+<li><p><strong>num_adaptive_per_cosine</strong> (<em>int</em>)</p></li>
+<li><p><strong>vmf_kappa</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_visibility_threshold</strong> (<em>float</em>)</p></li>
+<li><p><strong>size_influence</strong> (<em>float</em>)</p></li>
+<li><p><strong>confidence</strong> (<em>float</em>)</p></li>
+<li><p><strong>is_occluder</strong> (<em>collections.abc.Callable</em><em>[</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>bool</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetsFilter.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">visibility_threshold</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graphcut_smoothness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instancing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">InstancingPolicy.Max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visibility_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.raycasting.OccludedFacetsFilter.apply" title="Link to this definition">¶</a></dt>
+<dd><p>Apply the occluded-facet filter using cached constructor estimates without resampling.</p>
+<p>Visibility measures are aggregated across instances according to <code class="docutils literal notranslate"><span class="pre">instancing</span></code>. Without
+smoothing, facets below <code class="docutils literal notranslate"><span class="pre">visibility_threshold</span></code> are removed. Positive smoothing applies a
+fresh graph cut to the internal double-precision measures and may override independent labels.
+Callers must set external attribute policies to permit copying or internalizing buffers as needed.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">visibility_attribute_name</span></code> is specified, visibility measures are exported as a float64
+facet attribute before any pruning. If <code class="docutils literal notranslate"><span class="pre">keep_attribute_name</span></code> is specified, no facets are removed;
+instead, a uint8 facet mask (1 keep, 0 cull) is exported. Both attributes have shape
+<code class="docutils literal notranslate"><span class="pre">(num_facets,)</span></code>, including <code class="docutils literal notranslate"><span class="pre">(0,)</span></code> on initially zero-facet meshes. Output names must be distinct
+and must not already exist on the source meshes; existing attributes are never overwritten.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>visibility_threshold</strong> (<em>float</em>) – Required finite cutoff in [0, self.max_visibility_threshold].</p></li>
+<li><p><strong>graphcut_smoothness</strong> (<em>float</em><em> | </em><em>None</em>) – None disables graph cutting; 0 gives independent thresholding.
+Positive finite values favor coherent keep/cull regions.</p></li>
+<li><p><strong>instancing</strong> (<a class="reference internal" href="#lagrange.raycasting.InstancingPolicy" title="lagrange.raycasting.InstancingPolicy"><em>InstancingPolicy</em></a>) – Max/Average preserve sharing; FlattenInstances classifies each instance.</p></li>
+<li><p><strong>visibility_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>) – Optional name for the exported per-facet visibility attribute.</p></li>
+<li><p><strong>keep_attribute_name</strong> (<em>str</em><em> | </em><em>None</em>) – Optional name for the per-facet keep mask; when specified, no facet
+is removed.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new scene, pruned unless keep_attribute_name is specified.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – Invalid thresholds/weights, identical output names, or attribute creation
+errors, including existing source attributes.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="../scene/index.html#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D">scene.SimpleScene3D</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetsFilter.apply_with_view_error">
+<span class="sig-name descname"><span class="pre">apply_with_view_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evaluate</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_view_error</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graphcut_smoothness_candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_threshold_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_refinement_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_views</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoothness_tradeoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.raycasting.OccludedFacetsFilter.apply_with_view_error" title="Link to this definition">¶</a></dt>
+<dd><p>Search graph-cut parameters using cached measures and a user-supplied view-error budget.</p>
+<p>No rays are traced and the source scene remains unchanged. Instances are flattened, and the
+returned mask is reconstructed on the same global graph used during probing. The score cutoff
+may exceed max_visibility_threshold: estimates guide the search, while the evaluator validates
+candidate masks. This is a heuristic search, not a global-optimality guarantee.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>evaluate</strong> (<em>collections.abc.Callable</em>) – Callable <code class="docutils literal notranslate"><span class="pre">(keep_mask,</span> <span class="pre">view_indices)</span> <span class="pre">-&gt;</span> <span class="pre">errors</span></code>. The uint8 mask is ordered by
+source mesh, instance, then local facet. uint64 indices are empty for all views;
+return one finite non-negative error per requested view. Calls are synchronous.</p></li>
+<li><p><strong>max_view_error</strong> (<em>float</em>) – Finite non-negative worst-view error budget; 0 requires an exact match.</p></li>
+<li><p><strong>graphcut_smoothness_candidates</strong> (<em>collections.abc.Sequence</em><em>[</em><em>float</em><em>] </em><em>| </em><em>None</em>) – Finite positive weights, sorted and deduplicated internally;
+None or an empty list selects the automatic sweep.</p></li>
+<li><p><strong>num_threshold_iterations</strong> (<em>int</em>) – Positive iterations per primary threshold search.</p></li>
+<li><p><strong>num_refinement_iterations</strong> (<em>int</em>) – Positive iterations per verification refinement search.</p></li>
+<li><p><strong>num_views</strong> (<em>int</em>) – Positive number of errors returned for an empty view-index list.</p></li>
+<li><p><strong>smoothness_tradeoff</strong> (<em>float</em><em> | </em><em>None</em>) – Optional fraction of baseline removal that may be sacrificed for
+smoother regions. None disables the sweep; 0 preserves removal count,
+and 1 permits sacrificing all removal. Present values must be in [0, 1].</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple <code class="docutils literal notranslate"><span class="pre">(scene,</span> <span class="pre">parameters)</span></code> with an OccludedFacetViewErrorResult. A failed all-kept
+baseline retains the original facets and reports within_error_budget=False.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – Invalid options, invalid evaluator errors, or incorrect error counts.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetsFilter.estimate_visibility">
+<span class="sig-name descname"><span class="pre">estimate_visibility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attribute_name</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">instancing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">InstancingPolicy.Max</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.raycasting.OccludedFacetsFilter.estimate_visibility" title="Link to this definition">¶</a></dt>
+<dd><p>Export facet visibility estimates as a per-facet float64 attribute.</p>
+<p>Cached constructor measures are aggregated across instances according to <code class="docutils literal notranslate"><span class="pre">instancing</span></code>.
+The borrowed source is unchanged; no resampling or adjacency initialization is performed.
+The single-channel output attribute has shape <code class="docutils literal notranslate"><span class="pre">(num_facets,)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>attribute_name</strong> (<em>str</em>) – Name of the per-facet visibility attribute to create on each output mesh.</p></li>
+<li><p><strong>instancing</strong> (<a class="reference internal" href="#lagrange.raycasting.InstancingPolicy" title="lagrange.raycasting.InstancingPolicy"><em>InstancingPolicy</em></a>) – Max/Average preserve sharing; FlattenInstances annotates each instance.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new scene carrying the facet visibility attribute.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../scene/index.html#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D">scene.SimpleScene3D</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="lagrange.raycasting.OccludedFacetsFilter.max_visibility_threshold">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">max_visibility_threshold</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#lagrange.raycasting.OccludedFacetsFilter.max_visibility_threshold" title="Link to this definition">¶</a></dt>
+<dd><p>Sampling retirement cutoff and maximum ordinary apply() parameter, not a facet visibility bound.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -1173,13 +1393,15 @@ but require more iterations (default: 1e-4).</p></li>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="lagrange.raycasting.estimate_occluded_facet_measures">
-<span class="sig-prename descclassname"><span class="pre">lagrange.raycasting.</span></span><span class="sig-name descname"><span class="pre">estimate_occluded_facet_measures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'visibility_measure'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_rays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1600000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_adaptive_per_cosine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmf_kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size_influence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instancing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">InstancingPolicy.Max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_occluder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.raycasting.estimate_occluded_facet_measures" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="lagrange.raycasting.estimate_facet_visibility">
+<span class="sig-prename descclassname"><span class="pre">lagrange.raycasting.</span></span><span class="sig-name descname"><span class="pre">estimate_facet_visibility</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'visibility_measure'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_rays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1600000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_adaptive_per_cosine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmf_kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size_influence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instancing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">InstancingPolicy.Max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_occluder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.raycasting.estimate_facet_visibility" title="Link to this definition">¶</a></dt>
 <dd><p>Estimate each facet’s visibility measure and write it to a named per-facet attribute.</p>
 <p>Each output mesh carries a per-facet Scalar attribute <code class="docutils literal notranslate"><span class="pre">attribute_name</span></code> equal to the facet’s
 (possibly aggregated) visibility measure
-<code class="docutils literal notranslate"><span class="pre">mean_visibility</span> <span class="pre">*</span> <span class="pre">(area_f</span> <span class="pre">/</span> <span class="pre">mean_face_area)</span> <span class="pre">**</span> <span class="pre">size_influence</span></code>. The sampler runs at <code class="docutils literal notranslate"><span class="pre">threshold</span></code>;
-remove facets whose attribute is below any <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">&lt;=</span> <span class="pre">threshold</span></code> to filter without re-tracing.</p>
+<code class="docutils literal notranslate"><span class="pre">mean_visibility</span> <span class="pre">*</span> <span class="pre">(area_f</span> <span class="pre">/</span> <span class="pre">mean_face_area)</span> <span class="pre">**</span> <span class="pre">size_influence</span></code>. The legacy <code class="docutils literal notranslate"><span class="pre">threshold</span></code> keyword
+sets the sampler’s <code class="docutils literal notranslate"><span class="pre">max_visibility_threshold</span></code> retirement cutoff; remove facets whose attribute
+is below any <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">visibility_threshold</span> <span class="pre">&lt;=</span> <span class="pre">threshold</span></code> to filter without re-tracing.
+The maximum bounds the filtering cutoff, not the returned facet measures.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1378,11 +1600,13 @@ source mesh, vertex positions are set from the hit.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="lagrange.raycasting.remove_occluded_facets">
-<span class="sig-prename descclassname"><span class="pre">lagrange.raycasting.</span></span><span class="sig-name descname"><span class="pre">remove_occluded_facets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_rays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1600000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_adaptive_per_cosine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmf_kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size_influence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instancing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">InstancingPolicy.Max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_occluder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.raycasting.remove_occluded_facets" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lagrange.raycasting.</span></span><span class="sig-name descname"><span class="pre">remove_occluded_facets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_rays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1600000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_adaptive_per_cosine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmf_kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size_influence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instancing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">InstancingPolicy.Max</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graphcut_smoothness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_occluder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.raycasting.remove_occluded_facets" title="Link to this definition">¶</a></dt>
 <dd><p>Build a new scene with facets not visible from the outside removed.</p>
-<p>A facet is kept when its visibility measure
+<p>Without smoothing, a facet is kept iff its size-weighted visibility measure
 <code class="docutils literal notranslate"><span class="pre">mean_visibility</span> <span class="pre">*</span> <span class="pre">(area_f</span> <span class="pre">/</span> <span class="pre">mean_face_area)</span> <span class="pre">**</span> <span class="pre">size_influence</span></code> is at least <code class="docutils literal notranslate"><span class="pre">threshold</span></code>, where
-<code class="docutils literal notranslate"><span class="pre">mean_visibility</span></code> is the cosine-weighted escaped fraction.</p>
+<code class="docutils literal notranslate"><span class="pre">mean_visibility</span></code> is the cosine-weighted escaped fraction. Positive smoothing may override
+these independent labels. The legacy <code class="docutils literal notranslate"><span class="pre">threshold</span></code> keyword sets both the sampler’s
+<code class="docutils literal notranslate"><span class="pre">max_visibility_threshold</span></code> and the filter’s <code class="docutils literal notranslate"><span class="pre">visibility_threshold</span></code>, not a facet visibility bound.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1405,6 +1629,9 @@ joint confidence across the scene.</p></li>
 <li><p><strong>instancing</strong> (<a class="reference internal" href="#lagrange.raycasting.InstancingPolicy" title="lagrange.raycasting.InstancingPolicy"><em>InstancingPolicy</em></a>) – How to reconcile a facet’s measure across instances of its source
 mesh: <code class="docutils literal notranslate"><span class="pre">Max</span></code> (default, most visible) or <code class="docutils literal notranslate"><span class="pre">Average</span></code> (both preserve
 instancing), or <code class="docutils literal notranslate"><span class="pre">FlattenInstances</span></code> (one mesh per instance).</p></li>
+<li><p><strong>graphcut_smoothness</strong> (<em>float</em><em> | </em><em>None</em>) – Optional graph-cut smoothing penalty on the per-mesh decision.
+None disables graph cutting; 0 gives independent thresholding,
+while positive values favor coherent regions.</p></li>
 <li><p><strong>is_occluder</strong> (<em>collections.abc.Callable</em><em>[</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>bool</em><em>] </em><em>| </em><em>None</em>) – Optional callable <code class="docutils literal notranslate"><span class="pre">(mesh_index,</span> <span class="pre">instance_index)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code>
 returning whether an instance should block rays. Non-occluders
 are still tested for visibility but do not contribute to the
@@ -1417,6 +1644,53 @@ occluder).</p></li>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../scene/index.html#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D">scene.SimpleScene3D</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lagrange.raycasting.remove_occluded_facets_with_view_error">
+<span class="sig-prename descclassname"><span class="pre">lagrange.raycasting.</span></span><span class="sig-name descname"><span class="pre">remove_occluded_facets_with_view_error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluate</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_view_error</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graphcut_smoothness_candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_threshold_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_refinement_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_views</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoothness_tradeoff</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_rays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1600000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_adaptive_per_cosine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmf_kappa</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size_influence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_occluder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.raycasting.remove_occluded_facets_with_view_error" title="Link to this definition">¶</a></dt>
+<dd><p>Sample visibility once and filter facets using a user-supplied view-error budget.</p>
+<p>This convenience wrapper constructs an OccludedFacetsFilter and calls apply_with_view_error().
+The result is flattened, with one output mesh per surviving instance. Cached visibility scores
+only guide the heuristic search; the evaluator defines the error metric and validates the masks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scene</strong> (<a class="reference internal" href="../scene/index.html#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D"><em>lagrange.scene.SimpleScene3D</em></a>) – Input triangle-mesh scene.</p></li>
+<li><p><strong>evaluate</strong> (<em>collections.abc.Callable</em>) – Callable <code class="docutils literal notranslate"><span class="pre">(keep_mask,</span> <span class="pre">view_indices)</span> <span class="pre">-&gt;</span> <span class="pre">errors</span></code>. The uint8 keep mask is ordered
+by source mesh, instance, then local facet. uint64 view indices are empty for all
+views; return one finite non-negative error per requested view.</p></li>
+<li><p><strong>max_view_error</strong> (<em>float</em>) – Finite non-negative worst-view error budget; 0 requires an exact match.</p></li>
+<li><p><strong>graphcut_smoothness_candidates</strong> (<em>collections.abc.Sequence</em><em>[</em><em>float</em><em>] </em><em>| </em><em>None</em>) – Finite positive weights, sorted and deduplicated internally;
+None or an empty list selects the automatic sweep.</p></li>
+<li><p><strong>num_threshold_iterations</strong> (<em>int</em>) – Positive iterations per primary threshold search.</p></li>
+<li><p><strong>num_refinement_iterations</strong> (<em>int</em>) – Positive iterations per verification refinement search.</p></li>
+<li><p><strong>num_views</strong> (<em>int</em>) – Positive number of errors returned when the view-index list is empty.</p></li>
+<li><p><strong>smoothness_tradeoff</strong> (<em>float</em><em> | </em><em>None</em>) – Optional fraction of baseline removal that may be sacrificed for
+smoother regions. None disables the sweep; 0 preserves removal count,
+and 1 permits sacrificing all removal. Present values must be in [0, 1].</p></li>
+<li><p><strong>num_rays</strong> (<em>int</em>) – Total sampling ray budget.</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em>) – Rays per batch.</p></li>
+<li><p><strong>adaptive</strong> (<em>bool</em>) – Enable adaptive sampling; False uses plain cosine sampling (default).</p></li>
+<li><p><strong>num_adaptive_per_cosine</strong> (<em>int</em>) – Seed-guided rays per cosine ray when adaptive.</p></li>
+<li><p><strong>vmf_kappa</strong> (<em>float</em>) – Adaptive vMF lobe concentration.</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – Sampler max_visibility_threshold retirement cutoff, not a bound on facet scores
+or the cutoff selected by view-error filtering.</p></li>
+<li><p><strong>size_influence</strong> (<em>float</em>) – Exponent on facet area relative to mean facet area.</p></li>
+<li><p><strong>confidence</strong> (<em>float</em>) – Per-facet confidence for anytime-valid early keeping.</p></li>
+<li><p><strong>is_occluder</strong> (<em>collections.abc.Callable</em><em>[</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>bool</em><em>] </em><em>| </em><em>None</em>) – Optional callable <code class="docutils literal notranslate"><span class="pre">(mesh_index,</span> <span class="pre">instance_index)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple <code class="docutils literal notranslate"><span class="pre">(scene,</span> <span class="pre">parameters)</span></code> with an OccludedFacetViewErrorResult.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError</strong> – Invalid options, invalid evaluator errors, or incorrect error counts.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1469,12 +1743,12 @@ to None (every instance is an occluder).</p></li>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../scene/index.html">
+          <a class="next-page" href="../sampling/index.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">lagrange.scene</div>
+                <div class="title">lagrange.sampling</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -1565,6 +1839,22 @@ to None (every instance is an occluder).</p></li>
 <li><a class="reference internal" href="#lagrange.raycasting.InstancingPolicy.Max"><code class="docutils literal notranslate"><span class="pre">InstancingPolicy.Max</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetViewErrorResult"><code class="docutils literal notranslate"><span class="pre">OccludedFacetViewErrorResult</span></code></a><ul>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetViewErrorResult.graphcut_smoothness"><code class="docutils literal notranslate"><span class="pre">OccludedFacetViewErrorResult.graphcut_smoothness</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetViewErrorResult.num_isolated_facets"><code class="docutils literal notranslate"><span class="pre">OccludedFacetViewErrorResult.num_isolated_facets</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetViewErrorResult.removed_fraction"><code class="docutils literal notranslate"><span class="pre">OccludedFacetViewErrorResult.removed_fraction</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetViewErrorResult.threshold"><code class="docutils literal notranslate"><span class="pre">OccludedFacetViewErrorResult.threshold</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetViewErrorResult.within_error_budget"><code class="docutils literal notranslate"><span class="pre">OccludedFacetViewErrorResult.within_error_budget</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetViewErrorResult.worst_view_error"><code class="docutils literal notranslate"><span class="pre">OccludedFacetViewErrorResult.worst_view_error</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetsFilter"><code class="docutils literal notranslate"><span class="pre">OccludedFacetsFilter</span></code></a><ul>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetsFilter.apply"><code class="docutils literal notranslate"><span class="pre">OccludedFacetsFilter.apply()</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetsFilter.apply_with_view_error"><code class="docutils literal notranslate"><span class="pre">OccludedFacetsFilter.apply_with_view_error()</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetsFilter.estimate_visibility"><code class="docutils literal notranslate"><span class="pre">OccludedFacetsFilter.estimate_visibility()</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.OccludedFacetsFilter.max_visibility_threshold"><code class="docutils literal notranslate"><span class="pre">OccludedFacetsFilter.max_visibility_threshold</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#lagrange.raycasting.ProjectMode"><code class="docutils literal notranslate"><span class="pre">ProjectMode</span></code></a><ul>
 <li><a class="reference internal" href="#lagrange.raycasting.ProjectMode.ClosestPoint"><code class="docutils literal notranslate"><span class="pre">ProjectMode.ClosestPoint</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.raycasting.ProjectMode.ClosestVertex"><code class="docutils literal notranslate"><span class="pre">ProjectMode.ClosestVertex</span></code></a></li>
@@ -1617,7 +1907,7 @@ to None (every instance is an occluder).</p></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#lagrange.raycasting.compute_local_feature_size"><code class="docutils literal notranslate"><span class="pre">compute_local_feature_size()</span></code></a></li>
-<li><a class="reference internal" href="#lagrange.raycasting.estimate_occluded_facet_measures"><code class="docutils literal notranslate"><span class="pre">estimate_occluded_facet_measures()</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.estimate_facet_visibility"><code class="docutils literal notranslate"><span class="pre">estimate_facet_visibility()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.raycasting.estimate_occluded_instance_measures"><code class="docutils literal notranslate"><span class="pre">estimate_occluded_instance_measures()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.raycasting.estimate_occluded_instances"><code class="docutils literal notranslate"><span class="pre">estimate_occluded_instances()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.raycasting.project"><code class="docutils literal notranslate"><span class="pre">project()</span></code></a></li>
@@ -1625,6 +1915,7 @@ to None (every instance is an occluder).</p></li>
 <li><a class="reference internal" href="#lagrange.raycasting.project_closest_vertex"><code class="docutils literal notranslate"><span class="pre">project_closest_vertex()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.raycasting.project_directional"><code class="docutils literal notranslate"><span class="pre">project_directional()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.raycasting.remove_occluded_facets"><code class="docutils literal notranslate"><span class="pre">remove_occluded_facets()</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.raycasting.remove_occluded_facets_with_view_error"><code class="docutils literal notranslate"><span class="pre">remove_occluded_facets_with_view_error()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.raycasting.remove_occluded_instances"><code class="docutils literal notranslate"><span class="pre">remove_occluded_instances()</span></code></a></li>
 </ul>
 </li>

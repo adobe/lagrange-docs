@@ -122,20 +122,257 @@ $(function(){initNavTree('group__module-solver.html',''); initResizable(true); }
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">Solver Module</div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>Linear system solvers.  
-</p>
+<a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult&lt; Scalar &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result structure for eigenvalue computations.  <a href="structlagrange_1_1solver_1_1_eigen_result.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gaf660ba0b2ef5e4cb56267cec619cdb56" id="r_gaf660ba0b2ef5e4cb56267cec619cdb56"><td class="memTemplParams" colspan="2"><a id="gaf660ba0b2ef5e4cb56267cec619cdb56" name="gaf660ba0b2ef5e4cb56267cec619cdb56"></a>
+template&lt;typename MatrixType&gt; </td></tr>
+<tr class="memitem:gaf660ba0b2ef5e4cb56267cec619cdb56"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><b>SolverLDLT</b> = Eigen::SimplicialLDLT&lt;MatrixType&gt;</td></tr>
+<tr class="separator:gaf660ba0b2ef5e4cb56267cec619cdb56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga67a0db04d321a74b7e7fcfd3f1a3f70b" id="r_ga67a0db04d321a74b7e7fcfd3f1a3f70b"><td class="memItemLeft" align="right" valign="top"><a id="ga67a0db04d321a74b7e7fcfd3f1a3f70b" name="ga67a0db04d321a74b7e7fcfd3f1a3f70b"></a>enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga67a0db04d321a74b7e7fcfd3f1a3f70b">Status</a> { <b>Successful</b>
+, <b>NotComputed</b>
+, <b>NotConverging</b>
+, <b>NumericalIssue</b>
+ }</td></tr>
+<tr class="memdesc:ga67a0db04d321a74b7e7fcfd3f1a3f70b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solver status. <br /></td></tr>
+<tr class="separator:ga67a0db04d321a74b7e7fcfd3f1a3f70b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga9f71e51f9b5258f78b4e9e8d596eaf0e" id="r_ga9f71e51f9b5258f78b4e9e8d596eaf0e"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>&gt; </td></tr>
+<tr class="memitem:ga9f71e51f9b5258f78b4e9e8d596eaf0e"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga9f71e51f9b5258f78b4e9e8d596eaf0e">selfadjoint_eigen_largest</a> (const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;A, size_t k)</td></tr>
+<tr class="memdesc:ga9f71e51f9b5258f78b4e9e8d596eaf0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the k largest magnitude eigenvalues and eigenvectors of a symmetric matrix.  <br /></td></tr>
+<tr class="separator:ga9f71e51f9b5258f78b4e9e8d596eaf0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad99e68981507e8628d2fabff014504c7" id="r_gad99e68981507e8628d2fabff014504c7"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>&gt; </td></tr>
+<tr class="memitem:gad99e68981507e8628d2fabff014504c7"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gad99e68981507e8628d2fabff014504c7">selfadjoint_eigen_smallest</a> (const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;A, size_t k)</td></tr>
+<tr class="memdesc:gad99e68981507e8628d2fabff014504c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the k smallest magnitude eigenvalues and eigenvectors of a symmetric matrix.  <br /></td></tr>
+<tr class="separator:gad99e68981507e8628d2fabff014504c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab1e69d8500a1e085130632d4cf01823d" id="r_gab1e69d8500a1e085130632d4cf01823d"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>&gt; </td></tr>
+<tr class="memitem:gab1e69d8500a1e085130632d4cf01823d"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gab1e69d8500a1e085130632d4cf01823d">generalized_selfadjoint_eigen_largest</a> (const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;A, const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;M, size_t k)</td></tr>
+<tr class="memdesc:gab1e69d8500a1e085130632d4cf01823d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the k largest magnitude eigenvalues and eigenvectors for a generalized eigenvalue problem.  <br /></td></tr>
+<tr class="separator:gab1e69d8500a1e085130632d4cf01823d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac7eb914499a20003b5cc2da5a266d137" id="r_gac7eb914499a20003b5cc2da5a266d137"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>&gt; </td></tr>
+<tr class="memitem:gac7eb914499a20003b5cc2da5a266d137"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gac7eb914499a20003b5cc2da5a266d137">generalized_selfadjoint_eigen_smallest</a> (const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;A, const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;M, size_t k)</td></tr>
+<tr class="memdesc:gac7eb914499a20003b5cc2da5a266d137"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the k smallest magnitude eigenvalues and eigenvectors for a generalized eigenvalue problem.  <br /></td></tr>
+<tr class="separator:gac7eb914499a20003b5cc2da5a266d137"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Linear system solvers. </p>
-<p>Direct and Eigen-based solvers for sparse linear systems. </p>
+<ul>
+<li>Sparse direct solvers: <a class="el" href="_direct_solver_8h_source.html">SolverLDLT</a>.</li>
+<li>Symmetric eigenvalue problems: <a class="el" href="#ga9f71e51f9b5258f78b4e9e8d596eaf0e">selfadjoint_eigen_largest</a>, <a class="el" href="#gad99e68981507e8628d2fabff014504c7">selfadjoint_eigen_smallest</a>.</li>
+<li>Generalized eigenvalue problems: <a class="el" href="#gab1e69d8500a1e085130632d4cf01823d">generalized_selfadjoint_eigen_largest</a>, <a class="el" href="#gac7eb914499a20003b5cc2da5a266d137">generalized_selfadjoint_eigen_smallest</a>.</li>
+<li>Eigenvalue, eigenvector, and solver-status results: <a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult</a>. </li>
+</ul>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga9f71e51f9b5258f78b4e9e8d596eaf0e" name="ga9f71e51f9b5258f78b4e9e8d596eaf0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9f71e51f9b5258f78b4e9e8d596eaf0e">&#9670;&#160;</a></span>selfadjoint_eigen_largest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; selfadjoint_eigen_largest </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>k</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/solver/eigen_solvers.h&gt;</code></p>
+
+<p>Compute the k largest magnitude eigenvalues and eigenvectors of a symmetric matrix. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>The scalar type (e.g., float, double).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">A</td><td>A symmetric sparse matrix. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">k</td><td>Number of eigenvalues/eigenvectors to compute.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An EigenResult containing eigenvalues, eigenvectors, and computation status.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This function does not verify that A is symmetric. The caller must ensure this. </dd></dl>
+
+</div>
+</div>
+<a id="gad99e68981507e8628d2fabff014504c7" name="gad99e68981507e8628d2fabff014504c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad99e68981507e8628d2fabff014504c7">&#9670;&#160;</a></span>selfadjoint_eigen_smallest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; selfadjoint_eigen_smallest </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>k</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/solver/eigen_solvers.h&gt;</code></p>
+
+<p>Compute the k smallest magnitude eigenvalues and eigenvectors of a symmetric matrix. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>The scalar type (e.g., float, double).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">A</td><td>A symmetric sparse matrix. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">k</td><td>Number of eigenvalues/eigenvectors to compute.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An EigenResult containing eigenvalues, eigenvectors, and computation status.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This function uses shift-invert mode with shift=0, which may fail if A is singular or nearly singular. The function does not verify that A is symmetric. </dd></dl>
+
+</div>
+</div>
+<a id="gab1e69d8500a1e085130632d4cf01823d" name="gab1e69d8500a1e085130632d4cf01823d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab1e69d8500a1e085130632d4cf01823d">&#9670;&#160;</a></span>generalized_selfadjoint_eigen_largest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; generalized_selfadjoint_eigen_largest </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>k</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/solver/eigen_solvers.h&gt;</code></p>
+
+<p>Compute the k largest magnitude eigenvalues and eigenvectors for a generalized eigenvalue problem. </p>
+<p>Solves: A * x = lambda * M * x</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>The scalar type (e.g., float, double).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">A</td><td>A symmetric sparse matrix. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">M</td><td>A symmetric positive-definite sparse matrix. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">k</td><td>Number of eigenvalues/eigenvectors to compute.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An EigenResult containing eigenvalues, eigenvectors, and computation status.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This function does not verify that A and M are symmetric or that M is positive-definite. The caller must ensure these properties hold. </dd></dl>
+
+</div>
+</div>
+<a id="gac7eb914499a20003b5cc2da5a266d137" name="gac7eb914499a20003b5cc2da5a266d137"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac7eb914499a20003b5cc2da5a266d137">&#9670;&#160;</a></span>generalized_selfadjoint_eigen_smallest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlagrange_1_1solver_1_1_eigen_result.html">EigenResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; generalized_selfadjoint_eigen_smallest </td>
+          <td>(</td>
+          <td class="paramtype">const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::SparseMatrix&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>k</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/solver/eigen_solvers.h&gt;</code></p>
+
+<p>Compute the k smallest magnitude eigenvalues and eigenvectors for a generalized eigenvalue problem. </p>
+<p>Solves: A * x = lambda * M * x</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>The scalar type (e.g., float, double).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">A</td><td>A symmetric sparse matrix. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">M</td><td>A symmetric positive-definite sparse matrix. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">k</td><td>Number of eigenvalues/eigenvectors to compute.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An EigenResult containing eigenvalues, eigenvectors, and computation status.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This function uses shift-invert mode with shift=0, which may fail if A is singular or nearly singular. The function does not verify that A and M are symmetric or that M is positive-definite. </dd></dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

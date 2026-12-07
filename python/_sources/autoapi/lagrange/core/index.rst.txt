@@ -54,6 +54,7 @@ Classes
    lagrange.core.TangentBitangentOptions
    lagrange.core.TangentBitangentResult
    lagrange.core.UVOrientationCount
+   lagrange.core.ValueAttributePolicy
    lagrange.core.VertexNormalOptions
    lagrange.core.VertexValenceOptions
 
@@ -177,6 +178,12 @@ Module Contents
 
 
 
+   .. py:method:: ensure_shared_storage()
+
+      Transfer internal storage into shared ownership without copying values. Managed external storage is preserved; unmanaged external storage is rejected. Only when promoting internal storage, ErrorIfExternal growth and shrink policies become SilentCopy; all other policies are preserved. Policies set afterward apply normally.
+
+
+
    .. py:method:: insert_elements(num_elements: int) -> None
                   insert_elements(tensor: object) -> None
 
@@ -191,6 +198,12 @@ Module Contents
       Reserve enough memory for `num_entries` entries.
 
       :param num_entries: Number of entries to reserve. It does not need to be a multiple of `num_channels`.
+
+
+
+   .. py:method:: shrink_to_fit()
+
+      Shrink allocation using the selected shrink policy; retained arrays keep their previous allocation.
 
 
 
@@ -212,7 +225,15 @@ Module Contents
       :type: numpy.typing.NDArray
 
 
-      Raw data as a numpy array.
+      Raw data as a NumPy array.
+
+      The first export transfers internal storage into shared ownership without copying existing values.
+      Later exports share that allocation. Value-only writes remain shared; rebinding, growth,
+      or allocation shrink may detach, while previously returned arrays keep their allocation alive.
+      Read-only attributes produce read-only arrays. Only internal-storage promotion changes
+      ErrorIfExternal growth and shrink policies to SilentCopy; existing external storage and all
+      other policies are preserved.
+      Assigning a NumPy array rebinds the attribute to that buffer with `SilentCopy` growth and shrink.
 
 
    .. py:property:: default_value
@@ -240,7 +261,7 @@ Module Contents
       :type: bool
 
 
-      Check if the attribute wraps external data.
+      Check if storage is external to the attribute's embedded vector; NumPy export promotes internal storage to managed external storage.
 
 
    .. py:property:: growth_policy
@@ -1926,6 +1947,9 @@ Module Contents
 
       Wrap a tensor as a list of hybrid facets.
 
+      This rebuilds previously initialized edge connectivity and resets user-defined edge attributes
+      to their defaults, even when wrapping the current buffer. A warning is logged when rebuilding.
+
       :param offsets: The offset indices into the facets array.
       :param num_facets: Number of facets.
       :param facets: The indices of the vertices of the facets.
@@ -2006,72 +2030,54 @@ Module Contents
 
    .. py:attribute:: attr_name_corner_to_edge
       :type:  Final[str]
-      :value: Ellipsis
-
 
       The name of the attribute that stores the corner to edge mapping.
 
 
    .. py:attribute:: attr_name_corner_to_facet
       :type:  Final[str]
-      :value: Ellipsis
-
 
       The name of the attribute that stores the corner to facet mapping.
 
 
    .. py:attribute:: attr_name_corner_to_vertex
       :type:  Final[str]
-      :value: Ellipsis
-
 
       The name of the attribute that stores the corner to vertex mapping.
 
 
    .. py:attribute:: attr_name_edge_to_first_corner
       :type:  Final[str]
-      :value: Ellipsis
-
 
       The name of the attribute that stores the edge to first corner mapping.
 
 
    .. py:attribute:: attr_name_facet_to_first_corner
       :type:  Final[str]
-      :value: Ellipsis
-
 
       The name of the attribute that stores the facet to first corner mapping.
 
 
    .. py:attribute:: attr_name_next_corner_around_edge
       :type:  Final[str]
-      :value: Ellipsis
-
 
       The name of the attribute that stores the next corner around edge mapping.
 
 
    .. py:attribute:: attr_name_next_corner_around_vertex
       :type:  Final[str]
-      :value: Ellipsis
-
 
       The name of the attribute that stores the next corner around vertex mapping.
 
 
    .. py:attribute:: attr_name_vertex_to_first_corner
       :type:  Final[str]
-      :value: Ellipsis
-
 
       The name of the attribute that stores the vertex to first corner mapping.
 
 
    .. py:attribute:: attr_name_vertex_to_position
       :type:  Final[str]
-      :value: Ellipsis
-
 
       The name of the attribute that stores the vertex positions.
 
@@ -2089,10 +2095,10 @@ Module Contents
 
 
    .. py:property:: facets
-      :type: Annotated[numpy.typing.NDArray[numpy.uint32], dict(order='C', device='cpu')]
+      :type: Annotated[numpy.typing.NDArray, dict(order='C', device='cpu')]
 
 
-      Facets of the mesh.
+      Facet indices as an allocation-owning NumPy array; hybrid meshes expose a flattened view. Value writes remain shared, while topology/size changes may detach without invalidating older arrays. Assignment rebuilds previously initialized edge connectivity and resets user-defined edge attributes to their defaults, even for the same buffer, with a warning. Direct array edits alone do not invalidate connectivity.
 
 
    .. py:property:: has_edges
@@ -2153,10 +2159,12 @@ Module Contents
 
 
    .. py:property:: vertices
-      :type: Annotated[numpy.typing.NDArray[numpy.float64], dict(order='C', device='cpu')]
+      :type: Annotated[numpy.typing.NDArray, dict(order='C', device='cpu')]
 
 
-      Vertices of the mesh.
+      Vertices as a NumPy array owning the active allocation. First export transfers internal
+      storage into shared ownership without copying existing values. Value writes remain shared;
+      size changes or rebinding can detach without invalidating previously exported arrays.
 
 
 .. py:class:: TangentBitangentOptions
@@ -2263,6 +2271,28 @@ Module Contents
 
 
       Number of CCW (positively oriented) facets.
+
+
+.. py:class:: ValueAttributePolicy
+
+   Bases: :py:obj:`enum.Enum`
+
+
+   Policy for combining Value attributes.
+
+
+   .. py:attribute:: ConcatenateIndices
+      :value: 1
+
+
+      Concatenate index-usage values with offsets; require equal values for other usages.
+
+
+   .. py:attribute:: RequireEqual
+      :value: 0
+
+
+      Preserve identical values once; log an error and omit conflicting attributes.
 
 
 .. py:class:: VertexNormalOptions
@@ -2372,12 +2402,13 @@ Module Contents
    :param triangulate_holes: Whether to triangulate holes (if false, fill with polygons).
 
 
-.. py:function:: combine_meshes(meshes, preserve_attributes = True)
+.. py:function:: combine_meshes(meshes, preserve_attributes = True, value_attribute_policy = ValueAttributePolicy.ConcatenateIndices)
 
    Combine a list of meshes into a single mesh.
 
    :param meshes: Input meshes.
    :param preserve_attributes: Whether to preserve attributes.
+   :param value_attribute_policy: How to combine Value attributes.
 
    :returns: The combined mesh.
 
@@ -3344,6 +3375,12 @@ Module Contents
 
    Extract a UV mesh reference from a 3D mesh.
 
+   UV values and topology share writable source allocations after genuine mesh
+   copy-on-write is applied. Internal source buffers are promoted once to shared storage.
+   Value edits are shared while resizing or rebinding may detach either mesh. The result
+   remains valid after source deletion or rebinding without retaining the source mesh.
+   Unmanaged external source buffers are rejected.
+
    :param mesh: Input mesh.
    :param uv_attribute_name: Name of the (indexed or vertex) UV attribute.
 
@@ -3353,6 +3390,11 @@ Module Contents
 .. py:function:: uv_mesh_view(mesh, uv_attribute_name = '')
 
    Extract a UV mesh view from a 3D mesh.
+
+   UV values and topology are read-only views of the source allocations. Internal source
+   buffers are promoted once to shared storage. The result remains valid after source
+   deletion or rebinding; later source resizing may detach to a new allocation. No source
+   mesh is retained, and unmanaged external source buffers are rejected.
 
    :param mesh: Input mesh.
    :param uv_attribute_name: Name of the (indexed or vertex) UV attribute.

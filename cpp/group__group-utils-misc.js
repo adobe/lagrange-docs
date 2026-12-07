@@ -35,13 +35,16 @@ var group__group_utils_misc =
       [ "ref", "classlagrange_1_1_shared_span.html#afb7dd8ae25c368007c7817ba515fc476", null ],
       [ "get", "classlagrange_1_1_shared_span.html#a634afcc77e520018a8a3ba7df7ee80c4", null ],
       [ "owner", "classlagrange_1_1_shared_span.html#a04b0d5ed3f267ea7d3183eec65c4b3e6", null ],
-      [ "size", "classlagrange_1_1_shared_span.html#a259cb5a711406a8c3e5d937eb9350cca", null ]
+      [ "size", "classlagrange_1_1_shared_span.html#a259cb5a711406a8c3e5d937eb9350cca", null ],
+      [ "has_owner", "classlagrange_1_1_shared_span.html#a8c724b8cb2d1d9e14eb97b697ef3bc75", null ],
+      [ "subspan", "classlagrange_1_1_shared_span.html#a0ae83ff553495aeae653573c27a7551d", null ]
     ] ],
     [ "value_ptr< T, Cloner, Deleter >", "classlagrange_1_1value__ptr.html", null ],
     [ "span", "group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26", null ],
     [ "extent_t", "group__group-utils-misc.html#gae583d66fa771f7d9dd1e1be075699c31", null ],
     [ "enable_fpe", "group__group-utils-misc.html#ga19b64389774c826a71abae902e0b46b9", null ],
     [ "disable_fpe", "group__group-utils-misc.html#gabe7e2f24aa07f2b2e38829ef368a0f59", null ],
+    [ "with_fpe", "group__group-utils-misc.html#gaf18c809b5aa17e77ceca379365c58e79", null ],
     [ "swap", "group__group-utils-misc.html#ga626fd0cc926eb83e8adb607687c3c8e2", null ],
     [ "function_ref", "group__group-utils-misc.html#gabdcfb06e9497d99667ce90201fa5c056", null ],
     [ "hash_combine", "group__group-utils-misc.html#gabc213e8639504f32e944828c1634d13e", null ],

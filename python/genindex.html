@@ -203,9 +203,11 @@
 <li class="toctree-l2"><a class="reference internal" href="autoapi/lagrange/polyddg/index.html">lagrange.polyddg</a></li>
 <li class="toctree-l2"><a class="reference internal" href="autoapi/lagrange/primitive/index.html">lagrange.primitive</a></li>
 <li class="toctree-l2"><a class="reference internal" href="autoapi/lagrange/raycasting/index.html">lagrange.raycasting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autoapi/lagrange/sampling/index.html">lagrange.sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="autoapi/lagrange/scene/index.html">lagrange.scene</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="autoapi/lagrange/scripts/index.html">lagrange.scripts</a><input aria-label="Toggle navigation of lagrange.scripts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="autoapi/lagrange/scripts/meshstat/index.html">lagrange.scripts.meshstat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autoapi/lagrange/scripts/remeshing_utils/index.html">lagrange.scripts.remeshing_utils</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="autoapi/lagrange/serialization/index.html">lagrange.serialization</a></li>
@@ -662,14 +664,18 @@
           <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.TextureList.append">(lagrange.scene.TextureList method)</a>
 </li>
         </ul></li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetsFilter.apply">apply() (lagrange.raycasting.OccludedFacetsFilter method)</a>
+</li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetsFilter.apply_with_view_error">apply_with_view_error() (lagrange.raycasting.OccludedFacetsFilter method)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.CentroidWeightingType.Area">Area (lagrange.core.CentroidWeightingType attribute)</a>
 
         <ul>
           <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.Light.Type.Area">(lagrange.scene.Light.Type attribute)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.DistortionMetric.AreaRatio">AreaRatio (lagrange.core.DistortionMetric attribute)</a>
 </li>
         <li><a href="autoapi/lagrange/io/index.html#lagrange.io.FileEncoding.Ascii">Ascii (lagrange.io.FileEncoding attribute)</a>
@@ -799,6 +805,8 @@
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.Material.AlphaMode.Blend">Blend (lagrange.scene.Material.AlphaMode attribute)</a>
 </li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Compression.Blosc">Blosc (lagrange.volume.Compression attribute)</a>
+</li>
+        <li><a href="autoapi/lagrange/sampling/index.html#lagrange.sampling.blue_noise_sample">blue_noise_sample() (in module lagrange.sampling)</a>
 </li>
         <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.CastMode.BothWays">BothWays (lagrange.raycasting.CastMode attribute)</a>
 </li>
@@ -1028,6 +1036,8 @@
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.compute_vertex_valence">compute_vertex_valence() (in module lagrange.core)</a>
 </li>
+        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.ValueAttributePolicy.ConcatenateIndices">ConcatenateIndices (lagrange.core.ValueAttributePolicy attribute)</a>
+</li>
         <li><a href="autoapi/lagrange/polyddg/index.html#lagrange.polyddg.DifferentialOperators.connection_laplacian">connection_laplacian() (lagrange.polyddg.DifferentialOperators method)</a>
 </li>
         <li><a href="autoapi/lagrange/polyddg/index.html#lagrange.polyddg.DifferentialOperators.connection_laplacian_nrosy">connection_laplacian_nrosy() (lagrange.polyddg.DifferentialOperators method)</a>
@@ -1150,6 +1160,8 @@
 </li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Grid.densify">densify() (lagrange.volume.Grid method)</a>
 </li>
+        <li><a href="autoapi/lagrange/sampling/index.html#lagrange.sampling.DensityError">DensityError</a>
+</li>
         <li><a href="autoapi/lagrange/serialization/index.html#lagrange.serialization.deserialize_mesh">deserialize_mesh() (in module lagrange.serialization)</a>
 </li>
         <li><a href="autoapi/lagrange/serialization/index.html#lagrange.serialization.deserialize_scene">deserialize_scene() (in module lagrange.serialization)</a>
@@ -1266,6 +1278,8 @@
         </ul></li>
         <li><a href="autoapi/lagrange/io/index.html#lagrange.io.SaveOptions.encoding">encoding (lagrange.io.SaveOptions property)</a>
 </li>
+        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.Attribute.ensure_shared_storage">ensure_shared_storage() (lagrange.core.Attribute method)</a>
+</li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.MappingPolicy.Error">Error (lagrange.core.MappingPolicy attribute)</a>
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.AttributeGrowthPolicy.ErrorIfExtenal">ErrorIfExtenal (lagrange.core.AttributeGrowthPolicy attribute)</a>
@@ -1294,11 +1308,13 @@
         </ul></li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.estimate_occluded_facet_measures">estimate_occluded_facet_measures() (in module lagrange.raycasting)</a>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.estimate_facet_visibility">estimate_facet_visibility() (in module lagrange.raycasting)</a>
 </li>
         <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.estimate_occluded_instance_measures">estimate_occluded_instance_measures() (in module lagrange.raycasting)</a>
 </li>
         <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.estimate_occluded_instances">estimate_occluded_instances() (in module lagrange.raycasting)</a>
+</li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetsFilter.estimate_visibility">estimate_visibility() (lagrange.raycasting.OccludedFacetsFilter method)</a>
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.FacetAllocationStrategy.EvenSplit">EvenSplit (lagrange.scene.FacetAllocationStrategy attribute)</a>
 </li>
@@ -1610,6 +1626,8 @@
 </li>
         <li><a href="autoapi/lagrange/texproc/index.html#lagrange.texproc.GradientNormalization">GradientNormalization (class in lagrange.texproc)</a>
 </li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetViewErrorResult.graphcut_smoothness">graphcut_smoothness (lagrange.raycasting.OccludedFacetViewErrorResult property)</a>
+</li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Grid">Grid (class in lagrange.volume)</a>
 </li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Grid.grid_class">grid_class (lagrange.volume.Grid property)</a>
@@ -1905,6 +1923,13 @@
 </li>
         </ul></li>
         <li>
+    lagrange.sampling
+
+        <ul>
+          <li><a href="autoapi/lagrange/sampling/index.html#module-lagrange.sampling">module</a>
+</li>
+        </ul></li>
+        <li>
     lagrange.scene
 
         <ul>
@@ -1923,6 +1948,13 @@
 
         <ul>
           <li><a href="autoapi/lagrange/scripts/meshstat/index.html#module-lagrange.scripts.meshstat">module</a>
+</li>
+        </ul></li>
+        <li>
+    lagrange.scripts.remeshing_utils
+
+        <ul>
+          <li><a href="autoapi/lagrange/scripts/remeshing_utils/index.html#module-lagrange.scripts.remeshing_utils">module</a>
 </li>
         </ul></li>
         <li>
@@ -1953,6 +1985,8 @@
           <li><a href="autoapi/lagrange/texproc/index.html#module-lagrange.texproc">module</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li>
     lagrange.volume
 
@@ -1960,8 +1994,6 @@
           <li><a href="autoapi/lagrange/volume/index.html#module-lagrange.volume">module</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li>
     lagrange.winding
 
@@ -2086,6 +2118,8 @@
         </ul></li>
         <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.InstancingPolicy.Max">Max (lagrange.raycasting.InstancingPolicy attribute)</a>
 </li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetsFilter.max_visibility_threshold">max_visibility_threshold (lagrange.raycasting.OccludedFacetsFilter property)</a>
+</li>
         <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.BuildQuality.Medium">Medium (lagrange.raycasting.BuildQuality attribute)</a>
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.SceneMeshInstance.mesh">mesh (lagrange.scene.SceneMeshInstance property)</a>
@@ -2180,11 +2214,15 @@
 </li>
           <li><a href="autoapi/lagrange/raycasting/index.html#module-lagrange.raycasting">lagrange.raycasting</a>
 </li>
+          <li><a href="autoapi/lagrange/sampling/index.html#module-lagrange.sampling">lagrange.sampling</a>
+</li>
           <li><a href="autoapi/lagrange/scene/index.html#module-lagrange.scene">lagrange.scene</a>
 </li>
           <li><a href="autoapi/lagrange/scripts/index.html#module-lagrange.scripts">lagrange.scripts</a>
 </li>
           <li><a href="autoapi/lagrange/scripts/meshstat/index.html#module-lagrange.scripts.meshstat">lagrange.scripts.meshstat</a>
+</li>
+          <li><a href="autoapi/lagrange/scripts/remeshing_utils/index.html#module-lagrange.scripts.remeshing_utils">lagrange.scripts.remeshing_utils</a>
 </li>
           <li><a href="autoapi/lagrange/serialization/index.html#module-lagrange.serialization">lagrange.serialization</a>
 </li>
@@ -2261,10 +2299,10 @@
           <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.RayHits.normal">(lagrange.raycasting.RayHits property)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.TangentBitangentOptions.normal_attribute_name">normal_attribute_name (lagrange.core.TangentBitangentOptions property)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.Material.normal_scale">normal_scale (lagrange.scene.Material property)</a>
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.Material.normal_texture">normal_texture (lagrange.scene.Material property)</a>
@@ -2311,6 +2349,8 @@
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.SimpleScene3D.num_instances">num_instances() (lagrange.scene.SimpleScene3D method)</a>
 </li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetViewErrorResult.num_isolated_facets">num_isolated_facets (lagrange.raycasting.OccludedFacetViewErrorResult property)</a>
+</li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.SimpleScene3D.num_meshes">num_meshes (lagrange.scene.SimpleScene3D property)</a>
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.SurfaceMesh.num_vertices">num_vertices (lagrange.core.SurfaceMesh property)</a>
@@ -2324,6 +2364,10 @@
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.RayCaster.occluded">occluded() (lagrange.raycasting.RayCaster method)</a>
+</li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetsFilter">OccludedFacetsFilter (class in lagrange.raycasting)</a>
+</li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetViewErrorResult">OccludedFacetViewErrorResult (class in lagrange.raycasting)</a>
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.Material.occlusion_strength">occlusion_strength (lagrange.scene.Material property)</a>
 </li>
@@ -2341,10 +2385,10 @@
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.orient_outward">orient_outward() (in module lagrange.core)</a>
 </li>
-        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.TangentBitangentOptions.orthogonalize_bitangent">orthogonalize_bitangent (lagrange.core.TangentBitangentOptions property)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.TangentBitangentOptions.orthogonalize_bitangent">orthogonalize_bitangent (lagrange.core.TangentBitangentOptions property)</a>
+</li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.Camera.Type.Orthographic">Orthographic (lagrange.scene.Camera.Type attribute)</a>
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.Camera.orthographic_width">orthographic_width (lagrange.scene.Camera property)</a>
@@ -2541,6 +2585,8 @@
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.SurfaceMesh.ref_facet_vertices">ref_facet_vertices() (lagrange.core.SurfaceMesh method)</a>
 </li>
+        <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.SimpleScene3D.ref_instance">ref_instance() (lagrange.scene.SimpleScene3D method)</a>
+</li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.SimpleScene3D.ref_mesh">ref_mesh() (lagrange.scene.SimpleScene3D method)</a>
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.SurfaceMesh.ref_position">ref_position() (lagrange.core.SurfaceMesh method)</a>
@@ -2556,6 +2602,8 @@
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.AttributeCastPolicy.RemapInvalidIndices">RemapInvalidIndices (lagrange.core.AttributeCastPolicy attribute)</a>
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.RemapVerticesOptions">RemapVerticesOptions (class in lagrange.core)</a>
+</li>
+        <li><a href="autoapi/lagrange/scripts/remeshing_utils/index.html#lagrange.scripts.remeshing_utils.remesh_mesh">remesh_mesh() (in module lagrange.scripts.remeshing_utils)</a>
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.RemeshingOptions">RemeshingOptions (class in lagrange.scene)</a>
 </li>
@@ -2601,6 +2649,8 @@
 </li>
         <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.remove_occluded_facets">remove_occluded_facets() (in module lagrange.raycasting)</a>
 </li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.remove_occluded_facets_with_view_error">remove_occluded_facets_with_view_error() (in module lagrange.raycasting)</a>
+</li>
         <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.remove_occluded_instances">remove_occluded_instances() (in module lagrange.raycasting)</a>
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.remove_short_edges">remove_short_edges() (in module lagrange.core)</a>
@@ -2608,6 +2658,8 @@
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.remove_topologically_degenerate_facets">remove_topologically_degenerate_facets() (in module lagrange.core)</a>
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.SurfaceMesh.remove_vertices">remove_vertices() (lagrange.core.SurfaceMesh method)</a>
+</li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetViewErrorResult.removed_fraction">removed_fraction (lagrange.raycasting.OccludedFacetViewErrorResult property)</a>
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.SurfaceMesh.rename_attribute">rename_attribute() (lagrange.core.SurfaceMesh method)</a>
 </li>
@@ -2622,6 +2674,8 @@
         <li><a href="autoapi/lagrange/packing/index.html#lagrange.packing.repack_uv_charts">repack_uv_charts() (in module lagrange.packing)</a>
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.UninstantiatedMeshesStrategy.ReplaceWithEmpty">ReplaceWithEmpty (lagrange.scene.UninstantiatedMeshesStrategy attribute)</a>
+</li>
+        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.ValueAttributePolicy.RequireEqual">RequireEqual (lagrange.core.ValueAttributePolicy attribute)</a>
 </li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Grid.resample">resample() (lagrange.volume.Grid method)</a>
 </li>
@@ -2657,9 +2711,15 @@
   <h2>S</h2>
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="autoapi/lagrange/sampling/index.html#lagrange.sampling.sample_blue_noise">sample_blue_noise() (in module lagrange.sampling)</a>
+</li>
+        <li><a href="autoapi/lagrange/sampling/index.html#lagrange.sampling.sample_epsilon">sample_epsilon() (in module lagrange.sampling)</a>
+</li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Grid.sample_trilinear_index_space">sample_trilinear_index_space() (lagrange.volume.Grid method)</a>
 </li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Grid.sample_trilinear_world_space">sample_trilinear_world_space() (lagrange.volume.Grid method)</a>
+</li>
+        <li><a href="autoapi/lagrange/sampling/index.html#lagrange.sampling.sample_uniform">sample_uniform() (in module lagrange.sampling)</a>
 </li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Grid.save">save() (lagrange.volume.Grid method)</a>
 </li>
@@ -2743,14 +2803,18 @@
 </li>
         <li><a href="autoapi/lagrange/polyddg/index.html#lagrange.polyddg.DifferentialOperators.shape_operator">shape_operator() (lagrange.polyddg.DifferentialOperators method)</a>
 </li>
-        <li><a href="autoapi/lagrange/polyddg/index.html#lagrange.polyddg.DifferentialOperators.sharp">sharp() (lagrange.polyddg.DifferentialOperators method)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="autoapi/lagrange/polyddg/index.html#lagrange.polyddg.DifferentialOperators.sharp">sharp() (lagrange.polyddg.DifferentialOperators method)</a>
+</li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.Attribute.shrink_policy">shrink_policy (lagrange.core.Attribute property)</a>
 </li>
-        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.SurfaceMesh.shrink_to_fit">shrink_to_fit() (lagrange.core.SurfaceMesh method)</a>
+        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.Attribute.shrink_to_fit">shrink_to_fit() (lagrange.core.Attribute method)</a>
+
+        <ul>
+          <li><a href="autoapi/lagrange/core/index.html#lagrange.core.SurfaceMesh.shrink_to_fit">(lagrange.core.SurfaceMesh method)</a>
 </li>
+        </ul></li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Sign">Sign (class in lagrange.volume)</a>
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.AttributeGrowthPolicy.SilentCopy">SilentCopy (lagrange.core.AttributeGrowthPolicy attribute)</a>
@@ -2879,6 +2943,8 @@
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/lagrange/image/index.html#lagrange.image.ImageChannel.three">three (lagrange.image.ImageChannel attribute)</a>
 </li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetViewErrorResult.threshold">threshold (lagrange.raycasting.OccludedFacetViewErrorResult property)</a>
+</li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Grid.to_buffer">to_buffer() (lagrange.volume.Grid method)</a>
 </li>
         <li><a href="autoapi/lagrange/scripts/meshstat/index.html#lagrange.scripts.meshstat.to_jsonable">to_jsonable() (in module lagrange.scripts.meshstat)</a>
@@ -2947,6 +3013,8 @@
           <li><a href="autoapi/lagrange/core/index.html#lagrange.core.NormalWeightingType.Uniform">(lagrange.core.NormalWeightingType attribute)</a>
 </li>
         </ul></li>
+        <li><a href="autoapi/lagrange/sampling/index.html#lagrange.sampling.uniform_sample">uniform_sample() (in module lagrange.sampling)</a>
+</li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.unify_index_buffer">unify_index_buffer() (in module lagrange.core)</a>
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.RemeshingOptions.uninstantiated_meshes_strategy">uninstantiated_meshes_strategy (lagrange.scene.RemeshingOptions property)</a>
@@ -3015,9 +3083,9 @@
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.AttributeElement.Value">Value (lagrange.core.AttributeElement attribute)</a>
 </li>
-        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.IndexedAttribute.values">values (lagrange.core.IndexedAttribute property)</a>
+        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.ValueAttributePolicy">ValueAttributePolicy (class in lagrange.core)</a>
 </li>
-        <li><a href="autoapi/lagrange/index.html#lagrange.variant">variant (in module lagrange)</a>
+        <li><a href="autoapi/lagrange/core/index.html#lagrange.core.IndexedAttribute.values">values (lagrange.core.IndexedAttribute property)</a>
 </li>
         <li><a href="autoapi/lagrange/core/index.html#lagrange.core.AttributeUsage.Vector">Vector (lagrange.core.AttributeUsage attribute)</a>
 </li>
@@ -3093,7 +3161,11 @@
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Sign.WindingNumber">WindingNumber (lagrange.volume.Sign attribute)</a>
 </li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetViewErrorResult.within_error_budget">within_error_budget (lagrange.raycasting.OccludedFacetViewErrorResult property)</a>
+</li>
         <li><a href="autoapi/lagrange/volume/index.html#lagrange.volume.Grid.world_to_index">world_to_index() (lagrange.volume.Grid method)</a>
+</li>
+        <li><a href="autoapi/lagrange/raycasting/index.html#lagrange.raycasting.OccludedFacetViewErrorResult.worst_view_error">worst_view_error (lagrange.raycasting.OccludedFacetViewErrorResult property)</a>
 </li>
         <li><a href="autoapi/lagrange/scene/index.html#lagrange.scene.Texture.WrapMode.Wrap">Wrap (lagrange.scene.Texture.WrapMode attribute)</a>
 </li>

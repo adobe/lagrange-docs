@@ -125,21 +125,47 @@ $(function(){initNavTree('structlagrange_1_1scene_1_1_scene_mesh_instance.html',
   <div class="summary">
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structlagrange_1_1scene_1_1_scene_mesh_instance-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">SceneMeshInstance Struct Reference</div></div>
+  <div class="headertitle"><div class="title">SceneMeshInstance Struct Reference<div class="ingroups"><a class="el" href="group__module-scene.html">Scene Module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>A mesh reference and its instance-specific material bindings, attached to a Node.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="include_2lagrange_2scene_2scene_8h_source.html">lagrange/scene/Scene.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a20faeeb888e27ed0f65ef66925929667" id="r_a20faeeb888e27ed0f65ef66925929667"><td class="memItemLeft" align="right" valign="top"><a id="a20faeeb888e27ed0f65ef66925929667" name="a20faeeb888e27ed0f65ef66925929667"></a>
-ElementId&#160;</td><td class="memItemRight" valign="bottom"><b>mesh</b> = invalid_element</td></tr>
+<a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a>&#160;</td><td class="memItemRight" valign="bottom"><b>mesh</b> = <a class="el" href="group__module-scene.html#gabcfc6111948248269f9343761b98a57b">invalid_element</a></td></tr>
+<tr class="memdesc:a20faeeb888e27ed0f65ef66925929667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index into Scene::meshes, or invalid_element when unset. The instance does not own the mesh. <br /></td></tr>
 <tr class="separator:a20faeeb888e27ed0f65ef66925929667"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaa8d250cd23035228adc8af5de6959a2" id="r_aaa8d250cd23035228adc8af5de6959a2"><td class="memItemLeft" align="right" valign="top"><a id="aaa8d250cd23035228adc8af5de6959a2" name="aaa8d250cd23035228adc8af5de6959a2"></a>
-SafeVector&lt; ElementId &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>materials</b></td></tr>
+<tr class="memitem:aaa8d250cd23035228adc8af5de6959a2" id="r_aaa8d250cd23035228adc8af5de6959a2"><td class="memItemLeft" align="right" valign="top">SafeVector&lt; <a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa8d250cd23035228adc8af5de6959a2">materials</a></td></tr>
+<tr class="memdesc:aaa8d250cd23035228adc8af5de6959a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global indices into Scene::materials.  <br /></td></tr>
 <tr class="separator:aaa8d250cd23035228adc8af5de6959a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A mesh reference and its instance-specific material bindings, attached to a Node. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="aaa8d250cd23035228adc8af5de6959a2" name="aaa8d250cd23035228adc8af5de6959a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa8d250cd23035228adc8af5de6959a2">&#9670;&#160;</a></span>materials</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SafeVector&lt;<a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a>&gt; materials</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Global indices into Scene::materials. </p>
+<p>A mesh's one-channel <code>material_id</code> facet attribute stores local indices into this list, not global scene material indices. Without that attribute, scene-to-mesh conversion assigns the first material to every facet; an empty list means no material. </p>
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>lagrange/scene/<a class="el" href="include_2lagrange_2scene_2_scene_8h_source.html">Scene.h</a></li>
+<li>lagrange/scene/<a class="el" href="include_2lagrange_2scene_2scene_8h_source.html">Scene.h</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -147,7 +173,7 @@ SafeVector&lt; ElementId &gt;&#160;</td><td class="memItemRight" valign="bottom"
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacelagrange.html">lagrange</a></li><li class="navelem"><b>scene</b></li><li class="navelem"><a class="el" href="structlagrange_1_1scene_1_1_scene_mesh_instance.html">SceneMeshInstance</a></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

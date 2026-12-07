@@ -126,20 +126,19 @@ $(function(){initNavTree('structlagrange_1_1scene_1_1_image_buffer_experimental.
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structlagrange_1_1scene_1_1_image_buffer_experimental-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">ImageBufferExperimental Struct Reference</div></div>
+  <div class="headertitle"><div class="title">ImageBufferExperimental Struct Reference<div class="ingroups"><a class="el" href="group__module-scene.html">Scene Module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Minimalistic image data structure that stores the raw image data.  
+<p>Minimal image buffer storing interleaved channel values in row-major (y, x, channel) order.  
  <a href="#details">More...</a></p>
 
-<p><code>#include &lt;<a class="el" href="include_2lagrange_2scene_2_scene_8h_source.html">lagrange/scene/Scene.h</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="include_2lagrange_2scene_2scene_8h_source.html">lagrange/scene/Scene.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a5127dad65f82ce52ea51562cbdb455c6" id="r_a5127dad65f82ce52ea51562cbdb455c6"><td class="memItemLeft" align="right" valign="top"><a id="a5127dad65f82ce52ea51562cbdb455c6" name="a5127dad65f82ce52ea51562cbdb455c6"></a>
-size_t&#160;</td><td class="memItemRight" valign="bottom"><b>get_bits_per_element</b> () const</td></tr>
-<tr class="memdesc:a5127dad65f82ce52ea51562cbdb455c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the size of an element in bits. <br /></td></tr>
+<tr class="memitem:a5127dad65f82ce52ea51562cbdb455c6" id="r_a5127dad65f82ce52ea51562cbdb455c6"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5127dad65f82ce52ea51562cbdb455c6">get_bits_per_element</a> () const</td></tr>
+<tr class="memdesc:a5127dad65f82ce52ea51562cbdb455c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the scalar element size in bits, or zero for an unsupported element_type.  <br /></td></tr>
 <tr class="separator:a5127dad65f82ce52ea51562cbdb455c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -158,17 +157,38 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>num_channels</b> = 
 <tr class="separator:ae072a7d737d3528b7abe7833ccba24a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa096c2e95899c1d2b2869e1c23cca104" id="r_aa096c2e95899c1d2b2869e1c23cca104"><td class="memItemLeft" align="right" valign="top"><a id="aa096c2e95899c1d2b2869e1c23cca104" name="aa096c2e95899c1d2b2869e1c23cca104"></a>
 <a class="el" href="group__group-surfacemesh-attr.html#gaa6b9ce91409ac67b7b5319cf573f66b8">AttributeValueType</a>&#160;</td><td class="memItemRight" valign="bottom"><b>element_type</b></td></tr>
-<tr class="memdesc:aa096c2e95899c1d2b2869e1c23cca104"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scalar type of the elements in the buffer. <br /></td></tr>
+<tr class="memdesc:aa096c2e95899c1d2b2869e1c23cca104"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scalar type of each channel value; must be set before interpreting data. <br /></td></tr>
 <tr class="separator:aa096c2e95899c1d2b2869e1c23cca104"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac2971049b9d54f3e3a4a6b6c6f6d7d64" id="r_ac2971049b9d54f3e3a4a6b6c6f6d7d64"><td class="memItemLeft" align="right" valign="top"><a id="ac2971049b9d54f3e3a4a6b6c6f6d7d64" name="ac2971049b9d54f3e3a4a6b6c6f6d7d64"></a>
 std::vector&lt; unsigned char &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>data</b></td></tr>
-<tr class="memdesc:ac2971049b9d54f3e3a4a6b6c6f6d7d64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw buffer of size (width * height * num_channels * num_bits_per_element / 8) bytes containing image data. <br /></td></tr>
+<tr class="memdesc:ac2971049b9d54f3e3a4a6b6c6f6d7d64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw image data, with width * height * num_channels channel values of element_type. <br /></td></tr>
 <tr class="separator:ac2971049b9d54f3e3a4a6b6c6f6d7d64"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Minimalistic image data structure that stores the raw image data. </p>
-</div><hr/>The documentation for this struct was generated from the following files:<ul>
-<li>lagrange/scene/<a class="el" href="include_2lagrange_2scene_2_scene_8h_source.html">Scene.h</a></li>
+<div class="textblock"><p>Minimal image buffer storing interleaved channel values in row-major (y, x, channel) order. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5127dad65f82ce52ea51562cbdb455c6" name="a5127dad65f82ce52ea51562cbdb455c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5127dad65f82ce52ea51562cbdb455c6">&#9670;&#160;</a></span>get_bits_per_element()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t get_bits_per_element </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gets the scalar element size in bits, or zero for an unsupported element_type. </p>
+<dl class="section warning"><dt>Warning</dt><dd>Floating-point cases currently return sizeof(float) or sizeof(double) in bytes, unlike the bit counts returned for integer types. </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>lagrange/scene/<a class="el" href="include_2lagrange_2scene_2scene_8h_source.html">Scene.h</a></li>
 <li><b>Scene.cpp</b></li>
 </ul>
 </div><!-- contents -->
@@ -177,7 +197,7 @@ std::vector&lt; unsigned char &gt;&#160;</td><td class="memItemRight" valign="bo
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacelagrange.html">lagrange</a></li><li class="navelem"><b>scene</b></li><li class="navelem"><a class="el" href="structlagrange_1_1scene_1_1_image_buffer_experimental.html">ImageBufferExperimental</a></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

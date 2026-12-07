@@ -16,5 +16,7 @@ var searchData=
   ['with_5findexed_5fnormal_13',['with_indexed_normal',['../structlagrange_1_1testing_1_1_create_options.html#ab9e1f0a8c656339294777c77bdfc8958',1,'lagrange::testing::CreateOptions']]],
   ['with_5findexed_5fuv_14',['with_indexed_uv',['../structlagrange_1_1testing_1_1_create_options.html#a999b2e354435f874d83972e53b11391b',1,'lagrange::testing::CreateOptions']]],
   ['with_5fstroke_15',['with_stroke',['../structlagrange_1_1image__io_1_1_s_v_g_setting.html#a929724277f3f789a589a1c700be6553f',1,'lagrange::image_io::SVGSetting']]],
-  ['with_5ftop_5fcap_16',['with_top_cap',['../structlagrange_1_1primitive_1_1_primitive_options.html#a023f9dd42026382d00c90fbc0bba0ab6',1,'lagrange::primitive::PrimitiveOptions']]]
+  ['with_5ftop_5fcap_16',['with_top_cap',['../structlagrange_1_1primitive_1_1_primitive_options.html#a023f9dd42026382d00c90fbc0bba0ab6',1,'lagrange::primitive::PrimitiveOptions']]],
+  ['within_5ferror_5fbudget_17',['within_error_budget',['../structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html#aa3bf671936d43d86b527910bb4e5bc23',1,'lagrange::raycasting::OccludedFacetViewErrorResult']]],
+  ['worst_5fview_5ferror_18',['worst_view_error',['../structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html#a596bd2e3a42e809a8bab5391f4cc504c',1,'lagrange::raycasting::OccludedFacetViewErrorResult']]]
 ];

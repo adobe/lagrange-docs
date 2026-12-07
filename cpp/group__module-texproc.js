@@ -1,5 +1,9 @@
 var group__module_texproc =
 [
+    [ "ExtractMeshWithAlphaMaskOptions", "structlagrange_1_1texproc_1_1_extract_mesh_with_alpha_mask_options.html", [
+      [ "texcoord_id", "structlagrange_1_1texproc_1_1_extract_mesh_with_alpha_mask_options.html#ad5f0215eb34230c90f219d3c53f3d73d", null ],
+      [ "alpha_threshold", "structlagrange_1_1texproc_1_1_extract_mesh_with_alpha_mask_options.html#aa3603c0b6518ddf5651f31812c420b12", null ]
+    ] ],
     [ "DilationOptions", "structlagrange_1_1texproc_1_1_dilation_options.html", [
       [ "dilation_radius", "structlagrange_1_1texproc_1_1_dilation_options.html#aafe07fb996dbe96587928bfcb3014225", null ],
       [ "output_position_map", "structlagrange_1_1texproc_1_1_dilation_options.html#a704ca18e65e47f1ecd632e64e95c867a", null ]
@@ -59,6 +63,7 @@ var group__module_texproc =
       [ "PerEdge", "group__module-texproc.html#gga6e251cd8be4ef5b980f20d9135b00e50aca60a793e8941dba0ac337d452092cd8", null ],
       [ "PerTexelSqrt", "group__module-texproc.html#gga6e251cd8be4ef5b980f20d9135b00e50ac3c56ab1ff7f68e13b60a1f351b81b21", null ]
     ] ],
+    [ "extract_mesh_with_alpha_mask", "group__module-texproc.html#ga675c1998a8a76b5da436c971855d4988", null ],
     [ "geodesic_dilation", "group__module-texproc.html#gafaf64c79dd34d7d6fa0ce97f0508a00f", null ],
     [ "texture_compositing", "group__module-texproc.html#gab3d8e8517a29a00717c081623b77ba66", null ],
     [ "texture_filtering", "group__module-texproc.html#ga33d082d0dd355fd8e6cc854b566fc37d", null ],

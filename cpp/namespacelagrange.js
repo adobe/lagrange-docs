@@ -36,6 +36,7 @@ var namespacelagrange =
     [ "ChainEdgesOptions", "structlagrange_1_1_chain_edges_options.html", "structlagrange_1_1_chain_edges_options" ],
     [ "ChainEdgesResult", "structlagrange_1_1_chain_edges_result.html", "structlagrange_1_1_chain_edges_result" ],
     [ "CloseSmallHolesOptions", "structlagrange_1_1_close_small_holes_options.html", "structlagrange_1_1_close_small_holes_options" ],
+    [ "CombineMeshesOptions", "structlagrange_1_1_combine_meshes_options.html", "structlagrange_1_1_combine_meshes_options" ],
     [ "ComponentOptions", "structlagrange_1_1_component_options.html", "structlagrange_1_1_component_options" ],
     [ "ComputePointcloudPCAOptions", "structlagrange_1_1_compute_pointcloud_p_c_a_options.html", "structlagrange_1_1_compute_pointcloud_p_c_a_options" ],
     [ "Connectivity", "classlagrange_1_1_connectivity.html", null ],
@@ -209,6 +210,10 @@ var namespacelagrange =
     [ "AttributeValueType", "group__group-surfacemesh-attr.html#gaa6b9ce91409ac67b7b5319cf573f66b8", [
       [ "LA_X_attribute_value_type_enum", "group__group-surfacemesh-attr.html#ggaa6b9ce91409ac67b7b5319cf573f66b8aaeb8dcf28eadfda06e20b664896d316a", null ]
     ] ],
+    [ "ValueAttributePolicy", "group__group-surfacemesh-utils.html#gad0a09abac0efb9d3d60cbd9770b98893", [
+      [ "RequireEqual", "group__group-surfacemesh-utils.html#ggad0a09abac0efb9d3d60cbd9770b98893a55b7c0fa56fd294a4882b225c34491af", null ],
+      [ "ConcatenateIndices", "group__group-surfacemesh-utils.html#ggad0a09abac0efb9d3d60cbd9770b98893aff4d1fc04114b9de7cdbcf5d610a2b8c", null ]
+    ] ],
     [ "DistortionMetric", "group__group-surfacemesh-utils.html#gadab1480827f4522cbf1f9e1d4c28db91", [
       [ "Dirichlet", "group__group-surfacemesh-utils.html#ggadab1480827f4522cbf1f9e1d4c28db91abac152b762896edff34ed668ae1a546f", null ],
       [ "InverseDirichlet", "group__group-surfacemesh-utils.html#ggadab1480827f4522cbf1f9e1d4c28db91a541c024e21b5989aa74764f7c362dfd2", null ],
@@ -256,6 +261,9 @@ var namespacelagrange =
     [ "combine_meshes", "group__group-surfacemesh-utils.html#ga363707c2e65474638292c738c072868c", null ],
     [ "combine_meshes", "group__group-surfacemesh-utils.html#ga07291901c4f594454dfafb0764f4dad5", null ],
     [ "combine_meshes", "group__group-surfacemesh-utils.html#ga9e874e29c25e3a587a9352147e36772d", null ],
+    [ "combine_meshes", "group__group-surfacemesh-utils.html#ga6bbfb58334e7c46516e34791f4962b7a", null ],
+    [ "combine_meshes", "group__group-surfacemesh-utils.html#ga8c00912718dbdf94276cb0f31923e3b3", null ],
+    [ "combine_meshes", "group__group-surfacemesh-utils.html#ga4a2c81b8fdb9ba8ae30d76e523a076ad", null ],
     [ "move_data", "namespacelagrange.html#a45f1c6cc55a36fae54bcd3723d8255e2", null ],
     [ "to_shared_ptr", "namespacelagrange.html#a3d708c9fd9f08299ea623082bd61cb5e", null ],
     [ "compute_facet_area", "group__group-surfacemesh-utils.html#ga579af81b3ee4ae244a8b5cb92fc76d5c", null ],
@@ -265,7 +273,7 @@ var namespacelagrange =
     [ "compute_mesh_area", "group__group-surfacemesh-utils.html#ga685d104f63c148710e7f8e3ffb2bb779", null ],
     [ "compute_mesh_area", "group__group-surfacemesh-utils.html#gad3b913ec3b353ba77d4b71549e8079a1", null ],
     [ "compute_uv_area", "group__group-surfacemesh-utils.html#ga1a4db8fae2a8f84bbc6891098f86c988", null ],
-    [ "compute_barycentric_coordinates", "namespacelagrange.html#a9401f16e9e8981b93819bbee5aa846b5", null ],
+    [ "compute_barycentric_coordinates", "namespacelagrange.html#ad08c71b157e982c24463cdcd0449bac1", null ],
     [ "compute_facet_centroid", "group__group-surfacemesh-utils.html#ga9362d326a1cbd65aca95f481bc2d5e3c", null ],
     [ "compute_mesh_centroid", "group__group-surfacemesh-utils.html#gae64040c03275b07fff5b820f2a61d0ba", null ],
     [ "compute_components", "group__group-surfacemesh-utils.html#gafedc8c0d66af62d6f3d540465c0018c6", null ],
@@ -391,6 +399,7 @@ var namespacelagrange =
     [ "print", "namespacelagrange.html#a5de73cba9c92c27d529e2191847f3959", null ],
     [ "enable_fpe", "group__group-utils-misc.html#ga19b64389774c826a71abae902e0b46b9", null ],
     [ "disable_fpe", "group__group-utils-misc.html#gabe7e2f24aa07f2b2e38829ef368a0f59", null ],
+    [ "with_fpe", "group__group-utils-misc.html#gaf18c809b5aa17e77ceca379365c58e79", null ],
     [ "swap", "group__group-utils-misc.html#ga626fd0cc926eb83e8adb607687c3c8e2", null ],
     [ "function_ref", "group__group-utils-misc.html#gabdcfb06e9497d99667ce90201fa5c056", null ],
     [ "sqr_minimum_distance", "namespacelagrange.html#a97a32187970858cfc546d8db05b5ca21", null ],
@@ -460,6 +469,6 @@ var namespacelagrange =
     [ "facet_ref", "group__group-surfacemesh-views.html#gae8c34105b292c12cff41b1dec4bca137", null ],
     [ "facet_view", "group__group-surfacemesh-views.html#ga8a158f542405b5b869533b691f18ed8d", null ],
     [ "weld_indexed_attribute", "group__group-surfacemesh-attr-utils.html#gac25160103a579bb49738ba559ec85fb8", null ],
-    [ "save_graph_off", "namespacelagrange.html#af340c73b9a59c952f039a0e458b517cb", null ],
-    [ "save_graph", "namespacelagrange.html#a27242b785bed719baa0d9e79f341aa72", null ]
+    [ "save_graph_off", "group__module-io.html#gaf340c73b9a59c952f039a0e458b517cb", null ],
+    [ "save_graph", "group__module-io.html#ga27242b785bed719baa0d9e79f341aa72", null ]
 ];

@@ -122,20 +122,350 @@ $(function(){initNavTree('group__module-volume.html',''); initResizable(true); }
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">Volume Module</div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>Volumetric mesh representations.  
-</p>
+<a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1volume_1_1_mesh_to_volume_options.html">MeshToVolumeOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mesh to volume conversion options.  <a href="structlagrange_1_1volume_1_1_mesh_to_volume_options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1volume_1_1_normals_from_volume_options.html">NormalsFromVolumeOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normals from volume options.  <a href="structlagrange_1_1volume_1_1_normals_from_volume_options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlagrange_1_1volume_1_1_smoothed_mesh_gradient_field.html">SmoothedMeshGradientField</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A world-space direction field obtained by Gaussian-filtering a winding-number signed distance field and differentiating the filtered scalar field.  <a href="classlagrange_1_1volume_1_1_smoothed_mesh_gradient_field.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1volume_1_1_volume_to_mesh_options.html">VolumeToMeshOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Volume to mesh isosurfacing options.  <a href="structlagrange_1_1volume_1_1_volume_to_mesh_options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:gadf238fe2d1345aaaba0193cf52e90822" id="r_gadf238fe2d1345aaaba0193cf52e90822"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadf238fe2d1345aaaba0193cf52e90822">LA_VOLUME_GRID_X</a>(mode,  data)</td></tr>
+<tr class="memdesc:gadf238fe2d1345aaaba0193cf52e90822"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a href="https://en.wikipedia.org/wiki/X_Macro">X Macro</a> arguments for the lagrange::volume::Grid&lt;&gt; class (which is an alias for the common OpenVDB grid).  <br /></td></tr>
+<tr class="separator:gadf238fe2d1345aaaba0193cf52e90822"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gaf4f251ffa5b517dd08d66781b4aa6b51" id="r_gaf4f251ffa5b517dd08d66781b4aa6b51"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:gaf4f251ffa5b517dd08d66781b4aa6b51"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid</a></td></tr>
+<tr class="memdesc:gaf4f251ffa5b517dd08d66781b4aa6b51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias for OpenVDB's common grid types.  <br /></td></tr>
+<tr class="separator:gaf4f251ffa5b517dd08d66781b4aa6b51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gaba4148fe13c76dc2914d955a8bf8bc35" id="r_gaba4148fe13c76dc2914d955a8bf8bc35"><td class="memTemplParams" colspan="2">template&lt;typename GridType, typename Derived&gt; </td></tr>
+<tr class="memitem:gaba4148fe13c76dc2914d955a8bf8bc35"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gaba4148fe13c76dc2914d955a8bf8bc35">fill_with_spheres</a> (const GridType &amp;grid, Eigen::PlainObjectBase&lt; Derived &gt; &amp;spheres, int max_spheres, bool overlapping=false)</td></tr>
+<tr class="memdesc:gaba4148fe13c76dc2914d955a8bf8bc35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a solid volume with spheres of varying radii.  <br /></td></tr>
+<tr class="separator:gaba4148fe13c76dc2914d955a8bf8bc35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaadd383498b302cec6f6b9efcb58bd8b7" id="r_gaadd383498b302cec6f6b9efcb58bd8b7"><td class="memTemplParams" colspan="2">template&lt;typename GridScalar = float, typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:gaadd383498b302cec6f6b9efcb58bd8b7"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gaadd383498b302cec6f6b9efcb58bd8b7">mesh_to_volume</a> (const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;mesh, const <a class="el" href="structlagrange_1_1volume_1_1_mesh_to_volume_options.html">MeshToVolumeOptions</a> &amp;options={}) -&gt; typename <a class="el" href="#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid</a>&lt; GridScalar &gt;::Ptr</td></tr>
+<tr class="memdesc:gaadd383498b302cec6f6b9efcb58bd8b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a mesh to an OpenVDB sparse voxel grid.  <br /></td></tr>
+<tr class="separator:gaadd383498b302cec6f6b9efcb58bd8b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadefecce6bd3795a8557bafa55b5ee689" id="r_gadefecce6bd3795a8557bafa55b5ee689"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, typename GridScalar&gt; </td></tr>
+<tr class="memitem:gadefecce6bd3795a8557bafa55b5ee689"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gadefecce6bd3795a8557bafa55b5ee689">sample_vertex_normal</a> (<a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;mesh, const <a class="el" href="#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid</a>&lt; GridScalar &gt; &amp;grid, const <a class="el" href="structlagrange_1_1volume_1_1_normals_from_volume_options.html">NormalsFromVolumeOptions</a> &amp;options={})</td></tr>
+<tr class="memdesc:gadefecce6bd3795a8557bafa55b5ee689"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample vertex normals from a SDF grid.  <br /></td></tr>
+<tr class="separator:gadefecce6bd3795a8557bafa55b5ee689"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf930717a1286690583d4c9f70ddda45e" id="r_gaf930717a1286690583d4c9f70ddda45e"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="classlagrange_1_1_mesh.html">MeshType</a>, typename GridScalar&gt; </td></tr>
+<tr class="memitem:gaf930717a1286690583d4c9f70ddda45e"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gaf930717a1286690583d4c9f70ddda45e">volume_to_mesh</a> (const <a class="el" href="#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid</a>&lt; GridScalar &gt; &amp;grid, const <a class="el" href="structlagrange_1_1volume_1_1_volume_to_mesh_options.html">VolumeToMeshOptions</a> &amp;options={}) -&gt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; typename MeshType::Scalar, typename MeshType::Index &gt;</td></tr>
+<tr class="memdesc:gaf930717a1286690583d4c9f70ddda45e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mesh the isosurface of a OpenVDB sparse voxel grid.  <br /></td></tr>
+<tr class="separator:gaf930717a1286690583d4c9f70ddda45e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Volumetric mesh representations. </p>
-<p>Convert between meshes and volumetric grids, fill volumes with spheres, and sample volumetric quantities. </p>
+<ul>
+<li>Create and persist sparse voxel grids from meshes or point samples: <a class="el" href="#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid</a>, <a class="el" href="#gaadd383498b302cec6f6b9efcb58bd8b7">mesh_to_volume</a>.</li>
+<li>Sample and process grids with coordinate transforms, resampling, offsets, redistancing, and CSG operations.</li>
+<li>Convert volumetric grids to surface meshes: <a class="el" href="#gaf930717a1286690583d4c9f70ddda45e">volume_to_mesh</a>. </li>
+</ul>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="gadf238fe2d1345aaaba0193cf52e90822" name="gadf238fe2d1345aaaba0193cf52e90822"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadf238fe2d1345aaaba0193cf52e90822">&#9670;&#160;</a></span>LA_VOLUME_GRID_X</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LA_VOLUME_GRID_X</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/volume/GridTypes.h&gt;</code></p>
+<b>Value:</b><div class="fragment"><div class="line">    LA_X_##mode(data, <span class="keywordtype">float</span>) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">double</span>)</div>
+</div><!-- fragment -->
+<p><a href="https://en.wikipedia.org/wiki/X_Macro">X Macro</a> arguments for the lagrange::volume::Grid&lt;&gt; class (which is an alias for the common OpenVDB grid). </p>
+<p>Since other modules might need to explicitly instantiate their own functions, this file is a public header.</p>
+<p>Use in a .cpp as follows:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;lagrange/volume/GridTypes.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#define LA_X_foo(_, Scalar) template void my_function(const Grid&lt;Scalar&gt; &amp;);</span></div>
+<div class="line"><a class="code hl_define" href="#gadf238fe2d1345aaaba0193cf52e90822">LA_VOLUME_GRID_X</a>(foo, 0)</div>
+<div class="ttc" id="agroup__module-volume_html_gadf238fe2d1345aaaba0193cf52e90822"><div class="ttname"><a href="#gadf238fe2d1345aaaba0193cf52e90822">LA_VOLUME_GRID_X</a></div><div class="ttdeci">#define LA_VOLUME_GRID_X(mode, data)</div><div class="ttdoc">X Macro arguments for the lagrange::volume::Grid&lt;&gt; class (which is an alias for the common OpenVDB gr...</div><div class="ttdef"><b>Definition</b> GridTypes.h:48</div></div>
+</div><!-- fragment --><p>The optional <code>data</code> argument can forwarded to other macros, in order to implement cartesian products when instantiating nested types.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>Suffix to apply to the LA_X_* macro. </td></tr>
+    <tr><td class="paramname">data</td><td>Data to be passed around as the first argument of the X macro.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Expansion of LA_X_#mode() for each type to be instantiated. </dd></dl>
+
+</div>
+</div>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="gaf4f251ffa5b517dd08d66781b4aa6b51" name="gaf4f251ffa5b517dd08d66781b4aa6b51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf4f251ffa5b517dd08d66781b4aa6b51">&#9670;&#160;</a></span>Grid</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/volume/types.h&gt;</code></p>
+<b>Initial value:</b><div class="fragment"><div class="line"> openvdb::Grid&lt;</div>
+<div class="line">    </div>
+<div class="line">    </div>
+<div class="line">    </div>
+<div class="line">    </div>
+<div class="line">    </div>
+<div class="line">    </div>
+<div class="line">    </div>
+<div class="line">    </div>
+<div class="line">    </div>
+<div class="line">    openvdb::tree::Tree&lt;</div>
+<div class="line">        openvdb::tree::RootNode&lt;</div>
+<div class="line">            openvdb::tree::InternalNode&lt;</div>
+<div class="line">                openvdb::tree::InternalNode&lt;</div>
+<div class="line">                    openvdb::tree::LeafNode&lt;T, 3&gt;,</div>
+<div class="line">                    4&gt;,</div>
+<div class="line">                5</div>
+<div class="line">            &gt;</div>
+<div class="line">        &gt;</div>
+<div class="line">    &gt;</div>
+<div class="line">&gt;</div>
+</div><!-- fragment -->
+<p>Alias for OpenVDB's common grid types. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gaba4148fe13c76dc2914d955a8bf8bc35" name="gaba4148fe13c76dc2914d955a8bf8bc35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaba4148fe13c76dc2914d955a8bf8bc35">&#9670;&#160;</a></span>fill_with_spheres()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename GridType, typename Derived&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void fill_with_spheres </td>
+          <td>(</td>
+          <td class="paramtype">const GridType &amp;</td>          <td class="paramname"><span class="paramname"><em>grid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Eigen::PlainObjectBase&lt; Derived &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>spheres</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>max_spheres</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>overlapping</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/volume/fill_with_spheres.h&gt;</code></p>
+
+<p>Fill a solid volume with spheres of varying radii. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">grid</td><td>Input volume. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">spheres</td><td>N x 4 array of sphere centers + radii. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">max_spheres</td><td>Maximum number of sphere. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">overlapping</td><td>Whether to allow overlapping spheres or not.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">GridType</td><td>OpenVDB grid type. </td></tr>
+    <tr><td class="paramname">Derived</td><td>Matrix type to store sphere data. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaadd383498b302cec6f6b9efcb58bd8b7" name="gaadd383498b302cec6f6b9efcb58bd8b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaadd383498b302cec6f6b9efcb58bd8b7">&#9670;&#160;</a></span>mesh_to_volume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename GridScalar = float, typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">auto mesh_to_volume </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1volume_1_1_mesh_to_volume_options.html">MeshToVolumeOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;) -&gt; typename <a class="el" href="#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid</a>&lt;GridScalar&gt;::Ptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/volume/mesh_to_volume.h&gt;</code></p>
+
+<p>Converts a mesh to an OpenVDB sparse voxel grid. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>Input mesh. Must be a triangle mesh, a quad mesh, a quad-dominant mesh, or contain edges (size-2 facets) and/or points (size-1 facets). For hybrid meshes, facet sizes 1-4 are supported. Size-1 and size-2 facets are forwarded to the OpenVDB adapter as degenerate triangles for all signing methods (FloodFill, WindingNumber, Unsigned). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>Conversion options.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">GridScalar</td><td>Output OpenVDB Grid scalar type. Only float or double are supported. </td></tr>
+    <tr><td class="paramname">Scalar</td><td>Mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Mesh index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>OpenVDB grid. </dd></dl>
+
+</div>
+</div>
+<a id="gadefecce6bd3795a8557bafa55b5ee689" name="gadefecce6bd3795a8557bafa55b5ee689"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadefecce6bd3795a8557bafa55b5ee689">&#9670;&#160;</a></span>sample_vertex_normal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, typename GridScalar&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void sample_vertex_normal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid</a>&lt; GridScalar &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>grid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1volume_1_1_normals_from_volume_options.html">NormalsFromVolumeOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/volume/sample_vertex_normal.h&gt;</code></p>
+
+<p>Sample vertex normals from a SDF grid. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">mesh</td><td>Mesh onto which to sample SDF gradient. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">grid</td><td>VDB grid from which to sample the gradient. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>Sampling options.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Mesh index type. </td></tr>
+    <tr><td class="paramname">GridScalar</td><td>Grid scalar type. Can only be float or double. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf930717a1286690583d4c9f70ddda45e" name="gaf930717a1286690583d4c9f70ddda45e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf930717a1286690583d4c9f70ddda45e">&#9670;&#160;</a></span>volume_to_mesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="classlagrange_1_1_mesh.html">MeshType</a>, typename GridScalar&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">auto volume_to_mesh </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid</a>&lt; GridScalar &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>grid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1volume_1_1_volume_to_mesh_options.html">VolumeToMeshOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;) -&gt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt;typename MeshType::Scalar, typename MeshType::Index&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/volume/volume_to_mesh.h&gt;</code></p>
+
+<p>Mesh the isosurface of a OpenVDB sparse voxel grid. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">grid</td><td>Input grid. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>Isosurfacing options.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">MeshType</td><td>Output mesh type. </td></tr>
+    <tr><td class="paramname">GridScalar</td><td>Grid scalar type. Can only be float or double.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Meshed isosurface. </dd></dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

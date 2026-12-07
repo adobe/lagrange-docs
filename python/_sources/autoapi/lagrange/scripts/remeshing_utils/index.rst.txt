@@ -1,0 +1,42 @@
+lagrange.scripts.remeshing_utils
+================================
+
+.. py:module:: lagrange.scripts.remeshing_utils
+
+.. autoapi-nested-parse::
+
+   High-level workflows using the remeshing and decimation modules.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   lagrange.scripts.remeshing_utils.remesh_mesh
+
+
+Module Contents
+---------------
+
+.. py:function:: remesh_mesh(mesh, *, remesh_num_vertices = 100000, decimate_num_facets = 20000, max_lloyd_iterations = 16, max_newton_iterations = 64, skip_normalize = False, force_lloyd_only = False, absolute_convergence_threshold = 0.0, relative_convergence_threshold = 0.001)
+
+   Remesh and decimate a copy while preserving the original coordinate system.
+
+   Requires the optional remeshing and decimation modules. The input mesh is
+   not modified. When normalization is enabled, the result is transformed back
+   into the input coordinate system before it is returned.
+
+   :param mesh: Input surface mesh.
+   :param remesh_num_vertices: Target number of vertices for remeshing.
+   :param decimate_num_facets: Target maximum number of facets after decimation.
+   :param max_lloyd_iterations: Maximum number of Lloyd relaxation iterations.
+   :param max_newton_iterations: Maximum number of feature-aware Newton iterations.
+   :param skip_normalize: Keep the input scale throughout processing.
+   :param force_lloyd_only: Use Lloyd remeshing without feature-aware optimization.
+   :param absolute_convergence_threshold: Absolute convergence threshold.
+   :param relative_convergence_threshold: Relative convergence threshold.
+   :return: The remeshed and decimated surface.
+
+

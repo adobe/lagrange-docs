@@ -135,6 +135,9 @@ $(function(){initNavTree('group__group-surfacemesh-utils.html',''); initResizabl
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1_combine_meshes_options.html">CombineMeshesOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for combining meshes.  <a href="structlagrange_1_1_combine_meshes_options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1_facet_area_options.html">FacetAreaOptions</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Option struct for computing per-facet area.  <a href="structlagrange_1_1_facet_area_options.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -269,6 +272,11 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
+<tr class="memitem:gad0a09abac0efb9d3d60cbd9770b98893" id="r_gad0a09abac0efb9d3d60cbd9770b98893"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad0a09abac0efb9d3d60cbd9770b98893">ValueAttributePolicy</a> { <a class="el" href="#ggad0a09abac0efb9d3d60cbd9770b98893a55b7c0fa56fd294a4882b225c34491af">RequireEqual</a>
+, <a class="el" href="#ggad0a09abac0efb9d3d60cbd9770b98893aff4d1fc04114b9de7cdbcf5d610a2b8c">ConcatenateIndices</a>
+ }</td></tr>
+<tr class="memdesc:gad0a09abac0efb9d3d60cbd9770b98893"><td class="mdescLeft">&#160;</td><td class="mdescRight">Policy for combining shared AttributeElement::Value attributes.  <a href="#gad0a09abac0efb9d3d60cbd9770b98893">More...</a><br /></td></tr>
+<tr class="separator:gad0a09abac0efb9d3d60cbd9770b98893"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gadab1480827f4522cbf1f9e1d4c28db91" id="r_gadab1480827f4522cbf1f9e1d4c28db91"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gadab1480827f4522cbf1f9e1d4c28db91">DistortionMetric</a> { <br />
 &#160;&#160;<a class="el" href="#ggadab1480827f4522cbf1f9e1d4c28db91abac152b762896edff34ed668ae1a546f">Dirichlet</a>
 , <a class="el" href="#ggadab1480827f4522cbf1f9e1d4c28db91a541c024e21b5989aa74764f7c362dfd2">InverseDirichlet</a>
@@ -328,6 +336,18 @@ Functions</h2></td></tr>
 <tr class="memitem:ga9e874e29c25e3a587a9352147e36772d"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga9e874e29c25e3a587a9352147e36772d">combine_meshes</a> (size_t num_meshes, <a class="el" href="classlagrange_1_1function__ref.html">function_ref</a>&lt; const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;(size_t)&gt; get_mesh, bool preserve_attributes=true)</td></tr>
 <tr class="memdesc:ga9e874e29c25e3a587a9352147e36772d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Combine multiple meshes into a single mesh.  <br /></td></tr>
 <tr class="separator:ga9e874e29c25e3a587a9352147e36772d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6bbfb58334e7c46516e34791f4962b7a" id="r_ga6bbfb58334e7c46516e34791f4962b7a"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga6bbfb58334e7c46516e34791f4962b7a"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga6bbfb58334e7c46516e34791f4962b7a">combine_meshes</a> (std::initializer_list&lt; const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; * &gt; meshes, const <a class="el" href="structlagrange_1_1_combine_meshes_options.html">CombineMeshesOptions</a> &amp;options)</td></tr>
+<tr class="memdesc:ga6bbfb58334e7c46516e34791f4962b7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Combine meshes using the specified attribute preservation policy.  <br /></td></tr>
+<tr class="separator:ga6bbfb58334e7c46516e34791f4962b7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8c00912718dbdf94276cb0f31923e3b3" id="r_ga8c00912718dbdf94276cb0f31923e3b3"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga8c00912718dbdf94276cb0f31923e3b3"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga8c00912718dbdf94276cb0f31923e3b3">combine_meshes</a> (<a class="el" href="group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26">span</a>&lt; const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt; meshes, const <a class="el" href="structlagrange_1_1_combine_meshes_options.html">CombineMeshesOptions</a> &amp;options)</td></tr>
+<tr class="memdesc:ga8c00912718dbdf94276cb0f31923e3b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.  <br /></td></tr>
+<tr class="separator:ga8c00912718dbdf94276cb0f31923e3b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4a2c81b8fdb9ba8ae30d76e523a076ad" id="r_ga4a2c81b8fdb9ba8ae30d76e523a076ad"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga4a2c81b8fdb9ba8ae30d76e523a076ad"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga4a2c81b8fdb9ba8ae30d76e523a076ad">combine_meshes</a> (size_t num_meshes, <a class="el" href="classlagrange_1_1function__ref.html">function_ref</a>&lt; const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;(size_t)&gt; get_mesh, const <a class="el" href="structlagrange_1_1_combine_meshes_options.html">CombineMeshesOptions</a> &amp;options)</td></tr>
+<tr class="memdesc:ga4a2c81b8fdb9ba8ae30d76e523a076ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.  <br /></td></tr>
+<tr class="separator:ga4a2c81b8fdb9ba8ae30d76e523a076ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga579af81b3ee4ae244a8b5cb92fc76d5c" id="r_ga579af81b3ee4ae244a8b5cb92fc76d5c"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
 <tr class="memitem:ga579af81b3ee4ae244a8b5cb92fc76d5c"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="group__group-surfacemesh-attr.html#ga4d115376c2c766084ef808c837348fc3">AttributeId</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga579af81b3ee4ae244a8b5cb92fc76d5c">compute_facet_area</a> (<a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;mesh, <a class="el" href="structlagrange_1_1_facet_area_options.html">FacetAreaOptions</a> options={})</td></tr>
 <tr class="memdesc:ga579af81b3ee4ae244a8b5cb92fc76d5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute per-facet area.  <br /></td></tr>
@@ -677,6 +697,38 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 <p>Various mesh processing utilities. </p>
 <p>Various attribute and mesh processing utilities.</p>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="gad0a09abac0efb9d3d60cbd9770b98893" name="gad0a09abac0efb9d3d60cbd9770b98893"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad0a09abac0efb9d3d60cbd9770b98893">&#9670;&#160;</a></span>ValueAttributePolicy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gad0a09abac0efb9d3d60cbd9770b98893">ValueAttributePolicy</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/combine_meshes.h&gt;</code></p>
+
+<p>Policy for combining shared AttributeElement::Value attributes. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggad0a09abac0efb9d3d60cbd9770b98893a55b7c0fa56fd294a4882b225c34491af" name="ggad0a09abac0efb9d3d60cbd9770b98893a55b7c0fa56fd294a4882b225c34491af"></a>RequireEqual&#160;</td><td class="fielddoc"><p>Preserve identical values once; log an error and omit conflicting attributes. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggad0a09abac0efb9d3d60cbd9770b98893aff4d1fc04114b9de7cdbcf5d610a2b8c" name="ggad0a09abac0efb9d3d60cbd9770b98893aff4d1fc04114b9de7cdbcf5d610a2b8c"></a>ConcatenateIndices&#160;</td><td class="fielddoc"><p>Concatenate index-usage values with offsets; require equal values for other usages. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="gadab1480827f4522cbf1f9e1d4c28db91" name="gadab1480827f4522cbf1f9e1d4c28db91"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gadab1480827f4522cbf1f9e1d4c28db91">&#9670;&#160;</a></span>DistortionMetric</h2>
 
@@ -1021,7 +1073,7 @@ template&lt;typename ToValueType, typename <a class="el" href="group__group-surf
 </div>
 </div>
 <a id="ga363707c2e65474638292c738c072868c" name="ga363707c2e65474638292c738c072868c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga363707c2e65474638292c738c072868c">&#9670;&#160;</a></span>combine_meshes() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga363707c2e65474638292c738c072868c">&#9670;&#160;</a></span>combine_meshes() <span class="overload">[1/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1063,7 +1115,7 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 </div>
 </div>
 <a id="ga07291901c4f594454dfafb0764f4dad5" name="ga07291901c4f594454dfafb0764f4dad5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga07291901c4f594454dfafb0764f4dad5">&#9670;&#160;</a></span>combine_meshes() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga07291901c4f594454dfafb0764f4dad5">&#9670;&#160;</a></span>combine_meshes() <span class="overload">[2/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1106,7 +1158,7 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 </div>
 </div>
 <a id="ga9e874e29c25e3a587a9352147e36772d" name="ga9e874e29c25e3a587a9352147e36772d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga9e874e29c25e3a587a9352147e36772d">&#9670;&#160;</a></span>combine_meshes() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9e874e29c25e3a587a9352147e36772d">&#9670;&#160;</a></span>combine_meshes() <span class="overload">[3/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1152,6 +1204,117 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The combined mesh.</dd></dl>
 <p>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. </p>
+
+</div>
+</div>
+<a id="ga6bbfb58334e7c46516e34791f4962b7a" name="ga6bbfb58334e7c46516e34791f4962b7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6bbfb58334e7c46516e34791f4962b7a">&#9670;&#160;</a></span>combine_meshes() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; combine_meshes </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; * &gt;</td>          <td class="paramname"><span class="paramname"><em>meshes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1_combine_meshes_options.html">CombineMeshesOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/combine_meshes.h&gt;</code></p>
+
+<p>Combine meshes using the specified attribute preservation policy. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">meshes</td><td>Input mesh pointers. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>Combination options. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The combined mesh. </dd></dl>
+
+</div>
+</div>
+<a id="ga8c00912718dbdf94276cb0f31923e3b3" name="ga8c00912718dbdf94276cb0f31923e3b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8c00912718dbdf94276cb0f31923e3b3">&#9670;&#160;</a></span>combine_meshes() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; combine_meshes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26">span</a>&lt; const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>meshes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1_combine_meshes_options.html">CombineMeshesOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/combine_meshes.h&gt;</code></p>
+
+<p>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">meshes</td><td>Input meshes. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>Combination options. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The combined mesh. </dd></dl>
+
+</div>
+</div>
+<a id="ga4a2c81b8fdb9ba8ae30d76e523a076ad" name="ga4a2c81b8fdb9ba8ae30d76e523a076ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4a2c81b8fdb9ba8ae30d76e523a076ad">&#9670;&#160;</a></span>combine_meshes() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; combine_meshes </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>num_meshes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classlagrange_1_1function__ref.html">function_ref</a>&lt; const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;(size_t)&gt;</td>          <td class="paramname"><span class="paramname"><em>get_mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1_combine_meshes_options.html">CombineMeshesOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/combine_meshes.h&gt;</code></p>
+
+<p>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">num_meshes</td><td>Number of input meshes. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">get_mesh</td><td>Retrieve the i-th input mesh. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>Combination options. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The combined mesh. </dd></dl>
 
 </div>
 </div>
@@ -4951,7 +5114,7 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

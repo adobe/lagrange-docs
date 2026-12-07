@@ -125,29 +125,42 @@ $(function(){initNavTree('structlagrange_1_1scene_1_1_user_data_converter.html',
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="structlagrange_1_1scene_1_1_user_data_converter-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">UserDataConverter Struct Reference<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+  <div class="headertitle"><div class="title">UserDataConverter Struct Reference<span class="mlabels"><span class="mlabel abstract">abstract</span></span><div class="ingroups"><a class="el" href="group__module-scene.html">Scene Module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Converts named scene extensions between generic Value objects and application-defined data during I/O.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_scene_extension_8h_source.html">lagrange/scene/SceneExtension.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a085c6ff4468f11b8518b61b8267579d3" id="r_a085c6ff4468f11b8518b61b8267579d3"><td class="memItemLeft" align="right" valign="top"><a id="a085c6ff4468f11b8518b61b8267579d3" name="a085c6ff4468f11b8518b61b8267579d3"></a>
 virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>is_supported</b> (const std::string &amp;key) const =0</td></tr>
+<tr class="memdesc:a085c6ff4468f11b8518b61b8267579d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this converter supports the named extension. <br /></td></tr>
 <tr class="separator:a085c6ff4468f11b8518b61b8267579d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a23fe6b44b8e97d8a1286316261a80e3d" id="r_a23fe6b44b8e97d8a1286316261a80e3d"><td class="memItemLeft" align="right" valign="top"><a id="a23fe6b44b8e97d8a1286316261a80e3d" name="a23fe6b44b8e97d8a1286316261a80e3d"></a>
 virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>can_read</b> (const std::string &amp;key) const</td></tr>
+<tr class="memdesc:a23fe6b44b8e97d8a1286316261a80e3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the named extension can be read; defaults to is_supported(). <br /></td></tr>
 <tr class="separator:a23fe6b44b8e97d8a1286316261a80e3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9deb7db9f12a5c5a567c526ba0bcb49e" id="r_a9deb7db9f12a5c5a567c526ba0bcb49e"><td class="memItemLeft" align="right" valign="top"><a id="a9deb7db9f12a5c5a567c526ba0bcb49e" name="a9deb7db9f12a5c5a567c526ba0bcb49e"></a>
 virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>can_write</b> (const std::string &amp;key) const</td></tr>
+<tr class="memdesc:a9deb7db9f12a5c5a567c526ba0bcb49e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the named extension can be written; defaults to is_supported(). <br /></td></tr>
 <tr class="separator:a9deb7db9f12a5c5a567c526ba0bcb49e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6556555f45a30075ca919f508e2b4b2d" id="r_a6556555f45a30075ca919f508e2b4b2d"><td class="memItemLeft" align="right" valign="top"><a id="a6556555f45a30075ca919f508e2b4b2d" name="a6556555f45a30075ca919f508e2b4b2d"></a>
 virtual std::any&#160;</td><td class="memItemRight" valign="bottom"><b>read</b> (const <a class="el" href="classlagrange_1_1scene_1_1_value.html">Value</a> &amp;value) const =0</td></tr>
+<tr class="memdesc:a6556555f45a30075ca919f508e2b4b2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a supported extension's generic representation to application-defined data. <br /></td></tr>
 <tr class="separator:a6556555f45a30075ca919f508e2b4b2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39b063d7aa29ced2e65363345021e6e5" id="r_a39b063d7aa29ced2e65363345021e6e5"><td class="memItemLeft" align="right" valign="top"><a id="a39b063d7aa29ced2e65363345021e6e5" name="a39b063d7aa29ced2e65363345021e6e5"></a>
 virtual <a class="el" href="classlagrange_1_1scene_1_1_value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><b>write</b> (const std::any &amp;value) const =0</td></tr>
+<tr class="memdesc:a39b063d7aa29ced2e65363345021e6e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts supported application-defined data to a generic extension representation. <br /></td></tr>
 <tr class="separator:a39b063d7aa29ced2e65363345021e6e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Converts named scene extensions between generic Value objects and application-defined data during I/O. </p>
+<p>Register converters through the relevant I/O options. </p>
+</div><hr/>The documentation for this struct was generated from the following file:<ul>
 <li>lagrange/scene/<a class="el" href="_scene_extension_8h_source.html">SceneExtension.h</a></li>
 </ul>
 </div><!-- contents -->
@@ -156,7 +169,7 @@ virtual <a class="el" href="classlagrange_1_1scene_1_1_value.html">Value</a>&#16
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacelagrange.html">lagrange</a></li><li class="navelem"><b>scene</b></li><li class="navelem"><a class="el" href="structlagrange_1_1scene_1_1_user_data_converter.html">UserDataConverter</a></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

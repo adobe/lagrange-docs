@@ -3,17 +3,17 @@ var hierarchy =
     [ "AABB< Scalar, Dim >", "classlagrange_1_1bvh_1_1_a_a_b_b.html", null ],
     [ "AcceleratedPicking", "structlagrange_1_1ui_1_1_accelerated_picking.html", null ],
     [ "AdaptiveOptions", "structlagrange_1_1raycasting_1_1_adaptive_options.html", null ],
-    [ "AdaptiveSamplingPolicy", "structlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler_1_1_impl_1_1_adaptive_sampling_policy.html", null ],
-    [ "AdaptiveScratch", "structlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler_1_1_impl_1_1_adaptive_scratch.html", null ],
     [ "AdjacencyList< Index >", "classlagrange_1_1_adjacency_list.html", null ],
     [ "AlignedBox3f", null, [
       [ "AABB", "classlagrange_1_1ui_1_1_a_a_b_b.html", null ]
     ] ],
     [ "Animation", "structlagrange_1_1scene_1_1_animation.html", null ],
+    [ "AppState", "struct_app_state.html", null ],
     [ "Args", "struct_args.html", null ],
     [ "args_to_tuple< Args >", "structlagrange_1_1ui_1_1detail_1_1args__to__tuple.html", null ],
     [ "ArrayBase", "classlagrange_1_1experimental_1_1_array_base.html", [
       [ "EigenArray< EigenType >", "classlagrange_1_1experimental_1_1_eigen_array.html", null ],
+      [ "EigenArray< Eigen::MatrixXd >", "classlagrange_1_1experimental_1_1_eigen_array.html", null ],
       [ "EigenArray< _EigenType >", "classlagrange_1_1experimental_1_1_eigen_array.html", null ]
     ] ],
     [ "ArraySerialization< T >", "structlagrange_1_1experimental_1_1internal_1_1_array_serialization.html", null ],
@@ -36,11 +36,12 @@ var hierarchy =
     [ "Attributes< _AttributeArray >", "classlagrange_1_1_attributes.html", null ],
     [ "AttributeSmoothingOptions", "structlagrange_1_1filtering_1_1_attribute_smoothing_options.html", null ],
     [ "BareMeshTag", "structlagrange_1_1_surface_mesh_1_1_bare_mesh_tag.html", null ],
-    [ "BettingPolicy", "structlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler_1_1_impl_1_1_betting_policy.html", null ],
     [ "BitField< EnumType_ >", "classlagrange_1_1_bit_field.html", null ],
     [ "bitset", null, [
       [ "Layer", "structlagrange_1_1ui_1_1_layer.html", null ]
     ] ],
+    [ "BlueNoiseSamplingOptions< Scalar, Index >", "structlagrange_1_1sampling_1_1_blue_noise_sampling_options.html", null ],
+    [ "BlueNoiseSamplingResult< Scalar, Index >", "structlagrange_1_1sampling_1_1_blue_noise_sampling_result.html", null ],
     [ "Bounds", "structlagrange_1_1ui_1_1_bounds.html", null ],
     [ "BucketSortOffset< Index >", "structlagrange_1_1internal_1_1_bucket_sort_offset.html", null ],
     [ "BucketSortResult< Index >", "structlagrange_1_1internal_1_1_bucket_sort_result.html", null ],
@@ -82,10 +83,15 @@ var hierarchy =
     [ "ClosestPoint", "structlagrange_1_1bvh_1_1_b_v_h_1_1_closest_point.html", null ],
     [ "ClosestPointResult< Scalar >", "structlagrange_1_1raycasting_1_1legacy_1_1_closest_point_result.html", null ],
     [ "ColormapShaderMode", "structlagrange_1_1ui_1_1_colormap_shader_mode.html", null ],
+    [ "CombineMeshesOptions", "structlagrange_1_1_combine_meshes_options.html", null ],
     [ "CommonOptions", "structlagrange_1_1poisson_1_1_common_options.html", [
       [ "EvaluatorOptions", "structlagrange_1_1poisson_1_1_evaluator_options.html", null ],
       [ "ReconstructionOptions", "structlagrange_1_1poisson_1_1_reconstruction_options.html", null ]
     ] ],
+    [ "CompareByValue", "structlagrange_1_1sampling_1_1_heap_with_hash_1_1_compare_by_value.html", null ],
+    [ "CompareByValue", "structlagrange_1_1sampling_1_1_heap_with_vector_1_1_compare_by_value.html", null ],
+    [ "CompareByValue", "structlagrange_1_1sampling_1_1internal_1_1_heap_with_hash_1_1_compare_by_value.html", null ],
+    [ "CompareByValue", "structlagrange_1_1sampling_1_1internal_1_1_heap_with_vector_1_1_compare_by_value.html", null ],
     [ "ComponentOptions", "structlagrange_1_1_component_options.html", null ],
     [ "ComponentPanel", "structlagrange_1_1ui_1_1_component_panel.html", null ],
     [ "Components< GeometryType >", "classlagrange_1_1legacy_1_1_components.html", null ],
@@ -156,6 +162,8 @@ var hierarchy =
     [ "EnumToScalar< ScalarEnum::UINT32 >", "structlagrange_1_1experimental_1_1_enum_to_scalar_3_01_scalar_enum_1_1_u_i_n_t32_01_4.html", null ],
     [ "EnumToScalar< ScalarEnum::UINT64 >", "structlagrange_1_1experimental_1_1_enum_to_scalar_3_01_scalar_enum_1_1_u_i_n_t64_01_4.html", null ],
     [ "EnumToScalar< ScalarEnum::UINT8 >", "structlagrange_1_1experimental_1_1_enum_to_scalar_3_01_scalar_enum_1_1_u_i_n_t8_01_4.html", null ],
+    [ "EpsilonSamplingOptions", "structlagrange_1_1sampling_1_1_epsilon_sampling_options.html", null ],
+    [ "EpsilonSamplingResult< Scalar, Index >", "structlagrange_1_1sampling_1_1_epsilon_sampling_result.html", null ],
     [ "ExactPredicates", "classlagrange_1_1_exact_predicates.html", [
       [ "ExactPredicatesShewchuk", "classlagrange_1_1_exact_predicates_shewchuk.html", null ]
     ] ],
@@ -164,8 +172,8 @@ var hierarchy =
     [ "FacetAreaOptions", "structlagrange_1_1_facet_area_options.html", null ],
     [ "FacetCentroidOptions", "structlagrange_1_1_facet_centroid_options.html", null ],
     [ "FacetCircumcenterOptions", "structlagrange_1_1_facet_circumcenter_options.html", null ],
+    [ "FacetInstanceMeasures< Index >", "structlagrange_1_1raycasting_1_1_facet_instance_measures.html", null ],
     [ "FacetNormalOptions", "structlagrange_1_1_facet_normal_options.html", null ],
-    [ "FacetStats", "structlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler_1_1_impl_1_1_facet_stats.html", null ],
     [ "FacetTriangle< Scalar >", "structlagrange_1_1raycasting_1_1detail_1_1_facet_triangle.html", null ],
     [ "FacetVectorAreaOptions", "structlagrange_1_1_facet_vector_area_options.html", null ],
     [ "false_type", null, [
@@ -211,6 +219,10 @@ var hierarchy =
     [ "GreedyColoringOptions", "structlagrange_1_1_greedy_coloring_options.html", null ],
     [ "GridWrapper", "structlagrange_1_1python_1_1_grid_wrapper.html", null ],
     [ "hash< lagrange::EdgeType< Index > >", "structstd_1_1hash_3_01lagrange_1_1_edge_type_3_01_index_01_4_01_4.html", null ],
+    [ "HeapWithHash< Key, Value >", "classlagrange_1_1sampling_1_1_heap_with_hash.html", null ],
+    [ "HeapWithHash< Key, Value >", "classlagrange_1_1sampling_1_1internal_1_1_heap_with_hash.html", null ],
+    [ "HeapWithVector< Key, Value >", "classlagrange_1_1sampling_1_1_heap_with_vector.html", null ],
+    [ "HeapWithVector< Key, Value >", "classlagrange_1_1sampling_1_1internal_1_1_heap_with_vector.html", null ],
     [ "HitBase", "structlagrange_1_1raycasting_1_1_hit_base.html", [
       [ "ClosestPointHit", "structlagrange_1_1raycasting_1_1_closest_point_hit.html", null ],
       [ "RayHit", "structlagrange_1_1raycasting_1_1_ray_hit.html", null ]
@@ -244,12 +256,9 @@ var hierarchy =
     [ "Impl", "structlagrange_1_1poisson_1_1_attribute_evaluator_1_1_impl.html", [
       [ "Derived< ValueType >", "structlagrange_1_1poisson_1_1_attribute_evaluator_1_1_impl_1_1_derived.html", null ]
     ] ],
+    [ "Impl", "structlagrange_1_1raycasting_1_1_occluded_facets_filter_1_1_impl.html", null ],
     [ "Impl", "structlagrange_1_1winding_1_1_fast_winding_number_1_1_impl.html", null ],
     [ "Impl< Scalar, Index >", "structlagrange_1_1xatlas_1_1_atlas_engine_1_1_impl.html", null ],
-    [ "ImplBase< Derived, Scalar >", "structlagrange_1_1raycasting_1_1detail_1_1_impl_base.html", [
-      [ "Impl", "structlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler_1_1_impl.html", null ],
-      [ "Impl", "structlagrange_1_1raycasting_1_1internal_1_1_occluded_instance_sampler_1_1_impl.html", null ]
-    ] ],
     [ "IndexedAttribute", "classlagrange_1_1experimental_1_1_indexed_attribute.html", null ],
     [ "IndexedAttributeManager", "classlagrange_1_1experimental_1_1_indexed_attribute_manager.html", null ],
     [ "IndexedAttributes< _AttributeArray, _IndexArray >", "classlagrange_1_1_indexed_attributes.html", null ],
@@ -257,7 +266,7 @@ var hierarchy =
     [ "InstanceData< Scalar >", "structlagrange_1_1raycasting_1_1detail_1_1_instance_data.html", [
       [ "FacetInstanceData< Scalar, Index >", "structlagrange_1_1raycasting_1_1detail_1_1_facet_instance_data.html", null ]
     ] ],
-    [ "InstanceInfo", "structlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler_1_1_instance_info.html", null ],
+    [ "InstanceInfo", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_1_1_instance_info.html", null ],
     [ "InterpolatedAttributeIds", "structlagrange_1_1subdivision_1_1_interpolated_attribute_ids.html", null ],
     [ "InterpolatedAttributes", "classlagrange_1_1subdivision_1_1_interpolated_attributes.html", null ],
     [ "InverseMapping< Index >", "structlagrange_1_1internal_1_1_inverse_mapping.html", null ],
@@ -285,6 +294,7 @@ var hierarchy =
     [ "MarchingTrianglesOutput< MeshType_ >", "structlagrange_1_1legacy_1_1_marching_triangles_output.html", null ],
     [ "Material", "classlagrange_1_1ui_1_1_material.html", null ],
     [ "MaterialExperimental", "structlagrange_1_1scene_1_1_material_experimental.html", null ],
+    [ "MaterialUpdate", "structlagrange_1_1js_1_1bind_1_1_material_update.html", null ],
     [ "MeshAdapter< MeshType >", "classlagrange_1_1volume_1_1legacy_1_1_mesh_adapter.html", null ],
     [ "MeshAdapter", "structlagrange_1_1xatlas_1_1internal_1_1_mesh_adapter.html", null ],
     [ "MeshAreaOptions", "structlagrange_1_1_mesh_area_options.html", null ],
@@ -299,6 +309,7 @@ var hierarchy =
       [ "Mesh< Vertices2Df, Quads >", "classlagrange_1_1_mesh.html", null ],
       [ "Mesh< VertexArray, FacetArray >", "classlagrange_1_1_mesh.html", null ],
       [ "Mesh< AttributeArray, IndexArray >", "classlagrange_1_1_mesh.html", null ],
+      [ "Mesh< const WrapVertexArray< T >, const WrapFacetArray< U > >", "classlagrange_1_1_mesh.html", null ],
       [ "Mesh< _VertexArray, _FacetArray >", "classlagrange_1_1_mesh.html", null ]
     ] ],
     [ "MeshCentroidOptions", "structlagrange_1_1_mesh_centroid_options.html", null ],
@@ -331,6 +342,8 @@ var hierarchy =
     [ "MeshTrait< MeshType_ >", "structlagrange_1_1_mesh_trait.html", null ],
     [ "MeshWrapper< Scalar, Index >", "structlagrange_1_1texproc_1_1mesh__utils_1_1_mesh_wrapper.html", null ],
     [ "Mouse", "structlagrange_1_1ui_1_1_input_state_1_1_mouse.html", null ],
+    [ "MultiSourceGeodesicOptions", "structlagrange_1_1geodesic_1_1_multi_source_geodesic_options.html", null ],
+    [ "MultiSourceGeodesicResult", "structlagrange_1_1geodesic_1_1_multi_source_geodesic_result.html", null ],
     [ "Name", "structlagrange_1_1ui_1_1_name.html", null ],
     [ "Node", "structlagrange_1_1scene_1_1_node.html", null ],
     [ "NormalOptions", "structlagrange_1_1_normal_options.html", null ],
@@ -338,12 +351,16 @@ var hierarchy =
     [ "nth< I, T >", "structlagrange_1_1mapbox_1_1util_1_1nth.html", null ],
     [ "ObjectIDViewport", "structlagrange_1_1ui_1_1_object_i_d_viewport.html", null ],
     [ "ObjReaderResult< Scalar, Index >", "structlagrange_1_1io_1_1internal_1_1_obj_reader_result.html", null ],
-    [ "OccludedFacetEstimateOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_estimate_options.html", null ],
-    [ "OccludedFacetSampler< Scalar, Index >", "classlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler.html", null ],
+    [ "OccludedFacetFilterOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_filter_options.html", null ],
+    [ "OccludedFacetSampler< Scalar, Index >", "classlagrange_1_1raycasting_1_1_occluded_facet_sampler.html", null ],
     [ "OccludedFacetSamplerOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html", null ],
+    [ "OccludedFacetsFilter< Scalar, Index >", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html", null ],
+    [ "OccludedFacetViewErrorOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options.html", null ],
+    [ "OccludedFacetViewErrorResult", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html", null ],
     [ "OccludedInstanceEstimateOptions", "structlagrange_1_1raycasting_1_1_occluded_instance_estimate_options.html", null ],
-    [ "OccludedInstanceSampler< Scalar, Index >", "classlagrange_1_1raycasting_1_1internal_1_1_occluded_instance_sampler.html", null ],
+    [ "OccludedInstanceSampler< Scalar, Index >", "classlagrange_1_1raycasting_1_1_occluded_instance_sampler.html", null ],
     [ "OccludedInstanceSamplerOptions", "structlagrange_1_1raycasting_1_1_occluded_instance_sampler_options.html", null ],
+    [ "Options", "structlagrange_1_1geodesic_1_1_geodesic_engine_d_g_p_c_1_1_options.html", null ],
     [ "Options", "structlagrange_1_1geodesic_1_1_geodesic_engine_flip_1_1_options.html", null ],
     [ "OrderedPairHash< T, Enable >", "structlagrange_1_1_ordered_pair_hash.html", null ],
     [ "OrderedPairHash< std::pair< U, V > >", "structlagrange_1_1_ordered_pair_hash_3_01std_1_1pair_3_01_u_00_01_v_01_4_01_4.html", null ],
@@ -411,7 +428,6 @@ var hierarchy =
     [ "RayPacket16", "structlagrange_1_1raycasting_1_1detail_1_1_ray_packet16.html", null ],
     [ "RaySampler< Scalar >", "structlagrange_1_1raycasting_1_1detail_1_1_ray_sampler.html", null ],
     [ "Refiner< N >", "classlagrange_1_1mapbox_1_1detail_1_1_refiner.html", null ],
-    [ "RegisteredFacetMesh", "struct_registered_facet_mesh.html", null ],
     [ "RegisteredInstance", "struct_registered_instance.html", null ],
     [ "RemapVerticesOptions", "structlagrange_1_1_remap_vertices_options.html", null ],
     [ "RemeshingOptions", "structlagrange_1_1remeshing__im_1_1_remeshing_options.html", null ],
@@ -436,7 +452,8 @@ var hierarchy =
     [ "runtime_error", null, [
       [ "Error", "structlagrange_1_1_error.html", [
         [ "BadCastError", "structlagrange_1_1_bad_cast_error.html", null ],
-        [ "ParsingError", "structlagrange_1_1_parsing_error.html", null ]
+        [ "ParsingError", "structlagrange_1_1_parsing_error.html", null ],
+        [ "DensityError", "structlagrange_1_1sampling_1_1_density_error.html", null ]
       ] ],
       [ "PackingFailure", "classlagrange_1_1packing_1_1_packing_failure.html", null ],
       [ "PackingFailure", "classlagrange_1_1packing_1_1legacy_1_1_packing_failure.html", null ],
@@ -465,7 +482,7 @@ var hierarchy =
     [ "ScopedLogLevel", "classlagrange_1_1_scoped_log_level.html", null ],
     [ "ScopedTimer", "classlagrange_1_1_scoped_timer.html", null ],
     [ "SeamEdgesOptions", "structlagrange_1_1_seam_edges_options.html", null ],
-    [ "Seed", "structlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler_1_1_impl_1_1_adaptive_sampling_policy_1_1_seed.html", null ],
+    [ "Seed", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_1_1_adaptive_sampling_policy_1_1_seed.html", null ],
     [ "SeedReservoir< Scalar >", "structlagrange_1_1raycasting_1_1detail_1_1_seed_reservoir.html", null ],
     [ "Selected", "structlagrange_1_1ui_1_1_selected.html", null ],
     [ "SelectedEvent", "structlagrange_1_1ui_1_1_selected_event.html", null ],
@@ -556,6 +573,7 @@ var hierarchy =
     [ "TextureInfo", "structlagrange_1_1scene_1_1_texture_info.html", null ],
     [ "TextureRasterizer< Scalar, Index >", "classlagrange_1_1texproc_1_1_texture_rasterizer.html", null ],
     [ "TextureRasterizerOptions", "structlagrange_1_1texproc_1_1_texture_rasterizer_options.html", null ],
+    [ "TextureUpdate", "structlagrange_1_1js_1_1bind_1_1_texture_update.html", null ],
     [ "ThickenAndCloseOptions", "structlagrange_1_1_thicken_and_close_options.html", null ],
     [ "ThreadPool", "structlagrange_1_1filtering_1_1threadpool_1_1_thread_pool.html", null ],
     [ "ThreadPool", "structlagrange_1_1poisson_1_1threadpool_1_1_thread_pool.html", null ],
@@ -593,6 +611,8 @@ var hierarchy =
     [ "UIWidget", "classlagrange_1_1ui_1_1_u_i_widget.html", null ],
     [ "UnflipUVChartsOptions", "structlagrange_1_1_unflip_u_v_charts_options.html", null ],
     [ "UnflipUVOptions", "structlagrange_1_1_unflip_u_v_options.html", null ],
+    [ "UniformSamplingOptions", "structlagrange_1_1sampling_1_1_uniform_sampling_options.html", null ],
+    [ "UniformSamplingResult< Scalar, Index >", "structlagrange_1_1sampling_1_1_uniform_sampling_result.html", null ],
     [ "UniqueAttributeNameOptions", "structlagrange_1_1_unique_attribute_name_options.html", null ],
     [ "UnorientedEdge< Index >", "structlagrange_1_1internal_1_1_unoriented_edge.html", null ],
     [ "UnwrapOptions", "structlagrange_1_1xatlas_1_1_unwrap_options.html", null ],

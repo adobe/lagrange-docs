@@ -64,6 +64,7 @@ var group__module_bvh =
     [ "compute_hausdorff", "group__module-bvh.html#ga92dc92a3acb71f669c656c8f0bd1431c", null ],
     [ "compute_chamfer", "group__module-bvh.html#ga9748e8053f3754475ae4482f599da19e", null ],
     [ "compute_uv_overlap", "group__module-bvh.html#gacc12ee4768cccb573adec6f9f4f1adfc", null ],
+    [ "remove_interior_shells", "group__module-bvh.html#gafbea925a338443d8f0447bfd05d7a4f1", null ],
     [ "resolve_tjunctions", "group__module-bvh.html#ga03fb225400736df61e8634acbf05eb00", null ],
     [ "weld_vertices", "group__module-bvh.html#ga4e23b9d49adcfe017da3455eb381ce13", null ]
 ];

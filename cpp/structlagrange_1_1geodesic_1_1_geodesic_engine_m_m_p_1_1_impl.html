@@ -180,6 +180,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aec8834b45bc62ed23955c974c8b6dfab" id="r_aec8834b45bc62ed23955c974c8b6dfab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1geodesic_1_1_geodesic_path_result.html">GeodesicPathResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlagrange_1_1geodesic_1_1_geodesic_engine_m_m_p.html#aec8834b45bc62ed23955c974c8b6dfab">point_to_point_geodesic_path</a> (const <a class="el" href="structlagrange_1_1geodesic_1_1_point_to_point_geodesic_path_options.html">PointToPointGeodesicPathOptions</a> &amp;options) override</td></tr>
 <tr class="memdesc:aec8834b45bc62ed23955c974c8b6dfab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the exact geodesic path between two points using the MMP algorithm.  <br /></td></tr>
 <tr class="separator:aec8834b45bc62ed23955c974c8b6dfab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa058583c38dde6b3c3edede94bb14165" id="r_aa058583c38dde6b3c3edede94bb14165"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1geodesic_1_1_multi_source_geodesic_result.html">MultiSourceGeodesicResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlagrange_1_1geodesic_1_1_geodesic_engine_m_m_p.html#aa058583c38dde6b3c3edede94bb14165">multi_source_geodesic</a> (<a class="el" href="group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26">span</a>&lt; const Index &gt; source_vertices, const <a class="el" href="structlagrange_1_1geodesic_1_1_multi_source_geodesic_options.html">MultiSourceGeodesicOptions</a> &amp;options={}) override</td></tr>
+<tr class="memdesc:aa058583c38dde6b3c3edede94bb14165"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute exact geodesic distances from a set of source vertices using the MMP algorithm.  <br /></td></tr>
+<tr class="separator:aa058583c38dde6b3c3edede94bb14165"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classlagrange_1_1geodesic_1_1_geodesic_engine"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classlagrange_1_1geodesic_1_1_geodesic_engine')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classlagrange_1_1geodesic_1_1_geodesic_engine.html">GeodesicEngine&lt; Scalar, Index &gt;</a></td></tr>
 <tr class="memitem:a537b9da74cee29a6a78171efabcbb551 inherit pub_methods_classlagrange_1_1geodesic_1_1_geodesic_engine" id="r_a537b9da74cee29a6a78171efabcbb551"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlagrange_1_1geodesic_1_1_geodesic_engine.html#a537b9da74cee29a6a78171efabcbb551">GeodesicEngine</a> (<a class="el" href="classlagrange_1_1geodesic_1_1_geodesic_engine.html#a6114549ab83e362eabc8a69f471bd51f">Mesh</a> &amp;mesh)</td></tr>
 <tr class="memdesc:a537b9da74cee29a6a78171efabcbb551 inherit pub_methods_classlagrange_1_1geodesic_1_1_geodesic_engine"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base class constructor.  <br /></td></tr>
@@ -332,6 +335,47 @@ const <a class="el" href="classlagrange_1_1geodesic_1_1_geodesic_engine.html#a61
 
 </div>
 </div>
+<a id="aa058583c38dde6b3c3edede94bb14165" name="aa058583c38dde6b3c3edede94bb14165"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa058583c38dde6b3c3edede94bb14165">&#9670;&#160;</a></span>multi_source_geodesic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlagrange_1_1geodesic_1_1_multi_source_geodesic_result.html">MultiSourceGeodesicResult</a> multi_source_geodesic </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26">span</a>&lt; const Index &gt;</td>          <td class="paramname"><span class="paramname"><em>source_vertices</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1geodesic_1_1_multi_source_geodesic_options.html">MultiSourceGeodesicOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute exact geodesic distances from a set of source vertices using the MMP algorithm. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source_vertices</td><td>Indices of the source vertices. </td></tr>
+    <tr><td class="paramname">options</td><td>The options for the computation.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The attribute id of the geodesic distance. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classlagrange_1_1geodesic_1_1_geodesic_engine.html#a404daeb88ca0017ff171971ebb0e7e7b">GeodesicEngine&lt; Scalar, Index &gt;</a>.</p>
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li>/home/runner/work/lagrange-docs/lagrange-docs/lagrange_tmp/modules/geodesic/extras/geometrycentral/<b>GeodesicEngineMMP.cpp</b></li>
 </ul>
@@ -341,7 +385,7 @@ const <a class="el" href="classlagrange_1_1geodesic_1_1_geodesic_engine.html#a61
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacelagrange.html">lagrange</a></li><li class="navelem"><b>geodesic</b></li><li class="navelem"><a class="el" href="classlagrange_1_1geodesic_1_1_geodesic_engine_m_m_p.html">GeodesicEngineMMP</a></li><li class="navelem"><a class="el" href="structlagrange_1_1geodesic_1_1_geodesic_engine_m_m_p_1_1_impl.html">Impl</a></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

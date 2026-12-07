@@ -1,5 +1,9 @@
 var group__group_surfacemesh_utils =
 [
+    [ "CombineMeshesOptions", "structlagrange_1_1_combine_meshes_options.html", [
+      [ "preserve_attributes", "structlagrange_1_1_combine_meshes_options.html#ad938dd2681bfa49d474deb65732bcd32", null ],
+      [ "value_attribute_policy", "structlagrange_1_1_combine_meshes_options.html#af04313e583e549e2ca66102ccdd9f896", null ]
+    ] ],
     [ "FacetAreaOptions", "structlagrange_1_1_facet_area_options.html", [
       [ "output_attribute_name", "structlagrange_1_1_facet_area_options.html#ad9fcba39803c665ca7be48a39d079f00", null ],
       [ "use_signed_area", "structlagrange_1_1_facet_area_options.html#affbb42bb7af0954f350a14100001a776", null ]
@@ -248,6 +252,10 @@ var group__group_surfacemesh_utils =
       [ "uv_attribute_name", "structlagrange_1_1_u_v_mesh_options.html#a812bd5f3c809396ee71d159824173876", null ],
       [ "element_types", "structlagrange_1_1_u_v_mesh_options.html#a2dbd104b371415a9acc0b0f0e4f2920d", null ]
     ] ],
+    [ "ValueAttributePolicy", "group__group-surfacemesh-utils.html#gad0a09abac0efb9d3d60cbd9770b98893", [
+      [ "RequireEqual", "group__group-surfacemesh-utils.html#ggad0a09abac0efb9d3d60cbd9770b98893a55b7c0fa56fd294a4882b225c34491af", null ],
+      [ "ConcatenateIndices", "group__group-surfacemesh-utils.html#ggad0a09abac0efb9d3d60cbd9770b98893aff4d1fc04114b9de7cdbcf5d610a2b8c", null ]
+    ] ],
     [ "DistortionMetric", "group__group-surfacemesh-utils.html#gadab1480827f4522cbf1f9e1d4c28db91", [
       [ "Dirichlet", "group__group-surfacemesh-utils.html#ggadab1480827f4522cbf1f9e1d4c28db91abac152b762896edff34ed668ae1a546f", null ],
       [ "InverseDirichlet", "group__group-surfacemesh-utils.html#ggadab1480827f4522cbf1f9e1d4c28db91a541c024e21b5989aa74764f7c362dfd2", null ],
@@ -273,6 +281,9 @@ var group__group_surfacemesh_utils =
     [ "combine_meshes", "group__group-surfacemesh-utils.html#ga363707c2e65474638292c738c072868c", null ],
     [ "combine_meshes", "group__group-surfacemesh-utils.html#ga07291901c4f594454dfafb0764f4dad5", null ],
     [ "combine_meshes", "group__group-surfacemesh-utils.html#ga9e874e29c25e3a587a9352147e36772d", null ],
+    [ "combine_meshes", "group__group-surfacemesh-utils.html#ga6bbfb58334e7c46516e34791f4962b7a", null ],
+    [ "combine_meshes", "group__group-surfacemesh-utils.html#ga8c00912718dbdf94276cb0f31923e3b3", null ],
+    [ "combine_meshes", "group__group-surfacemesh-utils.html#ga4a2c81b8fdb9ba8ae30d76e523a076ad", null ],
     [ "compute_facet_area", "group__group-surfacemesh-utils.html#ga579af81b3ee4ae244a8b5cb92fc76d5c", null ],
     [ "compute_facet_area", "group__group-surfacemesh-utils.html#ga8852c901ee9b6908389b24d03632306f", null ],
     [ "compute_facet_vector_area", "group__group-surfacemesh-utils.html#ga74b1a033edc3d51789be0bcadcc1ec35", null ],

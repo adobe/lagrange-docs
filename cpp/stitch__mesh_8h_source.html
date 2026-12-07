@@ -140,52 +140,98 @@ $(function(){initNavTree('stitch__mesh_8h_source.html',''); initResizable(true);
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;lagrange/find_matching_attributes.h&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;lagrange/map_attribute.h&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;lagrange/mesh_cleanup/remove_duplicate_vertices.h&gt;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;lagrange/weld_indexed_attribute.h&gt;</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelagrange_1_1io.html">lagrange::io</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;lagrange/foreach_attribute.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;lagrange/map_attribute.h&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;lagrange/mesh_cleanup/remove_duplicate_vertices.h&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;lagrange/utils/assert.h&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;lagrange/weld_indexed_attribute.h&gt;</span></div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Scalar, <span class="keyword">typename</span> Index&gt;</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keywordtype">void</span> stitch_mesh(SurfaceMesh&lt;Scalar, Index&gt;&amp; mesh)</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="comment">// Point clouds have no corners to stitch. Keep their vertex attributes vertex-based.</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">if</span> (mesh.get_num_corners() == 0) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="comment">// Convert vertex attributes to indexed before stitching anything</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; <span class="keywordtype">id</span> : <a class="code hl_function" href="group__group-surfacemesh-utils.html#ga30ee6653cef2bd30115135b678a70163">find_matching_attributes</a>(mesh, <a class="code hl_enumvalue" href="group__group-surfacemesh-attr.html#gga9d8ab208822bab9987e9652dda49d89aad013c4439c3e09308d6b2eef2a4025ae">AttributeElement::Vertex</a>)) {</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordtype">id</span> = <a class="code hl_function" href="group__group-surfacemesh-attr-utils.html#gacd6500c173df1a5bc53e2c9b32e08309">map_attribute_in_place</a>(mesh, <span class="keywordtype">id</span>, <a class="code hl_enumvalue" href="group__group-surfacemesh-attr.html#gga9d8ab208822bab9987e9652dda49d89aa93747573a820d43208a296f9f56bf54e">AttributeElement::Indexed</a>);</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    }</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="comment">// Now we can stitch vertices</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    RemoveDuplicateVerticesOptions rm_opts;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    rm_opts.boundary_only = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_function" href="group__group-surfacemesh-cleanup.html#ga027de7d500f4a17245fa0f7450a1d433">remove_duplicate_vertices</a>(mesh, rm_opts);</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="comment">// Weld indexed attributes</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    WeldOptions weld_opts;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    weld_opts.epsilon_abs = 0;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    weld_opts.epsilon_rel = 0;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> <span class="keywordtype">id</span> : <a class="code hl_function" href="group__group-surfacemesh-utils.html#ga30ee6653cef2bd30115135b678a70163">find_matching_attributes</a>(mesh, <a class="code hl_enumvalue" href="group__group-surfacemesh-attr.html#gga9d8ab208822bab9987e9652dda49d89aa93747573a820d43208a296f9f56bf54e">AttributeElement::Indexed</a>)) {</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <a class="code hl_function" href="group__group-surfacemesh-attr-utils.html#gac25160103a579bb49738ba559ec85fb8">weld_indexed_attribute</a>(mesh, <span class="keywordtype">id</span>, weld_opts);</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>} <span class="comment">// namespace lagrange::io</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;numeric&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelagrange_1_1io.html">lagrange::io</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Scalar, <span class="keyword">typename</span> Index&gt;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keywordtype">void</span> weld_indexed_attributes(SurfaceMesh&lt;Scalar, Index&gt;&amp; mesh)</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    WeldOptions weld_opts;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    weld_opts.epsilon_abs = 0;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    weld_opts.epsilon_rel = 0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> <span class="keywordtype">id</span> : <a class="code hl_function" href="group__group-surfacemesh-utils.html#ga30ee6653cef2bd30115135b678a70163">find_matching_attributes</a>(mesh, <a class="code hl_enumvalue" href="group__group-surfacemesh-attr.html#gga9d8ab208822bab9987e9652dda49d89aa93747573a820d43208a296f9f56bf54e">AttributeElement::Indexed</a>)) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <a class="code hl_function" href="group__group-surfacemesh-attr-utils.html#gac25160103a579bb49738ba559ec85fb8">weld_indexed_attribute</a>(mesh, <span class="keywordtype">id</span>, weld_opts);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Scalar, <span class="keyword">typename</span> Index&gt;</div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="}">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="namespacelagrange_1_1io.html#a5f4de0c4a104445976216cdc7fc47355">   41</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacelagrange_1_1io.html#a5f4de0c4a104445976216cdc7fc47355">assign_indexed_corner_indices</a>(</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_class" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh&lt;Scalar, Index&gt;</a>&amp; mesh,</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    Index corner_begin,</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_typedef" href="group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26">span&lt;const Index&gt;</a> value_indices)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_function" href="group__group-surfacemesh-iterate.html#gab1c41be99dab55914cfcee2ea076e84f">seq_foreach_attribute_write&lt;AttributeElement::Indexed&gt;</a>(mesh, [&amp;](<span class="keyword">auto</span>&amp;&amp; attr) {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keyword">auto</span> indices = attr.indices().ref_all();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> i = 0; i &lt; value_indices.size(); ++i) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            indices[<span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(corner_begin) + i] = value_indices[i];</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    });</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
+</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Scalar, <span class="keyword">typename</span> Index&gt;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keywordtype">void</span> stitch_mesh(</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_class" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh&lt;Scalar, Index&gt;</a>&amp; mesh,</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_typedef" href="group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26">span&lt;size_t&gt;</a> old_to_new = {},</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">bool</span> weld_indexed = <span class="keyword">true</span>)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>{</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">if</span> (!old_to_new.empty()) {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <a class="code hl_define" href="group__group-utils-assert.html#ga1ccafcb14523a1aae57dcac3c3f32ecd">la_runtime_assert</a>(</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            old_to_new.size() == <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(mesh.get_num_vertices()),</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            <span class="stringliteral">&quot;old_to_new must have one entry per input vertex&quot;</span>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    }</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="comment">// Point clouds have no corners to stitch. Keep their vertex attributes vertex-based.</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">if</span> (mesh.get_num_corners() == 0) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">if</span> (!old_to_new.empty()) {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            std::iota(old_to_new.begin(), old_to_new.end(), <span class="keywordtype">size_t</span>(0));</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    }</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="comment">// Convert vertex attributes to indexed before stitching anything</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span>&amp; <span class="keywordtype">id</span> : <a class="code hl_function" href="group__group-surfacemesh-utils.html#ga30ee6653cef2bd30115135b678a70163">find_matching_attributes</a>(mesh, <a class="code hl_enumvalue" href="group__group-surfacemesh-attr.html#gga9d8ab208822bab9987e9652dda49d89aad013c4439c3e09308d6b2eef2a4025ae">AttributeElement::Vertex</a>)) {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordtype">id</span> = <a class="code hl_function" href="group__group-surfacemesh-attr-utils.html#gacd6500c173df1a5bc53e2c9b32e08309">map_attribute_in_place</a>(mesh, <span class="keywordtype">id</span>, <a class="code hl_enumvalue" href="group__group-surfacemesh-attr.html#gga9d8ab208822bab9987e9652dda49d89aa93747573a820d43208a296f9f56bf54e">AttributeElement::Indexed</a>);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="comment">// Now we can stitch vertices</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    RemoveDuplicateVerticesOptions rm_opts;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    rm_opts.boundary_only = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    rm_opts.old_to_new = old_to_new;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_function" href="group__group-surfacemesh-cleanup.html#ga027de7d500f4a17245fa0f7450a1d433">remove_duplicate_vertices</a>(mesh, rm_opts);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">if</span> (weld_indexed) {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        weld_indexed_attributes(mesh);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>}</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>} <span class="comment">// namespace lagrange::io</span></div>
+<div class="ttc" id="aclasslagrange_1_1_surface_mesh_html"><div class="ttname"><a href="classlagrange_1_1_surface_mesh.html">lagrange::SurfaceMesh</a></div><div class="ttdoc">A general purpose polygonal mesh class.</div><div class="ttdef"><b>Definition</b> SurfaceMesh.h:73</div></div>
 <div class="ttc" id="agroup__group-surfacemesh-attr-utils_html_gac25160103a579bb49738ba559ec85fb8"><div class="ttname"><a href="group__group-surfacemesh-attr-utils.html#gac25160103a579bb49738ba559ec85fb8">lagrange::weld_indexed_attribute</a></div><div class="ttdeci">void weld_indexed_attribute(SurfaceMesh&lt; Scalar, Index &gt; &amp;mesh, AttributeId attr_id, const WeldOptions &amp;options={})</div><div class="ttdoc">Weld an indexed attribute by combining all corners around a vertex with the same attribute value.</div><div class="ttdef"><b>Definition</b> weld_indexed_attribute.cpp:500</div></div>
 <div class="ttc" id="agroup__group-surfacemesh-attr-utils_html_gacd6500c173df1a5bc53e2c9b32e08309"><div class="ttname"><a href="group__group-surfacemesh-attr-utils.html#gacd6500c173df1a5bc53e2c9b32e08309">lagrange::map_attribute_in_place</a></div><div class="ttdeci">AttributeId map_attribute_in_place(SurfaceMesh&lt; Scalar, Index &gt; &amp;mesh, AttributeId id, AttributeElement new_element)</div><div class="ttdoc">Map attribute values to a different element type.</div><div class="ttdef"><b>Definition</b> map_attribute.cpp:292</div></div>
 <div class="ttc" id="agroup__group-surfacemesh-attr_html_gga9d8ab208822bab9987e9652dda49d89aa93747573a820d43208a296f9f56bf54e"><div class="ttname"><a href="group__group-surfacemesh-attr.html#gga9d8ab208822bab9987e9652dda49d89aa93747573a820d43208a296f9f56bf54e">lagrange::Indexed</a></div><div class="ttdeci">@ Indexed</div><div class="ttdoc">Indexed mesh attributes.</div><div class="ttdef"><b>Definition</b> AttributeFwd.h:45</div></div>
 <div class="ttc" id="agroup__group-surfacemesh-attr_html_gga9d8ab208822bab9987e9652dda49d89aad013c4439c3e09308d6b2eef2a4025ae"><div class="ttname"><a href="group__group-surfacemesh-attr.html#gga9d8ab208822bab9987e9652dda49d89aad013c4439c3e09308d6b2eef2a4025ae">lagrange::Vertex</a></div><div class="ttdeci">@ Vertex</div><div class="ttdoc">Per-vertex mesh attributes.</div><div class="ttdef"><b>Definition</b> AttributeFwd.h:28</div></div>
 <div class="ttc" id="agroup__group-surfacemesh-cleanup_html_ga027de7d500f4a17245fa0f7450a1d433"><div class="ttname"><a href="group__group-surfacemesh-cleanup.html#ga027de7d500f4a17245fa0f7450a1d433">lagrange::remove_duplicate_vertices</a></div><div class="ttdeci">void remove_duplicate_vertices(SurfaceMesh&lt; Scalar, Index &gt; &amp;mesh, const RemoveDuplicateVerticesOptions &amp;options={})</div><div class="ttdoc">Removes duplicate vertices from a mesh.</div><div class="ttdef"><b>Definition</b> remove_duplicate_vertices.cpp:35</div></div>
+<div class="ttc" id="agroup__group-surfacemesh-iterate_html_gab1c41be99dab55914cfcee2ea076e84f"><div class="ttname"><a href="group__group-surfacemesh-iterate.html#gab1c41be99dab55914cfcee2ea076e84f">lagrange::seq_foreach_attribute_write</a></div><div class="ttdeci">void seq_foreach_attribute_write(SurfaceMesh&lt; Scalar, Index &gt; &amp;mesh, Visitor &amp;&amp;vis)</div><div class="ttdoc">Applies a function to each attribute of a mesh.</div><div class="ttdef"><b>Definition</b> foreach_attribute.h:292</div></div>
 <div class="ttc" id="agroup__group-surfacemesh-utils_html_ga30ee6653cef2bd30115135b678a70163"><div class="ttname"><a href="group__group-surfacemesh-utils.html#ga30ee6653cef2bd30115135b678a70163">lagrange::find_matching_attributes</a></div><div class="ttdeci">std::vector&lt; AttributeId &gt; find_matching_attributes(const SurfaceMesh&lt; Scalar, Index &gt; &amp;mesh, const AttributeMatcher &amp;options)</div><div class="ttdoc">Finds all attributes with the specified usage/element type/number of channels.</div><div class="ttdef"><b>Definition</b> find_matching_attributes.cpp:80</div></div>
+<div class="ttc" id="agroup__group-utils-assert_html_ga1ccafcb14523a1aae57dcac3c3f32ecd"><div class="ttname"><a href="group__group-utils-assert.html#ga1ccafcb14523a1aae57dcac3c3f32ecd">la_runtime_assert</a></div><div class="ttdeci">#define la_runtime_assert(...)</div><div class="ttdoc">Runtime assertion check.</div><div class="ttdef"><b>Definition</b> assert.h:177</div></div>
+<div class="ttc" id="agroup__group-utils-misc_html_ga4afead0b9ccc53fe4fca896787595d26"><div class="ttname"><a href="group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26">lagrange::span</a></div><div class="ttdeci">::nonstd::span&lt; T, Extent &gt; span</div><div class="ttdoc">A bounds-safe view for sequences of objects.</div><div class="ttdef"><b>Definition</b> span.h:27</div></div>
 <div class="ttc" id="anamespacelagrange_1_1io_html"><div class="ttname"><a href="namespacelagrange_1_1io.html">lagrange::io</a></div><div class="ttdoc">Mesh input/output.</div><div class="ttdef"><b>Definition</b> detect_file_format.h:19</div></div>
+<div class="ttc" id="anamespacelagrange_1_1io_html_a5f4de0c4a104445976216cdc7fc47355"><div class="ttname"><a href="namespacelagrange_1_1io.html#a5f4de0c4a104445976216cdc7fc47355">lagrange::io::assign_indexed_corner_indices</a></div><div class="ttdeci">void assign_indexed_corner_indices(SurfaceMesh&lt; Scalar, Index &gt; &amp;mesh, Index corner_begin, span&lt; const Index &gt; value_indices)</div><div class="ttdoc">Indexed value rows created from vertex attributes stay addressed by the original vertex index.</div><div class="ttdef"><b>Definition</b> stitch_mesh.h:41</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><b>stitch_mesh.h</b></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

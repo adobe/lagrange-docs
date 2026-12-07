@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="lagrange.scripts" href="../scripts/index.html"><link rel="prev" title="lagrange.raycasting" href="../raycasting/index.html">
+<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="lagrange.scripts" href="../scripts/index.html"><link rel="prev" title="lagrange.sampling" href="../sampling/index.html">
 
     <!-- Generated with Sphinx 8.2.3 and Furo 2025.09.25 -->
         <title>lagrange.scene - Lagrange documentation</title>
@@ -205,9 +205,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../polyddg/index.html">lagrange.polyddg</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../primitive/index.html">lagrange.primitive</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../raycasting/index.html">lagrange.raycasting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sampling/index.html">lagrange.sampling</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">lagrange.scene</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../scripts/index.html">lagrange.scripts</a><input aria-label="Toggle navigation of lagrange.scripts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../scripts/meshstat/index.html">lagrange.scripts.meshstat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../scripts/remeshing_utils/index.html">lagrange.scripts.remeshing_utils</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../serialization/index.html">lagrange.serialization</a></li>
@@ -277,7 +279,7 @@
 <td><p></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#lagrange.scene.Extensions" title="lagrange.scene.Extensions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Extensions</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Named JSON-like scene extension values</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.scene.FacetAllocationStrategy" title="lagrange.scene.FacetAllocationStrategy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FacetAllocationStrategy</span></code></a></p></td>
 <td><p>Facet allocation strategy for meshes in the scene during decimation or remeshing.</p></td>
@@ -313,7 +315,7 @@
 <td><p></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#lagrange.scene.RemeshingOptions" title="lagrange.scene.RemeshingOptions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RemeshingOptions</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Options controlling how scene remeshing algorithms allocate work among source meshes</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.scene.Scene" title="lagrange.scene.Scene"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Scene</span></code></a></p></td>
 <td><p>A 3D scene</p></td>
@@ -325,7 +327,7 @@
 <td><p></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SimpleScene3D</span></code></a></p></td>
-<td><p>Simple scene container for instanced meshes</p></td>
+<td><p>Flat 3D scene of meshes and their world-space instances; no materials or node hierarchy</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.scene.Skeleton" title="lagrange.scene.Skeleton"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Skeleton</span></code></a></p></td>
 <td><p>Skeleton</p></td>
@@ -358,13 +360,13 @@
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.scene.camera_transforms_from_scene" title="lagrange.scene.camera_transforms_from_scene"><code class="xref py py-obj docutils literal notranslate"><span class="pre">camera_transforms_from_scene</span></code></a>(scene)</p></td>
-<td><p>Extract view and projection transforms for every camera referenced by a node in the scene.</p></td>
+<td><p>Extract camera transforms in scene.nodes order, then each node's cameras order.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#lagrange.scene.compute_global_node_transform" title="lagrange.scene.compute_global_node_transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_global_node_transform</span></code></a>(scene, node_idx)</p></td>
-<td><p>Compute the global transform associated with a node.</p></td>
+<td><p>Compute the 4x4 float32 transform mapping node coordinates to world coordinates.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#lagrange.scene.compute_mesh_weights" title="lagrange.scene.compute_mesh_weights"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compute_mesh_weights</span></code></a>(scene[, facet_allocation_strategy])</p></td>
-<td><p>Computes mesh weights of a scene.</p></td>
+<td><p>Compute one weight per source mesh, indexed by mesh_index.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#lagrange.scene.filter_instances" title="lagrange.scene.filter_instances"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filter_instances</span></code></a>(scene, keep)</p></td>
 <td><p>Build a new scene keeping only instances for which <code class="docutils literal notranslate"><span class="pre">keep(mesh_index,</span> <span class="pre">instance_index)</span></code></p></td>
@@ -684,7 +686,7 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="lagrange.scene.Camera.set_horizontal_fov_from_vertical_fov">
 <span class="sig-name descname"><span class="pre">set_horizontal_fov_from_vertical_fov</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vfov</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.Camera.set_horizontal_fov_from_vertical_fov" title="Link to this definition">¶</a></dt>
-<dd><p>Set horizontal fov from vertical fov. Make sure aspect_ratio is set before calling this</p>
+<dd><p>Set horizontal field of view from vfov in radians, using the current aspect_ratio</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>vfov</strong> (<em>float</em>)</p>
@@ -720,7 +722,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Camera.far_plane">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">far_plane</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#lagrange.scene.Camera.far_plane" title="Link to this definition">¶</a></dt>
-<dd><p>Distance of the far clipping plane</p>
+<dd><p>Far clipping distance. None selects an infinite far plane for perspective cameras; orthographic cameras require a value</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float | None</p>
@@ -731,7 +733,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Camera.get_vertical_fov">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_vertical_fov</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#lagrange.scene.Camera.get_vertical_fov" title="Link to this definition">¶</a></dt>
-<dd><p>Get the vertical field of view. Make sure aspect_ratio is set before calling this</p>
+<dd><p>Vertical field of view in radians, computed using the current aspect_ratio</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -753,7 +755,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Camera.look_at">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">look_at</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float32</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="s"><span class="pre">'C'</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#lagrange.scene.Camera.look_at" title="Link to this definition">¶</a></dt>
-<dd><p>Camera look-at point</p>
+<dd><p>Look-at point in the containing node’s coordinates, not a direction</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=3, order=’C’)]</p>
@@ -819,7 +821,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Camera.up">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">up</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float32</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="s"><span class="pre">'C'</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#lagrange.scene.Camera.up" title="Link to this definition">¶</a></dt>
-<dd><p>Camera up vector</p>
+<dd><p>Camera up vector in the containing node’s coordinates</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=3, order=’C’)]</p>
@@ -1236,7 +1238,8 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="lagrange.scene.Extensions">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lagrange.scene.</span></span><span class="sig-name descname"><span class="pre">Extensions</span></span><a class="headerlink" href="#lagrange.scene.Extensions" title="Link to this definition">¶</a></dt>
-<dd><dl class="py method">
+<dd><p>Named JSON-like scene extension values</p>
+<dl class="py method">
 <dt class="sig sig-object py" id="lagrange.scene.Extensions.__repr__">
 <span class="sig-name descname"><span class="pre">__repr__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.Extensions.__repr__" title="Link to this definition">¶</a></dt>
 <dd><dl class="field-list simple">
@@ -1249,7 +1252,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Extensions.data">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">data</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#lagrange.scene.Extensions.data" title="Link to this definition">¶</a></dt>
-<dd><p>Raw data stored in this extension as a dict</p>
+<dd><p>Dictionary of named extension values, recursively containing numbers, strings, lists, and string-keyed dictionaries. The getter returns a copy; assign the whole dictionary back to persist edits. None is not supported as a value</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dict[str, int | float | str | list | dict | bool]</p>
@@ -1260,7 +1263,8 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Extensions.empty">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">empty</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#lagrange.scene.Extensions.empty" title="Link to this definition">¶</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Whether both extension stores are empty</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>bool</p>
 </dd>
@@ -1270,7 +1274,8 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Extensions.size">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">size</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#lagrange.scene.Extensions.size" title="Link to this definition">¶</a></dt>
-<dd><dl class="field-list simple">
+<dd><p>Number of JSON-like and C++ user-data extensions</p>
+<dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
 </dd>
@@ -1293,13 +1298,13 @@
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lagrange.scene.FacetAllocationStrategy.RelativeToMeshArea">
 <span class="sig-name descname"><span class="pre">RelativeToMeshArea</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#lagrange.scene.FacetAllocationStrategy.RelativeToMeshArea" title="Link to this definition">¶</a></dt>
-<dd><p>Allocate facet budget according to the mesh area in the scene.</p>
+<dd><p>Allocate facet budget in proportion to each mesh’s maximum area over its transformed instances.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="lagrange.scene.FacetAllocationStrategy.RelativeToNumFacets">
 <span class="sig-name descname"><span class="pre">RelativeToNumFacets</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#lagrange.scene.FacetAllocationStrategy.RelativeToNumFacets" title="Link to this definition">¶</a></dt>
-<dd><p>Allocate facet budget according to the number of facets.</p>
+<dd><p>Allocate facet budget in proportion to source mesh facet counts, ignoring instance counts.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1387,7 +1392,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.ImageBuffer.data">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">data</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="s"><span class="pre">'C'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="s"><span class="pre">'cpu'</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#lagrange.scene.ImageBuffer.data" title="Link to this definition">¶</a></dt>
-<dd><p>Raw buffer of size (width * height * num_channels * num_bits_per_element / 8) bytes containing image data</p>
+<dd><p>Writable C-contiguous NumPy view of shape (height, width, num_channels). Assigning a 3D array copies its data and updates the dimensions and dtype. Supported dtypes are signed/unsigned 8-, 16-, 32-, and 64-bit integers, float32, and float64</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Annotated[numpy.typing.NDArray, dict(order=’C’, device=’cpu’)]</p>
@@ -1703,7 +1708,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Light.angle_inner_cone">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">angle_inner_cone</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#lagrange.scene.Light.angle_inner_cone" title="Link to this definition">¶</a></dt>
-<dd><p>Inner angle of a spot light’s light cone. 2PI for point lights, undefined for directional lights</p>
+<dd><p>Inner angle of a spot light’s light cone, in radians. 2PI for point lights, undefined for directional lights</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float | None</p>
@@ -1714,7 +1719,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Light.angle_outer_cone">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">angle_outer_cone</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#lagrange.scene.Light.angle_outer_cone" title="Link to this definition">¶</a></dt>
-<dd><p>Outer angle of a spot light’s light cone. 2PI for point lights, undefined for directional lights</p>
+<dd><p>Outer angle of a spot light’s light cone, in radians. 2PI for point lights, undefined for directional lights</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float | None</p>
@@ -1805,7 +1810,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Light.direction">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">direction</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float32</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="s"><span class="pre">'C'</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#lagrange.scene.Light.direction" title="Link to this definition">¶</a></dt>
-<dd><p>Light direction</p>
+<dd><p>Light direction in the containing node’s coordinates</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=3, order=’C’)]</p>
@@ -1893,7 +1898,7 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Light.up">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">up</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float32</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="s"><span class="pre">'C'</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#lagrange.scene.Light.up" title="Link to this definition">¶</a></dt>
-<dd><p>Light up vector</p>
+<dd><p>Light up vector in the containing node’s coordinates</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=3, order=’C’)]</p>
@@ -2268,10 +2273,13 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Material.normal_scale">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">normal_scale</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><a class="headerlink" href="#lagrange.scene.Material.normal_scale" title="Link to this definition">¶</a></dt>
-<dd><p>Normal scaling factor. normal = normalize(&lt;sampled tex value&gt; * 2 - 1) * vec3(scale, scale, 1)</p>
+<dd><p>normalize((2 * sample - 1) * (scale, scale, 1))</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Normal-map XY scaling factor, applied before normalization</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2542,9 +2550,10 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.MeshInstance3D.transform">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">transform</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float64</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="s"><span class="pre">'C'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="s"><span class="pre">'cpu'</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#lagrange.scene.MeshInstance3D.transform" title="Link to this definition">¶</a></dt>
-<dd><p>4x4 transformation matrix for this instance.</p>
-<p>The transformation matrix is stored in column-major order. Both row-major and column-major
-input tensors are supported for setting the transform.</p>
+<dd><p>4x4 float64 affine matrix mapping mesh coordinates to world coordinates using
+homogeneous column vectors.</p>
+<p>The getter returns a writable column-major NumPy view. Both row-major and column-major
+dense input tensors are supported for setting the transform.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Annotated[numpy.typing.NDArray[numpy.float64], dict(order=’C’, device=’cpu’)]</p>
@@ -2571,7 +2580,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Node.cameras">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cameras</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList"><span class="pre">ElementIdList</span></a></em><a class="headerlink" href="#lagrange.scene.Node.cameras" title="Link to this definition">¶</a></dt>
-<dd><p>List of cameras contained in this node</p>
+<dd><p>Camera indices in scene.cameras attached to this node</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList">ElementIdList</a></p>
@@ -2582,7 +2591,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Node.children">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">children</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList"><span class="pre">ElementIdList</span></a></em><a class="headerlink" href="#lagrange.scene.Node.children" title="Link to this definition">¶</a></dt>
-<dd><p>Children indices. May be empty</p>
+<dd><p>Child indices in scene.nodes. May be empty</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList">ElementIdList</a></p>
@@ -2603,7 +2612,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Node.lights">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">lights</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList"><span class="pre">ElementIdList</span></a></em><a class="headerlink" href="#lagrange.scene.Node.lights" title="Link to this definition">¶</a></dt>
-<dd><p>List of lights contained in this node</p>
+<dd><p>Light indices in scene.lights attached to this node</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList">ElementIdList</a></p>
@@ -2614,7 +2623,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Node.meshes">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">meshes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lagrange.scene.SceneMeshInstanceList" title="lagrange.scene.SceneMeshInstanceList"><span class="pre">SceneMeshInstanceList</span></a></em><a class="headerlink" href="#lagrange.scene.Node.meshes" title="Link to this definition">¶</a></dt>
-<dd><p>List of meshes contained in this node</p>
+<dd><p>Mesh instances attached to this node</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#lagrange.scene.SceneMeshInstanceList" title="lagrange.scene.SceneMeshInstanceList">SceneMeshInstanceList</a></p>
@@ -2636,7 +2645,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Node.parent">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">parent</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#lagrange.scene.Node.parent" title="Link to this definition">¶</a></dt>
-<dd><p>Parent index. May be invalid if the node has no parent (e.g. the root)</p>
+<dd><p>Parent index in scene.nodes, or None if there is no parent. Setting this does not update the parent’s children list</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int | None</p>
@@ -2647,7 +2656,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Node.transform">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">transform</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.typing.NDArray</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.float32</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="s"><span class="pre">'F'</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#lagrange.scene.Node.transform" title="Link to this definition">¶</a></dt>
-<dd><p>Transform of the node, relative to its parent</p>
+<dd><p>4x4 float32 affine matrix mapping node coordinates to parent coordinates using homogeneous column vectors. The getter returns a writable column-major NumPy view</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=(4, 4), order=’F’)]</p>
@@ -2862,7 +2871,8 @@ input tensors are supported for setting the transform.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="lagrange.scene.RemeshingOptions">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lagrange.scene.</span></span><span class="sig-name descname"><span class="pre">RemeshingOptions</span></span><a class="headerlink" href="#lagrange.scene.RemeshingOptions" title="Link to this definition">¶</a></dt>
-<dd><dl class="py property">
+<dd><p>Options controlling how scene remeshing algorithms allocate work among source meshes</p>
+<dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.RemeshingOptions.facet_allocation_strategy">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">facet_allocation_strategy</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lagrange.scene.FacetAllocationStrategy" title="lagrange.scene.FacetAllocationStrategy"><span class="pre">FacetAllocationStrategy</span></a></em><a class="headerlink" href="#lagrange.scene.RemeshingOptions.facet_allocation_strategy" title="Link to this definition">¶</a></dt>
 <dd><p>Facet allocation strategy for meshes in the scene.</p>
@@ -2876,7 +2886,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.RemeshingOptions.min_facets">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">min_facets</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#lagrange.scene.RemeshingOptions.min_facets" title="Link to this definition">¶</a></dt>
-<dd><p>Minimum amount of facets for meshes in the scene.</p>
+<dd><p>Minimum facet count per source mesh. The default unsigned-integer sentinel selects the backend-specific default</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
@@ -2887,7 +2897,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.RemeshingOptions.per_instance_importance">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">per_instance_importance</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#lagrange.scene.RemeshingOptions.per_instance_importance" title="Link to this definition">¶</a></dt>
-<dd><p>Optional per-instance weights/importance. Must be &gt; 0.</p>
+<dd><p>Optional positive per-instance importance weights. Leave empty for default behavior; otherwise provide one value per instance, ordered by mesh index and then local instance index.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list[float]</p>
@@ -2925,13 +2935,13 @@ input tensors are supported for setting the transform.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="lagrange.scene.Scene.add">
 <span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.Scene.add" title="Link to this definition">¶</a></dt>
-<dd><p>Add an element to the scene.</p>
+<dd><p>Append an element to its corresponding scene list. Adding a node does not register it in root_nodes.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>element</strong> (<a class="reference internal" href="#lagrange.scene.Node" title="lagrange.scene.Node"><em>Node</em></a><em> | </em><a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh"><em>lagrange.core.SurfaceMesh</em></a><em> | </em><a class="reference internal" href="#lagrange.scene.Image" title="lagrange.scene.Image"><em>Image</em></a><em> | </em><a class="reference internal" href="#lagrange.scene.Texture" title="lagrange.scene.Texture"><em>Texture</em></a><em> | </em><a class="reference internal" href="#lagrange.scene.Material" title="lagrange.scene.Material"><em>Material</em></a><em> | </em><a class="reference internal" href="#lagrange.scene.Light" title="lagrange.scene.Light"><em>Light</em></a><em> | </em><a class="reference internal" href="#lagrange.scene.Camera" title="lagrange.scene.Camera"><em>Camera</em></a><em> | </em><a class="reference internal" href="#lagrange.scene.Skeleton" title="lagrange.scene.Skeleton"><em>Skeleton</em></a><em> | </em><a class="reference internal" href="#lagrange.scene.Animation" title="lagrange.scene.Animation"><em>Animation</em></a>) – The element to add to the scene. E.g. node, mesh, image, texture, material, light, camera, skeleton, or animation.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The id of the added element.</p>
+<dd class="field-even"><p>The zero-based index of the element in its corresponding list.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>int</p>
@@ -2942,19 +2952,18 @@ input tensors are supported for setting the transform.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="lagrange.scene.Scene.add_child">
 <span class="sig-name descname"><span class="pre">add_child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_id</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.Scene.add_child" title="Link to this definition">¶</a></dt>
-<dd><p>Add a child node to a parent node. The parent-child relationship will be updated for both nodes.</p>
+<dd><p>Append child_id to the parent’s children and set the child’s parent to parent_id.</p>
+<p>This does not remove an existing parent-child link or update root_nodes; callers must keep the
+hierarchy consistent and acyclic.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>parent_id</strong> (<em>int</em>) – The parent node id.</p></li>
-<li><p><strong>child_id</strong> (<em>int</em>) – The child node id.</p></li>
+<li><p><strong>parent_id</strong> (<em>int</em>) – The parent index in scene.nodes.</p></li>
+<li><p><strong>child_id</strong> (<em>int</em>) – The child index in scene.nodes.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The id of the added child node.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -3061,7 +3070,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.Scene.root_nodes">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">root_nodes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList"><span class="pre">ElementIdList</span></a></em><a class="headerlink" href="#lagrange.scene.Scene.root_nodes" title="Link to this definition">¶</a></dt>
-<dd><p>Root nodes. This is typically one. Must be at least one</p>
+<dd><p>Root node indices in scene.nodes. May be empty for an empty scene</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList">ElementIdList</a></p>
@@ -3110,7 +3119,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="lagrange.scene.SceneMeshInstance.materials">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">materials</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList"><span class="pre">ElementIdList</span></a></em><a class="headerlink" href="#lagrange.scene.SceneMeshInstance.materials" title="Link to this definition">¶</a></dt>
-<dd><p>Material indices in the scene.materials vector. This is typically a single material index. When a single mesh uses multiple materials, the AttributeName::material_id facet attribute should be defined.</p>
+<dd><p>Material indices in scene.materials. A mesh’s single-channel <code class="docutils literal notranslate"><span class="pre">material_id</span></code> facet attribute indexes this list, not scene.materials directly. If absent, conversion assigns every facet to the first listed material, or no material if the list is empty.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#lagrange.scene.ElementIdList" title="lagrange.scene.ElementIdList">ElementIdList</a></p>
@@ -3336,14 +3345,14 @@ input tensors are supported for setting the transform.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="lagrange.scene.SimpleScene3D">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lagrange.scene.</span></span><span class="sig-name descname"><span class="pre">SimpleScene3D</span></span><a class="headerlink" href="#lagrange.scene.SimpleScene3D" title="Link to this definition">¶</a></dt>
-<dd><p>Simple scene container for instanced meshes</p>
+<dd><p>Flat 3D scene of meshes and their world-space instances; no materials or node hierarchy</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="lagrange.scene.SimpleScene3D.add_instance">
 <span class="sig-name descname"><span class="pre">add_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instance</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.SimpleScene3D.add_instance" title="Link to this definition">¶</a></dt>
 <dd><p>Adds an instance to the scene.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>instance</strong> (<a class="reference internal" href="#lagrange.scene.MeshInstance3D" title="lagrange.scene.MeshInstance3D"><em>MeshInstance3D</em></a>) – Mesh instance to add.</p>
+<dd class="field-odd"><p><strong>instance</strong> (<a class="reference internal" href="#lagrange.scene.MeshInstance3D" title="lagrange.scene.MeshInstance3D"><em>MeshInstance3D</em></a>) – Mesh instance to copy into the scene. Its mesh_index must reference an existing mesh.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Index of the newly added instance for its mesh.</p>
@@ -3357,7 +3366,7 @@ input tensors are supported for setting the transform.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="lagrange.scene.SimpleScene3D.add_mesh">
 <span class="sig-name descname"><span class="pre">add_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.SimpleScene3D.add_mesh" title="Link to this definition">¶</a></dt>
-<dd><p>Adds a mesh to the scene.</p>
+<dd><p>Adds a mesh to the scene without creating any instances.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>mesh</strong> (<a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh"><em>lagrange.core.SurfaceMesh</em></a>) – Mesh to add.</p>
@@ -3374,16 +3383,16 @@ input tensors are supported for setting the transform.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="lagrange.scene.SimpleScene3D.get_instance">
 <span class="sig-name descname"><span class="pre">get_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance_index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.SimpleScene3D.get_instance" title="Link to this definition">¶</a></dt>
-<dd><p>Gets a specific instance of a mesh.</p>
+<dd><p>Gets a copy of a specific instance of a mesh. Use ref_instance to modify the stored instance.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>mesh_index</strong> (<em>int</em>) – Index of the mesh.</p></li>
-<li><p><strong>instance_index</strong> (<em>int</em>) – Index of the instance for that mesh.</p></li>
+<li><p><strong>instance_index</strong> (<em>int</em>) – Zero-based instance index local to that mesh, not a scene-wide index.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The mesh instance.</p>
+<dd class="field-even"><p>Copy of the mesh instance.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#lagrange.scene.MeshInstance3D" title="lagrange.scene.MeshInstance3D">MeshInstance3D</a></p>
@@ -3426,15 +3435,39 @@ input tensors are supported for setting the transform.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="lagrange.scene.SimpleScene3D.ref_instance">
+<span class="sig-name descname"><span class="pre">ref_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance_index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.SimpleScene3D.ref_instance" title="Link to this definition">¶</a></dt>
+<dd><p>Gets a mutable reference to a specific instance of a mesh.</p>
+<p>Changes to the returned instance’s transform update the instance stored in the scene. Do not change
+its mesh_index: instances remain grouped by their original source mesh.
+The reference keeps the scene alive and remains valid when meshes or instances are added or reserved.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mesh_index</strong> (<em>int</em>) – Index of the mesh.</p></li>
+<li><p><strong>instance_index</strong> (<em>int</em>) – Index of the instance for that mesh.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mutable reference to the mesh instance.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#lagrange.scene.MeshInstance3D" title="lagrange.scene.MeshInstance3D">MeshInstance3D</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="lagrange.scene.SimpleScene3D.ref_mesh">
 <span class="sig-name descname"><span class="pre">ref_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh_index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.SimpleScene3D.ref_mesh" title="Link to this definition">¶</a></dt>
-<dd><p>Gets a reference to the mesh at the specified index.</p>
+<dd><p>Gets a copy of the mesh at the specified index.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>mesh_index</strong> (<em>int</em>) – Index of the mesh.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Reference to the mesh.</p>
+<dd class="field-even"><p>Copy-on-write copy of the mesh. Writable NumPy views may still share buffers with the
+stored mesh; modifying such a view can affect both copies.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh">core.SurfaceMesh</a></p>
@@ -4413,7 +4446,10 @@ input tensors are supported for setting the transform.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="lagrange.scene.camera_transforms_from_scene">
 <span class="sig-prename descclassname"><span class="pre">lagrange.scene.</span></span><span class="sig-name descname"><span class="pre">camera_transforms_from_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.camera_transforms_from_scene" title="Link to this definition">¶</a></dt>
-<dd><p>Extract view and projection transforms for every camera referenced by a node in the scene.</p>
+<dd><p>Extract camera transforms in scene.nodes order, then each node’s cameras order.</p>
+<p>View transforms map world space to camera space, ignoring node scale and shear. Projection
+transforms map camera space to OpenGL-style clip space (NDC depth in [-1, 1]). Unreferenced
+cameras are omitted; a camera referenced by multiple nodes produces multiple entries.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>scene</strong> (<a class="reference internal" href="#lagrange.scene.Scene" title="lagrange.scene.Scene"><em>Scene</em></a>) – The input scene.</p>
@@ -4430,16 +4466,16 @@ input tensors are supported for setting the transform.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="lagrange.scene.compute_global_node_transform">
 <span class="sig-prename descclassname"><span class="pre">lagrange.scene.</span></span><span class="sig-name descname"><span class="pre">compute_global_node_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.compute_global_node_transform" title="Link to this definition">¶</a></dt>
-<dd><p>Compute the global transform associated with a node.</p>
+<dd><p>Compute the 4x4 float32 transform mapping node coordinates to world coordinates.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>scene</strong> (<a class="reference internal" href="#lagrange.scene.Scene" title="lagrange.scene.Scene"><em>Scene</em></a>) – The input scene.</p></li>
-<li><p><strong>node_idx</strong> (<em>int</em>) – The index of the target node.</p></li>
+<li><p><strong>scene</strong> (<a class="reference internal" href="#lagrange.scene.Scene" title="lagrange.scene.Scene"><em>Scene</em></a>) – The input scene, with consistent, acyclic parent links.</p></li>
+<li><p><strong>node_idx</strong> (<em>int</em>) – The index of the target node in scene.nodes.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The global transform of the target node, which is the combination of transforms from this node all the way to the root.</p>
+<dd class="field-even"><p>The product <code class="docutils literal notranslate"><span class="pre">root.transform</span> <span class="pre">&#64;</span> <span class="pre">...</span> <span class="pre">&#64;</span> <span class="pre">node.transform</span></code>, acting on homogeneous column vectors.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=(4, 4), order=’F’)]</p>
@@ -4450,22 +4486,20 @@ input tensors are supported for setting the transform.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="lagrange.scene.compute_mesh_weights">
 <span class="sig-prename descclassname"><span class="pre">lagrange.scene.</span></span><span class="sig-name descname"><span class="pre">compute_mesh_weights</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facet_allocation_strategy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">FacetAllocationStrategy.EvenSplit</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.compute_mesh_weights" title="Link to this definition">¶</a></dt>
-<dd><p>Computes mesh weights of a scene.</p>
+<dd><p>Compute one weight per source mesh, indexed by mesh_index.</p>
+<p>EvenSplit gives each mesh equal weight. RelativeToMeshArea uses each mesh’s maximum area
+over its transformed instances, not the sum of instance areas; meshes without instances have
+zero area. RelativeToNumFacets uses each source mesh’s facet count, ignoring instances.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>scene</strong> (<a class="reference internal" href="#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D"><em>SimpleScene3D</em></a>) – Input scene. Must contain at least one mesh. For
-<code class="docutils literal notranslate"><span class="pre">RelativeToMeshArea</span></code>, if the scene contains no instances (or only
-degenerate transforms) the total transformed area is zero and all returned
-weights are zero. For <code class="docutils literal notranslate"><span class="pre">RelativeToNumFacets</span></code> the total facet count must be
-positive, otherwise the returned weights will contain non-finite values.</p></li>
-<li><p><strong>facet_allocation_strategy</strong> (<a class="reference internal" href="#lagrange.scene.FacetAllocationStrategy" title="lagrange.scene.FacetAllocationStrategy"><em>FacetAllocationStrategy</em></a>) – Strategy used to compute the weights distribution. Defaults to
-<code class="docutils literal notranslate"><span class="pre">FacetAllocationStrategy.EvenSplit</span></code>. <code class="docutils literal notranslate"><span class="pre">FacetAllocationStrategy.Synchronized</span></code>
-is not supported by this function and will raise <code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code>.</p></li>
+<li><p><strong>scene</strong> (<a class="reference internal" href="#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D"><em>SimpleScene3D</em></a>) – Input scene. An empty scene returns an empty list.</p></li>
+<li><p><strong>facet_allocation_strategy</strong> (<a class="reference internal" href="#lagrange.scene.FacetAllocationStrategy" title="lagrange.scene.FacetAllocationStrategy"><em>FacetAllocationStrategy</em></a>) – Weighting strategy. Synchronized is unsupported and raises RuntimeError.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Weights for each mesh of the scene that sum to unity, each in [0, 1].</p>
+<dd class="field-even"><p>Nonnegative weights summing to one, or all zeros when the total area or facet count
+is zero for the corresponding strategy.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list[float]</p>
@@ -4482,7 +4516,8 @@ returns True. Meshes with no remaining instances are dropped; mesh indices are c
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>scene</strong> (<a class="reference internal" href="#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D"><em>SimpleScene3D</em></a>) – Input scene.</p></li>
-<li><p><strong>keep</strong> (<em>collections.abc.Callable</em><em>[</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>bool</em><em>]</em>) – Callable <code class="docutils literal notranslate"><span class="pre">(mesh_index,</span> <span class="pre">instance_index)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code>.</p></li>
+<li><p><strong>keep</strong> (<em>collections.abc.Callable</em><em>[</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em><em>, </em><em>bool</em><em>]</em>) – Callable <code class="docutils literal notranslate"><span class="pre">(mesh_index,</span> <span class="pre">instance_index)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code> using input scene indices; the
+instance index is local to its mesh. Retained meshes and instances keep their relative order.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -4517,7 +4552,7 @@ returns True. Meshes with no remaining instances are dropped; mesh indices are c
 <dd><p>Converts a single mesh into a simple scene with a single identity instance of the input mesh.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mesh</strong> (<a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh"><em>lagrange.core.SurfaceMesh</em></a>) – Input mesh to convert.</p>
+<dd class="field-odd"><p><strong>mesh</strong> (<a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh"><em>lagrange.core.SurfaceMesh</em></a>) – Input 3D mesh to convert.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Simple scene containing the input mesh.</p>
@@ -4551,7 +4586,7 @@ returns True. Meshes with no remaining instances are dropped; mesh indices are c
 <dd><p>Converts a list of meshes into a simple scene with a single identity instance of each input mesh.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>meshes</strong> (<em>collections.abc.Sequence</em><em>[</em><a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh"><em>lagrange.core.SurfaceMesh</em></a><em>]</em>) – Input meshes to convert.</p>
+<dd class="field-odd"><p><strong>meshes</strong> (<em>collections.abc.Sequence</em><em>[</em><a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh"><em>lagrange.core.SurfaceMesh</em></a><em>]</em>) – Input 3D meshes to convert.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Simple scene containing the input meshes.</p>
@@ -4577,7 +4612,8 @@ returns True. Meshes with no remaining instances are dropped; mesh indices are c
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Concatenated mesh.</p>
+<dd class="field-even"><p>Concatenated world-space mesh, excluding uninstantiated meshes. With preserve_attributes,
+the material_id facet attribute uses global scene.materials indices (invalid_index for no material).</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh">core.SurfaceMesh</a></p>
@@ -4599,7 +4635,9 @@ returns True. Meshes with no remaining instances are dropped; mesh indices are c
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>List of transformed meshes.</p>
+<dd class="field-even"><p>One world-space mesh per instance, in scene.nodes order and then node.meshes order.
+Uninstantiated meshes are omitted. Each mesh has a material_id facet attribute with global
+scene.materials indices (invalid_index for no material).</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list[<a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh">core.SurfaceMesh</a>]</p>
@@ -4613,7 +4651,9 @@ returns True. Meshes with no remaining instances are dropped; mesh indices are c
 <dd><p>Converts a scene into a list of meshes with all the transforms applied and a list of material IDs.</p>
 <p>Each output mesh also carries a <code class="docutils literal notranslate"><span class="pre">material_id</span></code> facet attribute holding the global scene material
 index used by each facet, so the facet-to-material assignment is preserved even when a single mesh
-uses multiple materials. Facets with no associated material are marked with <code class="docutils literal notranslate"><span class="pre">invalid_index</span></code>.</p>
+uses multiple materials. Facets with no associated material, invalid local material slots, or
+out-of-range scene material IDs are marked with <code class="docutils literal notranslate"><span class="pre">invalid_index</span></code>. If the source mesh has no
+<code class="docutils literal notranslate"><span class="pre">material_id</span></code> attribute, every facet uses the first listed material, or no material if none is listed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -4624,7 +4664,14 @@ uses multiple materials. Facets with no associated material are marked with <cod
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>List of meshes with transforms applied and a list of material IDs.</p>
+<dd class="field-even"><p>A tuple <code class="docutils literal notranslate"><span class="pre">(meshes,</span> <span class="pre">material_ids)</span></code>. <code class="docutils literal notranslate"><span class="pre">meshes</span></code> contains one globally transformed mesh per
+scene mesh instance, in scene.nodes order and then node.meshes order; uninstantiated meshes
+are omitted. <code class="docutils literal notranslate"><span class="pre">material_ids</span></code> is a list of lists of integers, with one entry per output
+mesh: <code class="docutils literal notranslate"><span class="pre">material_ids[i]</span></code> is an unchanged copy of the instance’s material-ID list for
+<code class="docutils literal notranslate"><span class="pre">meshes[i]</span></code>. IDs refer to <code class="docutils literal notranslate"><span class="pre">scene.materials</span></code>; material objects are not returned. The lists
+are not deduplicated or validated and may contain invalid IDs or materials unused by any facet.
+For exact facet-to-material assignments, use each mesh’s <code class="docutils literal notranslate"><span class="pre">material_id</span></code> facet attribute, whose values index
+<code class="docutils literal notranslate"><span class="pre">scene.materials</span></code> directly, not <code class="docutils literal notranslate"><span class="pre">material_ids[i]</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>tuple[list[<a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh">core.SurfaceMesh</a>], list[list[int]]]</p>
@@ -4690,7 +4737,8 @@ preserved in the SimpleScene.</p>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>List of transformed meshes.</p>
+<dd class="field-even"><p>One world-space mesh per instance, ordered by mesh index and then local instance index.
+Meshes without instances are omitted.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>list[<a class="reference internal" href="../core/index.html#lagrange.core.SurfaceMesh" title="lagrange.core.SurfaceMesh">core.SurfaceMesh</a>]</p>
@@ -4703,8 +4751,8 @@ preserved in the SimpleScene.</p>
 <span class="sig-prename descclassname"><span class="pre">lagrange.scene.</span></span><span class="sig-name descname"><span class="pre">simple_scene_to_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simple_scene</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lagrange.scene.simple_scene_to_scene" title="Link to this definition">¶</a></dt>
 <dd><p>Converts a SimpleScene into a Scene.</p>
 <p>Each mesh instance in the SimpleScene becomes a node in the Scene with the instance
-transform. All nodes are direct children of a single root node. Meshes are copied
-by index.</p>
+transform, converted to float32. All instance nodes are direct children of a single root node.
+Meshes are copied by index, including meshes without instances; no materials are created.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>simple_scene</strong> (<a class="reference internal" href="#lagrange.scene.SimpleScene3D" title="lagrange.scene.SimpleScene3D"><em>SimpleScene3D</em></a>) – Input simple scene to convert.</p>
@@ -4735,14 +4783,14 @@ by index.</p>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="../raycasting/index.html">
+          <a class="prev-page" href="../sampling/index.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">lagrange.raycasting</div>
+                <div class="title">lagrange.sampling</div>
                 
               </div>
             </a>
@@ -5110,6 +5158,7 @@ by index.</p>
 <li><a class="reference internal" href="#lagrange.scene.SimpleScene3D.get_instance"><code class="docutils literal notranslate"><span class="pre">SimpleScene3D.get_instance()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.scene.SimpleScene3D.get_mesh"><code class="docutils literal notranslate"><span class="pre">SimpleScene3D.get_mesh()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.scene.SimpleScene3D.num_instances"><code class="docutils literal notranslate"><span class="pre">SimpleScene3D.num_instances()</span></code></a></li>
+<li><a class="reference internal" href="#lagrange.scene.SimpleScene3D.ref_instance"><code class="docutils literal notranslate"><span class="pre">SimpleScene3D.ref_instance()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.scene.SimpleScene3D.ref_mesh"><code class="docutils literal notranslate"><span class="pre">SimpleScene3D.ref_mesh()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.scene.SimpleScene3D.reserve_instances"><code class="docutils literal notranslate"><span class="pre">SimpleScene3D.reserve_instances()</span></code></a></li>
 <li><a class="reference internal" href="#lagrange.scene.SimpleScene3D.reserve_meshes"><code class="docutils literal notranslate"><span class="pre">SimpleScene3D.reserve_meshes()</span></code></a></li>

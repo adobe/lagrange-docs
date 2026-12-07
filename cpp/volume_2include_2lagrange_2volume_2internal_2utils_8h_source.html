@@ -152,7 +152,7 @@ $(function(){initNavTree('volume_2include_2lagrange_2volume_2internal_2utils_8h_
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">namespace </span>lagrange::volume::internal {</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Gr<span class="keywordtype">id</span>Scalar&gt;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">typename</span> Grid&lt;GridScalar&gt;::Ptr resample_grid(<span class="keyword">const</span> Grid&lt;GridScalar&gt;&amp; grid, <span class="keywordtype">double</span> voxel_size)</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">typename</span> Grid&lt;GridScalar&gt;::Ptr resample_grid(<span class="keyword">const</span> <a class="code hl_typedef" href="group__module-volume.html#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid&lt;GridScalar&gt;</a>&amp; grid, <span class="keywordtype">double</span> voxel_size)</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">if</span> (voxel_size &lt;= 0.0) {</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keyword">auto</span> vs = grid.voxelSize();</div>
@@ -172,7 +172,7 @@ $(function(){initNavTree('volume_2include_2lagrange_2volume_2internal_2utils_8h_
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Gr<span class="keywordtype">id</span>Scalar&gt;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">typename</span> Grid&lt;GridScalar&gt;::Ptr densify_grid(<span class="keyword">const</span> Grid&lt;GridScalar&gt;&amp; grid)</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">typename</span> Grid&lt;GridScalar&gt;::Ptr densify_grid(<span class="keyword">const</span> <a class="code hl_typedef" href="group__module-volume.html#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid&lt;GridScalar&gt;</a>&amp; grid)</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>{</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    openvdb::tools::Dense&lt;GridScalar&gt; dense(grid.evalActiveVoxelBoundingBox());</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    openvdb::tools::copyToDense(grid, dense);</div>
@@ -182,13 +182,13 @@ $(function(){initNavTree('volume_2include_2lagrange_2volume_2internal_2utils_8h_
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Gr<span class="keywordtype">id</span>Scalar&gt;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">typename</span> Grid&lt;GridScalar&gt;::Ptr redistance_grid(<span class="keyword">const</span> Grid&lt;GridScalar&gt;&amp; grid)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="keyword">typename</span> Grid&lt;GridScalar&gt;::Ptr redistance_grid(<span class="keyword">const</span> <a class="code hl_typedef" href="group__module-volume.html#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid&lt;GridScalar&gt;</a>&amp; grid)</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>{</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">return</span> openvdb::tools::sdfToSdf(grid);</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Gr<span class="keywordtype">id</span>Scalar&gt;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keywordtype">void</span> offset_grid_in_place(Grid&lt;GridScalar&gt;&amp; grid, <span class="keywordtype">double</span> offset_radius, <span class="keywordtype">bool</span> relative)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keywordtype">void</span> offset_grid_in_place(<a class="code hl_typedef" href="group__module-volume.html#gaf4f251ffa5b517dd08d66781b4aa6b51">Grid&lt;GridScalar&gt;</a>&amp; grid, <span class="keywordtype">double</span> offset_radius, <span class="keywordtype">bool</span> relative)</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>{</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">if</span> (grid.getGridClass() != openvdb::GRID_LEVEL_SET) {</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <a class="code hl_function" href="group__group-logger.html#ga84167f554a5d7594c0ba4ae760f31599">logger</a>().warn(<span class="stringliteral">&quot;Offset can only be applied to signed distance fields.&quot;</span>);</div>
@@ -208,13 +208,14 @@ $(function(){initNavTree('volume_2include_2lagrange_2volume_2internal_2utils_8h_
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>} <span class="comment">// namespace lagrange::volume::internal</span></div>
 <div class="ttc" id="agroup__group-logger_html_ga84167f554a5d7594c0ba4ae760f31599"><div class="ttname"><a href="group__group-logger.html#ga84167f554a5d7594c0ba4ae760f31599">lagrange::logger</a></div><div class="ttdeci">spdlog::logger &amp; logger()</div><div class="ttdoc">Retrieves the current logger.</div><div class="ttdef"><b>Definition</b> Logger.cpp:40</div></div>
+<div class="ttc" id="agroup__module-volume_html_gaf4f251ffa5b517dd08d66781b4aa6b51"><div class="ttname"><a href="group__module-volume.html#gaf4f251ffa5b517dd08d66781b4aa6b51">lagrange::volume::Grid</a></div><div class="ttdeci">openvdb::Grid&lt; openvdb::tree::Tree&lt; openvdb::tree::RootNode&lt; openvdb::tree::InternalNode&lt; openvdb::tree::InternalNode&lt; openvdb::tree::LeafNode&lt; T, 3 &gt;, 4 &gt;, 5 &gt; &gt; &gt; &gt; Grid</div><div class="ttdoc">Alias for OpenVDB&#39;s common grid types.</div><div class="ttdef"><b>Definition</b> types.h:31</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_1d1ff0452e52df8ea11f58e7137b0f92.html">lagrange</a></li><li class="navelem"><a class="el" href="dir_d327f035e7d6209a4b4aa03c51acf42d.html">volume</a></li><li class="navelem"><a class="el" href="dir_ac73bce95c4d1c5efd84039259069a4c.html">internal</a></li><li class="navelem"><b>utils.h</b></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

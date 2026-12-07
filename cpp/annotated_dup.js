@@ -65,6 +65,8 @@ var annotated_dup =
         [ "GeodesicEngineHeat", "classlagrange_1_1geodesic_1_1_geodesic_engine_heat.html", "classlagrange_1_1geodesic_1_1_geodesic_engine_heat" ],
         [ "GeodesicEngineMMP", "classlagrange_1_1geodesic_1_1_geodesic_engine_m_m_p.html", "classlagrange_1_1geodesic_1_1_geodesic_engine_m_m_p" ],
         [ "GeodesicPathResult", "structlagrange_1_1geodesic_1_1_geodesic_path_result.html", "structlagrange_1_1geodesic_1_1_geodesic_path_result" ],
+        [ "MultiSourceGeodesicOptions", "structlagrange_1_1geodesic_1_1_multi_source_geodesic_options.html", "structlagrange_1_1geodesic_1_1_multi_source_geodesic_options" ],
+        [ "MultiSourceGeodesicResult", "structlagrange_1_1geodesic_1_1_multi_source_geodesic_result.html", "structlagrange_1_1geodesic_1_1_multi_source_geodesic_result" ],
         [ "PointToPointGeodesicOptions", "structlagrange_1_1geodesic_1_1_point_to_point_geodesic_options.html", "structlagrange_1_1geodesic_1_1_point_to_point_geodesic_options" ],
         [ "PointToPointGeodesicPathOptions", "structlagrange_1_1geodesic_1_1_point_to_point_geodesic_path_options.html", "structlagrange_1_1geodesic_1_1_point_to_point_geodesic_path_options" ],
         [ "SingleSourceGeodesicOptions", "structlagrange_1_1geodesic_1_1_single_source_geodesic_options.html", "structlagrange_1_1geodesic_1_1_single_source_geodesic_options" ],
@@ -117,6 +119,12 @@ var annotated_dup =
         ] ],
         [ "LoadOptions", "structlagrange_1_1io_1_1_load_options.html", "structlagrange_1_1io_1_1_load_options" ],
         [ "SaveOptions", "structlagrange_1_1io_1_1_save_options.html", "structlagrange_1_1io_1_1_save_options" ]
+      ] ],
+      [ "js", null, [
+        [ "bind", null, [
+          [ "MaterialUpdate", "structlagrange_1_1js_1_1bind_1_1_material_update.html", null ],
+          [ "TextureUpdate", "structlagrange_1_1js_1_1bind_1_1_texture_update.html", null ]
+        ] ]
       ] ],
       [ "legacy", null, [
         [ "BackwardMeshMapping", "structlagrange_1_1legacy_1_1_backward_mesh_mapping.html", null ],
@@ -212,15 +220,12 @@ var annotated_dup =
         [ "detail", null, [
           [ "FacetInstanceData", "structlagrange_1_1raycasting_1_1detail_1_1_facet_instance_data.html", "structlagrange_1_1raycasting_1_1detail_1_1_facet_instance_data" ],
           [ "FacetTriangle", "structlagrange_1_1raycasting_1_1detail_1_1_facet_triangle.html", null ],
-          [ "ImplBase", "structlagrange_1_1raycasting_1_1detail_1_1_impl_base.html", null ],
           [ "InstanceData", "structlagrange_1_1raycasting_1_1detail_1_1_instance_data.html", null ],
           [ "RayPacket16", "structlagrange_1_1raycasting_1_1detail_1_1_ray_packet16.html", "structlagrange_1_1raycasting_1_1detail_1_1_ray_packet16" ],
           [ "RaySampler", "structlagrange_1_1raycasting_1_1detail_1_1_ray_sampler.html", "structlagrange_1_1raycasting_1_1detail_1_1_ray_sampler" ],
           [ "SeedReservoir", "structlagrange_1_1raycasting_1_1detail_1_1_seed_reservoir.html", null ]
         ] ],
         [ "internal", null, [
-          [ "OccludedFacetSampler", "classlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler.html", "classlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler" ],
-          [ "OccludedInstanceSampler", "classlagrange_1_1raycasting_1_1internal_1_1_occluded_instance_sampler.html", "classlagrange_1_1raycasting_1_1internal_1_1_occluded_instance_sampler" ],
           [ "RayCasterOBBAccess", "structlagrange_1_1raycasting_1_1internal_1_1_ray_caster_o_b_b_access.html", null ]
         ] ],
         [ "legacy", null, [
@@ -232,12 +237,18 @@ var annotated_dup =
         [ "AdaptiveOptions", "structlagrange_1_1raycasting_1_1_adaptive_options.html", "structlagrange_1_1raycasting_1_1_adaptive_options" ],
         [ "ClosestPointHit", "structlagrange_1_1raycasting_1_1_closest_point_hit.html", "structlagrange_1_1raycasting_1_1_closest_point_hit" ],
         [ "ClosestPointHitN", "structlagrange_1_1raycasting_1_1_closest_point_hit_n.html", "structlagrange_1_1raycasting_1_1_closest_point_hit_n" ],
+        [ "FacetInstanceMeasures", "structlagrange_1_1raycasting_1_1_facet_instance_measures.html", null ],
         [ "HitBase", "structlagrange_1_1raycasting_1_1_hit_base.html", "structlagrange_1_1raycasting_1_1_hit_base" ],
         [ "HitBaseN", "structlagrange_1_1raycasting_1_1_hit_base_n.html", "structlagrange_1_1raycasting_1_1_hit_base_n" ],
         [ "LocalFeatureSizeOptions", "structlagrange_1_1raycasting_1_1_local_feature_size_options.html", "structlagrange_1_1raycasting_1_1_local_feature_size_options" ],
-        [ "OccludedFacetEstimateOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_estimate_options.html", "structlagrange_1_1raycasting_1_1_occluded_facet_estimate_options" ],
+        [ "OccludedFacetFilterOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_filter_options.html", "structlagrange_1_1raycasting_1_1_occluded_facet_filter_options" ],
+        [ "OccludedFacetSampler", "classlagrange_1_1raycasting_1_1_occluded_facet_sampler.html", "classlagrange_1_1raycasting_1_1_occluded_facet_sampler" ],
         [ "OccludedFacetSamplerOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options" ],
+        [ "OccludedFacetsFilter", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html", "classlagrange_1_1raycasting_1_1_occluded_facets_filter" ],
+        [ "OccludedFacetViewErrorOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options.html", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options" ],
+        [ "OccludedFacetViewErrorResult", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result" ],
         [ "OccludedInstanceEstimateOptions", "structlagrange_1_1raycasting_1_1_occluded_instance_estimate_options.html", "structlagrange_1_1raycasting_1_1_occluded_instance_estimate_options" ],
+        [ "OccludedInstanceSampler", "classlagrange_1_1raycasting_1_1_occluded_instance_sampler.html", "classlagrange_1_1raycasting_1_1_occluded_instance_sampler" ],
         [ "OccludedInstanceSamplerOptions", "structlagrange_1_1raycasting_1_1_occluded_instance_sampler_options.html", "structlagrange_1_1raycasting_1_1_occluded_instance_sampler_options" ],
         [ "ProjectCommonOptions", "structlagrange_1_1raycasting_1_1_project_common_options.html", "structlagrange_1_1raycasting_1_1_project_common_options" ],
         [ "ProjectDirectionalOptions", "structlagrange_1_1raycasting_1_1_project_directional_options.html", "structlagrange_1_1raycasting_1_1_project_directional_options" ],
@@ -251,6 +262,21 @@ var annotated_dup =
       [ "remeshing_im", null, [
         [ "RemeshingOptions", "structlagrange_1_1remeshing__im_1_1_remeshing_options.html", "structlagrange_1_1remeshing__im_1_1_remeshing_options" ]
       ] ],
+      [ "sampling", null, [
+        [ "internal", null, [
+          [ "HeapWithHash", "classlagrange_1_1sampling_1_1internal_1_1_heap_with_hash.html", "classlagrange_1_1sampling_1_1internal_1_1_heap_with_hash" ],
+          [ "HeapWithVector", "classlagrange_1_1sampling_1_1internal_1_1_heap_with_vector.html", "classlagrange_1_1sampling_1_1internal_1_1_heap_with_vector" ]
+        ] ],
+        [ "BlueNoiseSamplingOptions", "structlagrange_1_1sampling_1_1_blue_noise_sampling_options.html", "structlagrange_1_1sampling_1_1_blue_noise_sampling_options" ],
+        [ "BlueNoiseSamplingResult", "structlagrange_1_1sampling_1_1_blue_noise_sampling_result.html", "structlagrange_1_1sampling_1_1_blue_noise_sampling_result" ],
+        [ "DensityError", "structlagrange_1_1sampling_1_1_density_error.html", "structlagrange_1_1sampling_1_1_density_error" ],
+        [ "EpsilonSamplingOptions", "structlagrange_1_1sampling_1_1_epsilon_sampling_options.html", "structlagrange_1_1sampling_1_1_epsilon_sampling_options" ],
+        [ "EpsilonSamplingResult", "structlagrange_1_1sampling_1_1_epsilon_sampling_result.html", "structlagrange_1_1sampling_1_1_epsilon_sampling_result" ],
+        [ "HeapWithHash", "classlagrange_1_1sampling_1_1_heap_with_hash.html", "classlagrange_1_1sampling_1_1_heap_with_hash" ],
+        [ "HeapWithVector", "classlagrange_1_1sampling_1_1_heap_with_vector.html", "classlagrange_1_1sampling_1_1_heap_with_vector" ],
+        [ "UniformSamplingOptions", "structlagrange_1_1sampling_1_1_uniform_sampling_options.html", "structlagrange_1_1sampling_1_1_uniform_sampling_options" ],
+        [ "UniformSamplingResult", "structlagrange_1_1sampling_1_1_uniform_sampling_result.html", "structlagrange_1_1sampling_1_1_uniform_sampling_result" ]
+      ] ],
       [ "scene", null, [
         [ "detail", null, [
           [ "type_identity", "structlagrange_1_1scene_1_1detail_1_1type__identity.html", null ]
@@ -258,25 +284,25 @@ var annotated_dup =
         [ "internal", null, [
           [ "SingleMeshToSceneOptions", "structlagrange_1_1scene_1_1internal_1_1_single_mesh_to_scene_options.html", null ]
         ] ],
-        [ "Animation", "structlagrange_1_1scene_1_1_animation.html", null ],
-        [ "Camera", "structlagrange_1_1scene_1_1_camera.html", null ],
+        [ "Animation", "structlagrange_1_1scene_1_1_animation.html", "structlagrange_1_1scene_1_1_animation" ],
+        [ "Camera", "structlagrange_1_1scene_1_1_camera.html", "structlagrange_1_1scene_1_1_camera" ],
         [ "Extensions", "structlagrange_1_1scene_1_1_extensions.html", "structlagrange_1_1scene_1_1_extensions" ],
         [ "ImageBufferExperimental", "structlagrange_1_1scene_1_1_image_buffer_experimental.html", "structlagrange_1_1scene_1_1_image_buffer_experimental" ],
         [ "ImageExperimental", "structlagrange_1_1scene_1_1_image_experimental.html", "structlagrange_1_1scene_1_1_image_experimental" ],
-        [ "Light", "structlagrange_1_1scene_1_1_light.html", null ],
-        [ "MaterialExperimental", "structlagrange_1_1scene_1_1_material_experimental.html", null ],
+        [ "Light", "structlagrange_1_1scene_1_1_light.html", "structlagrange_1_1scene_1_1_light" ],
+        [ "MaterialExperimental", "structlagrange_1_1scene_1_1_material_experimental.html", "structlagrange_1_1scene_1_1_material_experimental" ],
         [ "MeshesAndMaterialsResult", "structlagrange_1_1scene_1_1_meshes_and_materials_result.html", "structlagrange_1_1scene_1_1_meshes_and_materials_result" ],
         [ "MeshInstance", "structlagrange_1_1scene_1_1_mesh_instance.html", "structlagrange_1_1scene_1_1_mesh_instance" ],
-        [ "Node", "structlagrange_1_1scene_1_1_node.html", null ],
+        [ "Node", "structlagrange_1_1scene_1_1_node.html", "structlagrange_1_1scene_1_1_node" ],
         [ "RemeshingOptions", "structlagrange_1_1scene_1_1_remeshing_options.html", "structlagrange_1_1scene_1_1_remeshing_options" ],
         [ "Scene", "structlagrange_1_1scene_1_1_scene.html", "structlagrange_1_1scene_1_1_scene" ],
-        [ "SceneMeshInstance", "structlagrange_1_1scene_1_1_scene_mesh_instance.html", null ],
+        [ "SceneMeshInstance", "structlagrange_1_1scene_1_1_scene_mesh_instance.html", "structlagrange_1_1scene_1_1_scene_mesh_instance" ],
         [ "SimpleScene", "classlagrange_1_1scene_1_1_simple_scene.html", "classlagrange_1_1scene_1_1_simple_scene" ],
-        [ "Skeleton", "structlagrange_1_1scene_1_1_skeleton.html", null ],
-        [ "Texture", "structlagrange_1_1scene_1_1_texture.html", null ],
+        [ "Skeleton", "structlagrange_1_1scene_1_1_skeleton.html", "structlagrange_1_1scene_1_1_skeleton" ],
+        [ "Texture", "structlagrange_1_1scene_1_1_texture.html", "structlagrange_1_1scene_1_1_texture" ],
         [ "TextureInfo", "structlagrange_1_1scene_1_1_texture_info.html", "structlagrange_1_1scene_1_1_texture_info" ],
-        [ "UserDataConverter", "structlagrange_1_1scene_1_1_user_data_converter.html", null ],
-        [ "Value", "classlagrange_1_1scene_1_1_value.html", null ]
+        [ "UserDataConverter", "structlagrange_1_1scene_1_1_user_data_converter.html", "structlagrange_1_1scene_1_1_user_data_converter" ],
+        [ "Value", "classlagrange_1_1scene_1_1_value.html", "classlagrange_1_1scene_1_1_value" ]
       ] ],
       [ "serialization", null, [
         [ "internal", null, [
@@ -525,6 +551,7 @@ var annotated_dup =
       [ "ChainEdgesOptions", "structlagrange_1_1_chain_edges_options.html", "structlagrange_1_1_chain_edges_options" ],
       [ "ChainEdgesResult", "structlagrange_1_1_chain_edges_result.html", "structlagrange_1_1_chain_edges_result" ],
       [ "CloseSmallHolesOptions", "structlagrange_1_1_close_small_holes_options.html", "structlagrange_1_1_close_small_holes_options" ],
+      [ "CombineMeshesOptions", "structlagrange_1_1_combine_meshes_options.html", "structlagrange_1_1_combine_meshes_options" ],
       [ "ComponentOptions", "structlagrange_1_1_component_options.html", "structlagrange_1_1_component_options" ],
       [ "ComputePointcloudPCAOptions", "structlagrange_1_1_compute_pointcloud_p_c_a_options.html", "structlagrange_1_1_compute_pointcloud_p_c_a_options" ],
       [ "Connectivity", "classlagrange_1_1_connectivity.html", null ],
@@ -623,11 +650,11 @@ var annotated_dup =
     [ "std", null, [
       [ "hash< lagrange::EdgeType< Index > >", "structstd_1_1hash_3_01lagrange_1_1_edge_type_3_01_index_01_4_01_4.html", null ]
     ] ],
+    [ "AppState", "struct_app_state.html", null ],
     [ "Args", "struct_args.html", null ],
     [ "DemoState", "struct_demo_state.html", "struct_demo_state" ],
     [ "OrientReturn", "struct_orient_return.html", null ],
     [ "PickedPoint", "struct_picked_point.html", null ],
-    [ "RegisteredFacetMesh", "struct_registered_facet_mesh.html", null ],
     [ "RegisteredInstance", "struct_registered_instance.html", "struct_registered_instance" ],
     [ "type_caster< lagrange::scene::Value >", "structtype__caster_3_01lagrange_1_1scene_1_1_value_01_4.html", null ],
     [ "type_caster< lagrange::StackVector< T, N > >", "structtype__caster_3_01lagrange_1_1_stack_vector_3_01_t_00_01_n_01_4_01_4.html", null ],

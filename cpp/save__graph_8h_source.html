@@ -146,56 +146,58 @@ $(function(){initNavTree('save__graph_8h_source.html',''); initResizable(true); 
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelagrange.html">lagrange</a> {</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> DerivedV, <span class="keyword">typename</span> DerivedE&gt;</div>
-<div class="foldopen" id="foldopen00033" data-start="{" data-end="}">
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="namespacelagrange.html#af340c73b9a59c952f039a0e458b517cb">   33</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacelagrange.html#af340c73b9a59c952f039a0e458b517cb">save_graph_off</a>(</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">const</span> fs::path&amp; filename,</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">const</span> Eigen::MatrixBase&lt;DerivedV&gt;&amp; V,</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">const</span> Eigen::MatrixBase&lt;DerivedE&gt;&amp; E)</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>{</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">using namespace </span>Eigen;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    fs::ofstream out(filename);</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordflow">if</span> (!out.is_open()) {</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;failed to open file &quot;</span> + filename.string());</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    Eigen::MatrixXd VV = V.template <a class="code hl_function" href="group__group-surfacemesh-utils.html#gab7596be540e8db5808abc8c322fd7460">cast&lt;double&gt;</a>();</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    VV.conservativeResize(V.rows(), 3);</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    VV.col(2).setZero();</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    out &lt;&lt; <span class="stringliteral">&quot;OFF\n&quot;</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        &lt;&lt; VV.rows() &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; E.rows() &lt;&lt; <span class="stringliteral">&quot; 0\n&quot;</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        &lt;&lt; VV.format(IOFormat(FullPrecision, DontAlignCols, <span class="stringliteral">&quot; &quot;</span>, <span class="stringliteral">&quot;\n&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;\n&quot;</span>))</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        &lt;&lt; (E.array()).format(</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>               IOFormat(FullPrecision, DontAlignCols, <span class="stringliteral">&quot; &quot;</span>, <span class="stringliteral">&quot;\n&quot;</span>, <span class="stringliteral">&quot;2 &quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;\n&quot;</span>));</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> DerivedV, <span class="keyword">typename</span> DerivedE&gt;</div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="group__module-io.html#gaf340c73b9a59c952f039a0e458b517cb">   38</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__module-io.html#gaf340c73b9a59c952f039a0e458b517cb">save_graph_off</a>(</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">const</span> fs::path&amp; filename,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">const</span> Eigen::MatrixBase&lt;DerivedV&gt;&amp; V,</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keyword">const</span> Eigen::MatrixBase&lt;DerivedE&gt;&amp; E)</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>{</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keyword">using namespace </span>Eigen;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    fs::ofstream out(filename);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">if</span> (!out.is_open()) {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;failed to open file &quot;</span> + filename.string());</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    Eigen::MatrixXd VV = V.template <a class="code hl_function" href="group__group-surfacemesh-utils.html#gab7596be540e8db5808abc8c322fd7460">cast&lt;double&gt;</a>();</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    VV.conservativeResize(V.rows(), 3);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    VV.col(2).setZero();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    out &lt;&lt; <span class="stringliteral">&quot;OFF\n&quot;</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        &lt;&lt; VV.rows() &lt;&lt; <span class="stringliteral">&quot; &quot;</span> &lt;&lt; E.rows() &lt;&lt; <span class="stringliteral">&quot; 0\n&quot;</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        &lt;&lt; VV.format(IOFormat(FullPrecision, DontAlignCols, <span class="stringliteral">&quot; &quot;</span>, <span class="stringliteral">&quot;\n&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;\n&quot;</span>))</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        &lt;&lt; (E.array()).format(</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>               IOFormat(FullPrecision, DontAlignCols, <span class="stringliteral">&quot; &quot;</span>, <span class="stringliteral">&quot;\n&quot;</span>, <span class="stringliteral">&quot;2 &quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;&quot;</span>, <span class="stringliteral">&quot;\n&quot;</span>));</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
 </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> DerivedV, <span class="keyword">typename</span> DerivedE&gt;</div>
-<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="namespacelagrange.html#a27242b785bed719baa0d9e79f341aa72">   64</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespacelagrange.html#a27242b785bed719baa0d9e79f341aa72">save_graph</a>(</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keyword">const</span> fs::path&amp; filename,</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keyword">const</span> Eigen::MatrixBase&lt;DerivedV&gt;&amp; V,</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">const</span> Eigen::MatrixBase&lt;DerivedE&gt;&amp; E)</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>{</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">if</span> (filename.extension() == <span class="stringliteral">&quot;.off&quot;</span>) {</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <a class="code hl_function" href="namespacelagrange.html#af340c73b9a59c952f039a0e458b517cb">save_graph_off</a>(filename, V, E);</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Unsupported file extension&quot;</span>);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    }</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> DerivedV, <span class="keyword">typename</span> DerivedE&gt;</div>
+<div class="foldopen" id="foldopen00069" data-start="{" data-end="}">
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="group__module-io.html#ga27242b785bed719baa0d9e79f341aa72">   69</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="group__module-io.html#ga27242b785bed719baa0d9e79f341aa72">save_graph</a>(</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">const</span> fs::path&amp; filename,</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">const</span> Eigen::MatrixBase&lt;DerivedV&gt;&amp; V,</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">const</span> Eigen::MatrixBase&lt;DerivedE&gt;&amp; E)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>{</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordflow">if</span> (filename.extension() == <span class="stringliteral">&quot;.off&quot;</span>) {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <a class="code hl_function" href="group__module-io.html#gaf340c73b9a59c952f039a0e458b517cb">save_graph_off</a>(filename, V, E);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Unsupported file extension&quot;</span>);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>}</div>
 </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>} <span class="comment">// namespace lagrange</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>} <span class="comment">// namespace lagrange</span></div>
 <div class="ttc" id="agroup__group-surfacemesh-utils_html_gab7596be540e8db5808abc8c322fd7460"><div class="ttname"><a href="group__group-surfacemesh-utils.html#gab7596be540e8db5808abc8c322fd7460">lagrange::cast</a></div><div class="ttdeci">SurfaceMesh&lt; ToScalar, ToIndex &gt; cast(const SurfaceMesh&lt; FromScalar, FromIndex &gt; &amp;source_mesh, const AttributeFilter &amp;convertible_attributes={}, std::vector&lt; std::string &gt; *converted_attributes_names=nullptr)</div><div class="ttdoc">Cast a mesh to a mesh of different scalar and/or index type.</div></div>
+<div class="ttc" id="agroup__module-io_html_ga27242b785bed719baa0d9e79f341aa72"><div class="ttname"><a href="group__module-io.html#ga27242b785bed719baa0d9e79f341aa72">lagrange::save_graph</a></div><div class="ttdeci">void save_graph(const fs::path &amp;filename, const Eigen::MatrixBase&lt; DerivedV &gt; &amp;V, const Eigen::MatrixBase&lt; DerivedE &gt; &amp;E)</div><div class="ttdoc">Saves a 2D undirected graph (V,E) based on filename extension.</div><div class="ttdef"><b>Definition</b> save_graph.h:69</div></div>
+<div class="ttc" id="agroup__module-io_html_gaf340c73b9a59c952f039a0e458b517cb"><div class="ttname"><a href="group__module-io.html#gaf340c73b9a59c952f039a0e458b517cb">lagrange::save_graph_off</a></div><div class="ttdeci">void save_graph_off(const fs::path &amp;filename, const Eigen::MatrixBase&lt; DerivedV &gt; &amp;V, const Eigen::MatrixBase&lt; DerivedE &gt; &amp;E)</div><div class="ttdoc">Saves a 2D undirected graph (V,E) using off format.</div><div class="ttdef"><b>Definition</b> save_graph.h:38</div></div>
 <div class="ttc" id="anamespacelagrange_html"><div class="ttname"><a href="namespacelagrange.html">lagrange</a></div><div class="ttdoc">Main namespace for Lagrange.</div></div>
-<div class="ttc" id="anamespacelagrange_html_a27242b785bed719baa0d9e79f341aa72"><div class="ttname"><a href="namespacelagrange.html#a27242b785bed719baa0d9e79f341aa72">lagrange::save_graph</a></div><div class="ttdeci">void save_graph(const fs::path &amp;filename, const Eigen::MatrixBase&lt; DerivedV &gt; &amp;V, const Eigen::MatrixBase&lt; DerivedE &gt; &amp;E)</div><div class="ttdoc">Saves a 2D undirected graph (V,E) based on filename extension.</div><div class="ttdef"><b>Definition</b> save_graph.h:64</div></div>
-<div class="ttc" id="anamespacelagrange_html_af340c73b9a59c952f039a0e458b517cb"><div class="ttname"><a href="namespacelagrange.html#af340c73b9a59c952f039a0e458b517cb">lagrange::save_graph_off</a></div><div class="ttdeci">void save_graph_off(const fs::path &amp;filename, const Eigen::MatrixBase&lt; DerivedV &gt; &amp;V, const Eigen::MatrixBase&lt; DerivedE &gt; &amp;E)</div><div class="ttdoc">Saves a 2D undirected graph (V,E) using off format.</div><div class="ttdef"><b>Definition</b> save_graph.h:33</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_b326c4ed3bb92aa4da062efbda54f295.html">lagrange</a></li><li class="navelem"><a class="el" href="dir_414767452d3b9104a4c2963522ee51eb.html">io</a></li><li class="navelem"><b>save_graph.h</b></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

@@ -126,66 +126,157 @@ $(function(){initNavTree('structlagrange_1_1scene_1_1_texture.html',''); initRes
 <a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structlagrange_1_1scene_1_1_texture-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">Texture Struct Reference</div></div>
+  <div class="headertitle"><div class="title">Texture Struct Reference<div class="ingroups"><a class="el" href="group__module-scene.html">Scene Module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Image reference, sampling parameters, and texture-coordinate transform.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="include_2lagrange_2scene_2scene_8h_source.html">lagrange/scene/Scene.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:a188ebf965f22b0b251eb7a5978fb8045" id="r_a188ebf965f22b0b251eb7a5978fb8045"><td class="memItemLeft" align="right" valign="top"><a id="a188ebf965f22b0b251eb7a5978fb8045" name="a188ebf965f22b0b251eb7a5978fb8045"></a>enum &#160;</td><td class="memItemRight" valign="bottom"><b>TextureFilter</b> : int { <br />
-&#160;&#160;<b>Undefined</b> = 0
-, <b>Nearest</b> = 9728
-, <b>Linear</b> = 9729
-, <b>NearestMipmapNearest</b> = 9984
+<tr class="memitem:a188ebf965f22b0b251eb7a5978fb8045" id="r_a188ebf965f22b0b251eb7a5978fb8045"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045">TextureFilter</a> : int { <br />
+&#160;&#160;<a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045aec0fc0100c4fc1ce4eea230c3dc10360">Undefined</a> = 0
+, <a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045a60494f02d440f316319dd0fad40ad007">Nearest</a> = 9728
+, <a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045a32a843da6ea40ab3b17a3421ccdf671b">Linear</a> = 9729
+, <a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045a35d97e4a37fa3a0d76c692f3e318599b">NearestMipmapNearest</a> = 9984
 , <br />
-&#160;&#160;<b>LinearMipmapNearest</b> = 9985
-, <b>NearestMipmapLinear</b> = 9986
-, <b>LinearMipmapLinear</b> = 9987
+&#160;&#160;<a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045ac164897273ad7f6d61626f5610d86425">LinearMipmapNearest</a> = 9985
+, <a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045a9a79df5c07e4d2a2875689f608b50529">NearestMipmapLinear</a> = 9986
+, <a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045a1173bd3987b1e185d86b9c3fe1b8bd72">LinearMipmapLinear</a> = 9987
 <br />
  }</td></tr>
+<tr class="memdesc:a188ebf965f22b0b251eb7a5978fb8045"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sampling filter; values match the glTF sampler filter enums.  <a href="#a188ebf965f22b0b251eb7a5978fb8045">More...</a><br /></td></tr>
 <tr class="separator:a188ebf965f22b0b251eb7a5978fb8045"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9ee2fe0bc570d84074a12e3088c7c5e4" id="r_a9ee2fe0bc570d84074a12e3088c7c5e4"><td class="memItemLeft" align="right" valign="top"><a id="a9ee2fe0bc570d84074a12e3088c7c5e4" name="a9ee2fe0bc570d84074a12e3088c7c5e4"></a>enum class &#160;</td><td class="memItemRight" valign="bottom"><b>WrapMode</b> { <b>Wrap</b>
-, <b>Clamp</b>
-, <b>Decal</b>
-, <b>Mirror</b>
+<tr class="memitem:a9ee2fe0bc570d84074a12e3088c7c5e4" id="r_a9ee2fe0bc570d84074a12e3088c7c5e4"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4">WrapMode</a> { <a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4aa212b19ef5f2fb30acf92e6cbccc1f2d">Wrap</a>
+, <a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4a08825280e3f8137556325061ba67ff8c">Clamp</a>
+, <a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4a19f7025884bcae0a100d41ff28b70d3d">Decal</a>
+, <a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4a2403def5083f02105e7802b3b315681e">Mirror</a>
  }</td></tr>
+<tr class="memdesc:a9ee2fe0bc570d84074a12e3088c7c5e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Behavior outside the unit texture-coordinate interval.  <a href="#a9ee2fe0bc570d84074a12e3088c7c5e4">More...</a><br /></td></tr>
 <tr class="separator:a9ee2fe0bc570d84074a12e3088c7c5e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a9b45b3e13bd9167aab02e17e08916231" id="r_a9b45b3e13bd9167aab02e17e08916231"><td class="memItemLeft" align="right" valign="top"><a id="a9b45b3e13bd9167aab02e17e08916231" name="a9b45b3e13bd9167aab02e17e08916231"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name</b></td></tr>
+<tr class="memdesc:a9b45b3e13bd9167aab02e17e08916231"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture name; may be empty or non-unique. <br /></td></tr>
 <tr class="separator:a9b45b3e13bd9167aab02e17e08916231"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7d4c4c3c326a1dc6bd513364055b2d7f" id="r_a7d4c4c3c326a1dc6bd513364055b2d7f"><td class="memItemLeft" align="right" valign="top"><a id="a7d4c4c3c326a1dc6bd513364055b2d7f" name="a7d4c4c3c326a1dc6bd513364055b2d7f"></a>
-ElementId&#160;</td><td class="memItemRight" valign="bottom"><b>image</b> = invalid_element</td></tr>
+<a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a>&#160;</td><td class="memItemRight" valign="bottom"><b>image</b> = <a class="el" href="group__module-scene.html#gabcfc6111948248269f9343761b98a57b">invalid_element</a></td></tr>
+<tr class="memdesc:a7d4c4c3c326a1dc6bd513364055b2d7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index into Scene::images, or invalid_element if absent. <br /></td></tr>
 <tr class="separator:a7d4c4c3c326a1dc6bd513364055b2d7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f2d0a182939b21d4851e67eb5f2904d" id="r_a8f2d0a182939b21d4851e67eb5f2904d"><td class="memItemLeft" align="right" valign="top"><a id="a8f2d0a182939b21d4851e67eb5f2904d" name="a8f2d0a182939b21d4851e67eb5f2904d"></a>
-TextureFilter&#160;</td><td class="memItemRight" valign="bottom"><b>mag_filter</b> = TextureFilter::Undefined</td></tr>
+<a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045">TextureFilter</a>&#160;</td><td class="memItemRight" valign="bottom"><b>mag_filter</b> = <a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045aec0fc0100c4fc1ce4eea230c3dc10360">TextureFilter::Undefined</a></td></tr>
+<tr class="memdesc:a8f2d0a182939b21d4851e67eb5f2904d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Magnification filter; allowed values are Undefined, Nearest, and Linear. <br /></td></tr>
 <tr class="separator:a8f2d0a182939b21d4851e67eb5f2904d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5090e7ec6e845aa0512abe627b0ae7c5" id="r_a5090e7ec6e845aa0512abe627b0ae7c5"><td class="memItemLeft" align="right" valign="top"><a id="a5090e7ec6e845aa0512abe627b0ae7c5" name="a5090e7ec6e845aa0512abe627b0ae7c5"></a>
-TextureFilter&#160;</td><td class="memItemRight" valign="bottom"><b>min_filter</b> = TextureFilter::Undefined</td></tr>
+<a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045">TextureFilter</a>&#160;</td><td class="memItemRight" valign="bottom"><b>min_filter</b> = <a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045aec0fc0100c4fc1ce4eea230c3dc10360">TextureFilter::Undefined</a></td></tr>
+<tr class="memdesc:a5090e7ec6e845aa0512abe627b0ae7c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minification filter; accepts any TextureFilter value. <br /></td></tr>
 <tr class="separator:a5090e7ec6e845aa0512abe627b0ae7c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9f54583b2bc75319fc11f54addbafdd" id="r_aa9f54583b2bc75319fc11f54addbafdd"><td class="memItemLeft" align="right" valign="top"><a id="aa9f54583b2bc75319fc11f54addbafdd" name="aa9f54583b2bc75319fc11f54addbafdd"></a>
-WrapMode&#160;</td><td class="memItemRight" valign="bottom"><b>wrap_u</b> = WrapMode::Wrap</td></tr>
+<a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4">WrapMode</a>&#160;</td><td class="memItemRight" valign="bottom"><b>wrap_u</b> = <a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4aa212b19ef5f2fb30acf92e6cbccc1f2d">WrapMode::Wrap</a></td></tr>
 <tr class="separator:aa9f54583b2bc75319fc11f54addbafdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a765a8612fab10f1bbe54f226d1652129" id="r_a765a8612fab10f1bbe54f226d1652129"><td class="memItemLeft" align="right" valign="top"><a id="a765a8612fab10f1bbe54f226d1652129" name="a765a8612fab10f1bbe54f226d1652129"></a>
-WrapMode&#160;</td><td class="memItemRight" valign="bottom"><b>wrap_v</b> = WrapMode::Wrap</td></tr>
+<a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4">WrapMode</a>&#160;</td><td class="memItemRight" valign="bottom"><b>wrap_v</b> = <a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4aa212b19ef5f2fb30acf92e6cbccc1f2d">WrapMode::Wrap</a></td></tr>
 <tr class="separator:a765a8612fab10f1bbe54f226d1652129"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8d72e1db5573d43a2eed2ba729685092" id="r_a8d72e1db5573d43a2eed2ba729685092"><td class="memItemLeft" align="right" valign="top"><a id="a8d72e1db5573d43a2eed2ba729685092" name="a8d72e1db5573d43a2eed2ba729685092"></a>
 Eigen::Vector2f&#160;</td><td class="memItemRight" valign="bottom"><b>scale</b> = Eigen::Vector2f::Ones()</td></tr>
+<tr class="memdesc:a8d72e1db5573d43a2eed2ba729685092"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture-coordinate scale. <br /></td></tr>
 <tr class="separator:a8d72e1db5573d43a2eed2ba729685092"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa0272af80716b0050751c65364aa35bc" id="r_aa0272af80716b0050751c65364aa35bc"><td class="memItemLeft" align="right" valign="top"><a id="aa0272af80716b0050751c65364aa35bc" name="aa0272af80716b0050751c65364aa35bc"></a>
 Eigen::Vector2f&#160;</td><td class="memItemRight" valign="bottom"><b>offset</b> = Eigen::Vector2f::Zero()</td></tr>
+<tr class="memdesc:aa0272af80716b0050751c65364aa35bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture-coordinate offset. <br /></td></tr>
 <tr class="separator:aa0272af80716b0050751c65364aa35bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1fc5a0e5fca1a310e6bfa125bf80042e" id="r_a1fc5a0e5fca1a310e6bfa125bf80042e"><td class="memItemLeft" align="right" valign="top"><a id="a1fc5a0e5fca1a310e6bfa125bf80042e" name="a1fc5a0e5fca1a310e6bfa125bf80042e"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>rotation</b> = 0.0f</td></tr>
+<tr class="memdesc:a1fc5a0e5fca1a310e6bfa125bf80042e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture-coordinate rotation. <br /></td></tr>
 <tr class="separator:a1fc5a0e5fca1a310e6bfa125bf80042e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a08936f4f41506b0b95105d8e620a9a96" id="r_a08936f4f41506b0b95105d8e620a9a96"><td class="memItemLeft" align="right" valign="top"><a id="a08936f4f41506b0b95105d8e620a9a96" name="a08936f4f41506b0b95105d8e620a9a96"></a>
 <a class="el" href="structlagrange_1_1scene_1_1_extensions.html">Extensions</a>&#160;</td><td class="memItemRight" valign="bottom"><b>extensions</b></td></tr>
 <tr class="separator:a08936f4f41506b0b95105d8e620a9a96"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Image reference, sampling parameters, and texture-coordinate transform. </p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
+<a id="a188ebf965f22b0b251eb7a5978fb8045" name="a188ebf965f22b0b251eb7a5978fb8045"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a188ebf965f22b0b251eb7a5978fb8045">&#9670;&#160;</a></span>TextureFilter</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a188ebf965f22b0b251eb7a5978fb8045">TextureFilter</a> : int</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sampling filter; values match the glTF sampler filter enums. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a188ebf965f22b0b251eb7a5978fb8045aec0fc0100c4fc1ce4eea230c3dc10360" name="a188ebf965f22b0b251eb7a5978fb8045aec0fc0100c4fc1ce4eea230c3dc10360"></a>Undefined&#160;</td><td class="fielddoc"><p>No filter specified. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a188ebf965f22b0b251eb7a5978fb8045a60494f02d440f316319dd0fad40ad007" name="a188ebf965f22b0b251eb7a5978fb8045a60494f02d440f316319dd0fad40ad007"></a>Nearest&#160;</td><td class="fielddoc"><p>Nearest-neighbor sampling. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a188ebf965f22b0b251eb7a5978fb8045a32a843da6ea40ab3b17a3421ccdf671b" name="a188ebf965f22b0b251eb7a5978fb8045a32a843da6ea40ab3b17a3421ccdf671b"></a>Linear&#160;</td><td class="fielddoc"><p>Linear interpolation between adjacent texels. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a188ebf965f22b0b251eb7a5978fb8045a35d97e4a37fa3a0d76c692f3e318599b" name="a188ebf965f22b0b251eb7a5978fb8045a35d97e4a37fa3a0d76c692f3e318599b"></a>NearestMipmapNearest&#160;</td><td class="fielddoc"><p>Nearest texel from the closest mipmap level. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a188ebf965f22b0b251eb7a5978fb8045ac164897273ad7f6d61626f5610d86425" name="a188ebf965f22b0b251eb7a5978fb8045ac164897273ad7f6d61626f5610d86425"></a>LinearMipmapNearest&#160;</td><td class="fielddoc"><p>Linear texel interpolation in the closest mipmap level. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a188ebf965f22b0b251eb7a5978fb8045a9a79df5c07e4d2a2875689f608b50529" name="a188ebf965f22b0b251eb7a5978fb8045a9a79df5c07e4d2a2875689f608b50529"></a>NearestMipmapLinear&#160;</td><td class="fielddoc"><p>Nearest texel blended between the two closest mipmaps. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a188ebf965f22b0b251eb7a5978fb8045a1173bd3987b1e185d86b9c3fe1b8bd72" name="a188ebf965f22b0b251eb7a5978fb8045a1173bd3987b1e185d86b9c3fe1b8bd72"></a>LinearMipmapLinear&#160;</td><td class="fielddoc"><p>Trilinear interpolation between texels and mipmap levels. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="a9ee2fe0bc570d84074a12e3088c7c5e4" name="a9ee2fe0bc570d84074a12e3088c7c5e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ee2fe0bc570d84074a12e3088c7c5e4">&#9670;&#160;</a></span>WrapMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a9ee2fe0bc570d84074a12e3088c7c5e4">WrapMode</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Behavior outside the unit texture-coordinate interval. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a9ee2fe0bc570d84074a12e3088c7c5e4aa212b19ef5f2fb30acf92e6cbccc1f2d" name="a9ee2fe0bc570d84074a12e3088c7c5e4aa212b19ef5f2fb30acf92e6cbccc1f2d"></a>Wrap&#160;</td><td class="fielddoc"><p>Repeat periodically outside [0, 1]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9ee2fe0bc570d84074a12e3088c7c5e4a08825280e3f8137556325061ba67ff8c" name="a9ee2fe0bc570d84074a12e3088c7c5e4a08825280e3f8137556325061ba67ff8c"></a>Clamp&#160;</td><td class="fielddoc"><p>Clamp coordinates to [0, 1]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9ee2fe0bc570d84074a12e3088c7c5e4a19f7025884bcae0a100d41ff28b70d3d" name="a9ee2fe0bc570d84074a12e3088c7c5e4a19f7025884bcae0a100d41ff28b70d3d"></a>Decal&#160;</td><td class="fielddoc"><p>Do not apply the texture outside [0, 1]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a9ee2fe0bc570d84074a12e3088c7c5e4a2403def5083f02105e7802b3b315681e" name="a9ee2fe0bc570d84074a12e3088c7c5e4a2403def5083f02105e7802b3b315681e"></a>Mirror&#160;</td><td class="fielddoc"><p>Repeat with alternating mirrored intervals. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>lagrange/scene/<a class="el" href="include_2lagrange_2scene_2_scene_8h_source.html">Scene.h</a></li>
+<li>lagrange/scene/<a class="el" href="include_2lagrange_2scene_2scene_8h_source.html">Scene.h</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -193,7 +284,7 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>rotation</b> = 0.0f<
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacelagrange.html">lagrange</a></li><li class="navelem"><b>scene</b></li><li class="navelem"><a class="el" href="structlagrange_1_1scene_1_1_texture.html">Texture</a></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

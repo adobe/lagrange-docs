@@ -148,24 +148,27 @@ $(function(){initNavTree('unwrap__scene_8h_source.html',''); initResizable(true)
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">namespace </span>lagrange::xatlas {</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Scalar, <span class="keyword">typename</span> Index&gt;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>LA_XATLAS_API scene::SimpleScene&lt;Scalar, Index, 3&gt; unwrap_scene(</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keyword">const</span> scene::SimpleScene&lt;Scalar, Index, 3&gt;&amp; scene,</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structlagrange_1_1xatlas_1_1_unwrap_options.html">UnwrapOptions</a>&amp; unwrap_options = {},</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structlagrange_1_1xatlas_1_1_scene_options.html">SceneOptions</a>&amp; scene_options = {},</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    std::function&lt;void(<span class="keyword">const</span> std::string&amp;, <span class="keywordtype">float</span>)&gt; notification_func = <span class="keyword">nullptr</span>,</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">const</span> std::atomic_bool* cancel = <span class="keyword">nullptr</span>);</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>} <span class="comment">// namespace lagrange::xatlas</span></div>
-<div class="ttc" id="astructlagrange_1_1xatlas_1_1_scene_options_html"><div class="ttname"><a href="structlagrange_1_1xatlas_1_1_scene_options.html">lagrange::xatlas::SceneOptions</a></div><div class="ttdoc">Scene-specific options for unwrap_scene / repack_scene.</div><div class="ttdef"><b>Definition</b> Options.h:201</div></div>
-<div class="ttc" id="astructlagrange_1_1xatlas_1_1_unwrap_options_html"><div class="ttname"><a href="structlagrange_1_1xatlas_1_1_unwrap_options.html">lagrange::xatlas::UnwrapOptions</a></div><div class="ttdoc">Options controlling a full unwrap (segment + parameterize + pack).</div><div class="ttdef"><b>Definition</b> Options.h:128</div></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Scalar, <span class="keyword">typename</span> Index&gt;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>LA_XATLAS_API scene::SimpleScene&lt;Scalar, Index, 3&gt; <a class="code hl_function" href="group__module-xatlas.html#ga10eac673c72af772e9bab8a7fdd4b495">unwrap_scene</a>(</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">const</span> scene::SimpleScene&lt;Scalar, Index, 3&gt;&amp; scene,</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structlagrange_1_1xatlas_1_1_unwrap_options.html">UnwrapOptions</a>&amp; unwrap_options = {},</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structlagrange_1_1xatlas_1_1_scene_options.html">SceneOptions</a>&amp; scene_options = {},</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    std::function&lt;void(<span class="keyword">const</span> std::string&amp;, <span class="keywordtype">float</span>)&gt; notification_func = <span class="keyword">nullptr</span>,</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">const</span> std::atomic_bool* cancel = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>} <span class="comment">// namespace lagrange::xatlas</span></div>
+<div class="ttc" id="agroup__module-xatlas_html_ga10eac673c72af772e9bab8a7fdd4b495"><div class="ttname"><a href="group__module-xatlas.html#ga10eac673c72af772e9bab8a7fdd4b495">lagrange::xatlas::unwrap_scene</a></div><div class="ttdeci">scene::SimpleScene&lt; Scalar, Index, 3 &gt; unwrap_scene(const scene::SimpleScene&lt; Scalar, Index, 3 &gt; &amp;scene, const UnwrapOptions &amp;unwrap_options={}, const SceneOptions &amp;scene_options={}, std::function&lt; void(const std::string &amp;, float)&gt; notification_func=nullptr, const std::atomic_bool *cancel=nullptr)</div><div class="ttdoc">Unwrap all meshes in a scene using xatlas.</div><div class="ttdef"><b>Definition</b> unwrap_scene.cpp:92</div></div>
+<div class="ttc" id="astructlagrange_1_1xatlas_1_1_scene_options_html"><div class="ttname"><a href="structlagrange_1_1xatlas_1_1_scene_options.html">lagrange::xatlas::SceneOptions</a></div><div class="ttdoc">Scene-specific options for unwrap_scene / repack_scene.</div><div class="ttdef"><b>Definition</b> Options.h:206</div></div>
+<div class="ttc" id="astructlagrange_1_1xatlas_1_1_unwrap_options_html"><div class="ttname"><a href="structlagrange_1_1xatlas_1_1_unwrap_options.html">lagrange::xatlas::UnwrapOptions</a></div><div class="ttdoc">Options controlling a full unwrap (segment + parameterize + pack).</div><div class="ttdef"><b>Definition</b> Options.h:133</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_2ed61a4c8602efe261b14b0a17d90791.html">lagrange</a></li><li class="navelem"><a class="el" href="dir_b54dfa4e88aef9acb9f413c39694f4a9.html">xatlas</a></li><li class="navelem"><b>unwrap_scene.h</b></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

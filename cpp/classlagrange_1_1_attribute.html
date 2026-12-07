@@ -260,6 +260,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clear</b> ()</td></tr
 <tr class="memitem:ad58d646f33a647ce9abbc4f3535da646" id="r_ad58d646f33a647ce9abbc4f3535da646"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26">lagrange::span</a>&lt; <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad58d646f33a647ce9abbc4f3535da646">ref_all</a> ()</td></tr>
 <tr class="memdesc:ad58d646f33a647ce9abbc4f3535da646"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a writable view of the buffer spanning num elements x num channels.  <br /></td></tr>
 <tr class="separator:ad58d646f33a647ce9abbc4f3535da646"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e6c7b0604bdbc2a3ef22d2249e6d1c9" id="r_a1e6c7b0604bdbc2a3ef22d2249e6d1c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_shared_span.html">SharedSpan</a>&lt; const <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e6c7b0604bdbc2a3ef22d2249e6d1c9">get_owner</a> () const</td></tr>
+<tr class="memdesc:a1e6c7b0604bdbc2a3ef22d2249e6d1c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a read-only view retaining the active buffer's lifetime owner.  <br /></td></tr>
+<tr class="separator:a1e6c7b0604bdbc2a3ef22d2249e6d1c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f713c2123b667b0cd7e9d8191703242" id="r_a0f713c2123b667b0cd7e9d8191703242"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_shared_span.html">SharedSpan</a>&lt; <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f713c2123b667b0cd7e9d8191703242">ref_owner</a> ()</td></tr>
+<tr class="memdesc:a0f713c2123b667b0cd7e9d8191703242"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a writable view retaining the active buffer's lifetime owner.  <br /></td></tr>
+<tr class="separator:a0f713c2123b667b0cd7e9d8191703242"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5288779aeb588bf29bccfb466fa457dc" id="r_a5288779aeb588bf29bccfb466fa457dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__group-utils-misc.html#ga4afead0b9ccc53fe4fca896787595d26">lagrange::span</a>&lt; const <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5288779aeb588bf29bccfb466fa457dc">get_first</a> (size_t num_elements) const</td></tr>
 <tr class="memdesc:a5288779aeb588bf29bccfb466fa457dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a read-only view of the attribute values for the first elements in the buffer.  <br /></td></tr>
 <tr class="separator:a5288779aeb588bf29bccfb466fa457dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -430,6 +436,9 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>m_num_channels</b> 
 <tr class="memitem:a07965c43f94c1a08685b3a8c442ca67e" id="r_a07965c43f94c1a08685b3a8c442ca67e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07965c43f94c1a08685b3a8c442ca67e">wrap_const</a> (<a class="el" href="classlagrange_1_1_shared_span.html">SharedSpan</a>&lt; const <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a> &gt; shared_buffer, size_t num_elements)</td></tr>
 <tr class="memdesc:a07965c43f94c1a08685b3a8c442ca67e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a const external buffer into the attribute.  <br /></td></tr>
 <tr class="separator:a07965c43f94c1a08685b3a8c442ca67e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd5504145f173b0648368c196c4a7936" id="r_abd5504145f173b0648368c196c4a7936"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd5504145f173b0648368c196c4a7936">ensure_shared_storage</a> ()</td></tr>
+<tr class="memdesc:abd5504145f173b0648368c196c4a7936"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts internal storage into a shared-owner-backed external buffer by transferring its allocation without copying existing values.  <br /></td></tr>
+<tr class="separator:abd5504145f173b0648368c196c4a7936"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2ee259c043adb1e65823febb9fa52ad" id="r_aa2ee259c043adb1e65823febb9fa52ad"><td class="memTemplParams" colspan="2">template&lt;typename OtherValue&gt; </td></tr>
 <tr class="memitem:aa2ee259c043adb1e65823febb9fa52ad"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="classlagrange_1_1_attribute.html">Attribute</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#aa2ee259c043adb1e65823febb9fa52ad">cast_copy</a> (const <a class="el" href="classlagrange_1_1_attribute.html">Attribute</a>&lt; OtherValue &gt; &amp;other)</td></tr>
 <tr class="memdesc:aa2ee259c043adb1e65823febb9fa52ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cast copy operator.  <br /></td></tr>
@@ -861,6 +870,30 @@ template&lt;typename <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">Val
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="abd5504145f173b0648368c196c4a7936" name="abd5504145f173b0648368c196c4a7936"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd5504145f173b0648368c196c4a7936">&#9670;&#160;</a></span>ensure_shared_storage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a>&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void ensure_shared_storage </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Converts internal storage into a shared-owner-backed external buffer by transferring its allocation without copying existing values. </p>
+<p>Reserved capacity is preserved and its padding is initialized with the default value. The logical element count is unchanged. When promoting internal storage, ErrorIfExternal growth and shrink policies become SilentCopy; all other policies are preserved.</p>
+<p>Existing managed external buffers are unchanged, including read-only and empty buffers. Unmanaged external buffers throw an exception. Promotion does not invalidate the active data pointer and previously obtained non-owning views, which do not extend the allocation's lifetime.</p>
+<dl class="section note"><dt>Note</dt><dd>Resizing a promoted allocation follows the selected policies. SilentCopy detaches into internal storage, leaving previously exported views holding the old allocation and its initialized extent. Policies explicitly set after promotion apply normally and are not changed by subsequent calls while storage remains external. </dd></dl>
 
 </div>
 </div>
@@ -1732,6 +1765,70 @@ template&lt;typename <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">Val
 
 </div>
 </div>
+<a id="a1e6c7b0604bdbc2a3ef22d2249e6d1c9" name="a1e6c7b0604bdbc2a3ef22d2249e6d1c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e6c7b0604bdbc2a3ef22d2249e6d1c9">&#9670;&#160;</a></span>get_owner()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1_shared_span.html">SharedSpan</a>&lt; const <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a> &gt; get_owner </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a read-only view retaining the active buffer's lifetime owner. </p>
+<p>The view spans only num elements x num channels entries, excluding reserved capacity and padding.</p>
+<p>Requires managed external storage; call ensure_shared_storage() to promote internal storage first. The returned view remains valid after the attribute is destroyed or rebound to new storage.</p>
+<dl class="section return"><dt>Returns</dt><dd>A read-only shared view of the active attribute values. </dd></dl>
+
+</div>
+</div>
+<a id="a0f713c2123b667b0cd7e9d8191703242" name="a0f713c2123b667b0cd7e9d8191703242"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f713c2123b667b0cd7e9d8191703242">&#9670;&#160;</a></span>ref_owner()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1_shared_span.html">SharedSpan</a>&lt; <a class="el" href="#a48f6eee0351a3cea4b2c4fb25705241a">ValueType</a> &gt; ref_owner </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a writable view retaining the active buffer's lifetime owner. </p>
+<p>Applies the write policy for read-only buffers, creating an internal writable copy when allowed and then transferring its allocation into shared ownership. Existing managed writable storage is reused. Unmanaged writable external storage is rejected. The view excludes capacity padding.</p>
+<p>The returned view remains valid after the attribute is destroyed or rebound to new storage.</p>
+<dl class="section return"><dt>Returns</dt><dd>A writable shared view of the active attribute values. </dd></dl>
+
+</div>
+</div>
 <a id="a5288779aeb588bf29bccfb466fa457dc" name="a5288779aeb588bf29bccfb466fa457dc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5288779aeb588bf29bccfb466fa457dc">&#9670;&#160;</a></span>get_first()</h2>
 
@@ -2085,7 +2182,7 @@ template&lt;typename ValueType_&gt; </div>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacelagrange.html">lagrange</a></li><li class="navelem"><a class="el" href="classlagrange_1_1_attribute.html">Attribute</a></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

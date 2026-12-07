@@ -189,6 +189,10 @@ Functions</h2></td></tr>
 <tr class="memitem:gacc12ee4768cccb573adec6f9f4f1adfc"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1bvh_1_1_u_v_overlap_result.html">UVOverlapResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gacc12ee4768cccb573adec6f9f4f1adfc">compute_uv_overlap</a> (<a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;mesh, const <a class="el" href="structlagrange_1_1bvh_1_1_u_v_overlap_options.html">UVOverlapOptions</a> &amp;options={})</td></tr>
 <tr class="memdesc:gacc12ee4768cccb573adec6f9f4f1adfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute pairwise UV triangle overlap.  <br /></td></tr>
 <tr class="separator:gacc12ee4768cccb573adec6f9f4f1adfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gafbea925a338443d8f0447bfd05d7a4f1" id="r_gafbea925a338443d8f0447bfd05d7a4f1"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:gafbea925a338443d8f0447bfd05d7a4f1"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gafbea925a338443d8f0447bfd05d7a4f1">remove_interior_shells</a> (const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;mesh)</td></tr>
+<tr class="memdesc:gafbea925a338443d8f0447bfd05d7a4f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes interior shells from a (manifold, non-intersecting) mesh.  <br /></td></tr>
+<tr class="separator:gafbea925a338443d8f0447bfd05d7a4f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga03fb225400736df61e8634acbf05eb00" id="r_ga03fb225400736df61e8634acbf05eb00"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
 <tr class="memitem:ga03fb225400736df61e8634acbf05eb00"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga03fb225400736df61e8634acbf05eb00">resolve_tjunctions</a> (<a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;mesh, <a class="el" href="structlagrange_1_1bvh_1_1_resolve_t_junctions_options.html">ResolveTJunctionsOptions</a> options={})</td></tr>
 <tr class="memdesc:ga03fb225400736df61e8634acbf05eb00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve T-junctions formed by collinear, overlapping edges.  <br /></td></tr>
@@ -200,6 +204,12 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Bounding Volume Hierarchy (BVH) construction and traversal. </p>
+<ul>
+<li>Spatial queries on triangle meshes and edge graphs: <a class="el" href="classlagrange_1_1bvh_1_1_triangle_a_a_b_b_tree.html">TriangleAABBTree</a>, <a class="el" href="structlagrange_1_1bvh_1_1_edge_a_a_b_b_tree.html">EdgeAABBTree</a>.</li>
+<li>Mesh distance metrics: <a class="el" href="#ga81b60f5995480590cb7fceac7e51ddfa">compute_mesh_distances</a>, <a class="el" href="#ga92dc92a3acb71f669c656c8f0bd1431c">compute_hausdorff</a>, <a class="el" href="#ga9748e8053f3754475ae4482f599da19e">compute_chamfer</a>.</li>
+<li>UV overlap and triangle intersection detection: <a class="el" href="#gacc12ee4768cccb573adec6f9f4f1adfc">compute_uv_overlap</a>, <a class="el" href="#ga4e4be146df5c66d9eec08e28fbc4dc83">compute_intersecting_pairs</a>.</li>
+<li>Mesh cleanup: <a class="el" href="#ga4e23b9d49adcfe017da3455eb381ce13">weld_vertices</a>, <a class="el" href="#gafbea925a338443d8f0447bfd05d7a4f1">remove_interior_shells</a>, <a class="el" href="#ga03fb225400736df61e8634acbf05eb00">resolve_tjunctions</a>. </li>
+</ul>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
 <a id="ga7e55018c6fcf6fb3e8f6b02e4fc46892" name="ga7e55018c6fcf6fb3e8f6b02e4fc46892"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga7e55018c6fcf6fb3e8f6b02e4fc46892">&#9670;&#160;</a></span>UVOverlapMethod</h2>
@@ -479,6 +489,37 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 
 </div>
 </div>
+<a id="gafbea925a338443d8f0447bfd05d7a4f1" name="gafbea925a338443d8f0447bfd05d7a4f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafbea925a338443d8f0447bfd05d7a4f1">&#9670;&#160;</a></span>remove_interior_shells()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; remove_interior_shells </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/bvh/remove_interior_shells.h&gt;</code></p>
+
+<p>Removes interior shells from a (manifold, non-intersecting) mesh. </p>
+<p>This function assumes that the connected components are manifold without open boundaries (e.g. such as isosurfaces extracted from a SDF). It removes all shells that are fully enclosed by other shells, keeping only the outermost shells.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mesh</td><td>Input mesh to process.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A new mesh containing only the exterior shells. </dd></dl>
+
+</div>
+</div>
 <a id="ga03fb225400736df61e8634acbf05eb00" name="ga03fb225400736df61e8634acbf05eb00"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga03fb225400736df61e8634acbf05eb00">&#9670;&#160;</a></span>resolve_tjunctions()</h2>
 
@@ -564,7 +605,7 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

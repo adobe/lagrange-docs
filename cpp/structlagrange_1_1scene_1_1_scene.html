@@ -127,9 +127,14 @@ $(function(){initNavTree('structlagrange_1_1scene_1_1_scene.html',''); initResiz
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structlagrange_1_1scene_1_1_scene-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">Scene&lt; Scalar, Index &gt; Struct Template Reference</div></div>
+  <div class="headertitle"><div class="title">Scene&lt; Scalar, Index &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__module-scene.html">Scene Module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Scene container owning meshes, graph nodes, and rendering metadata.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="include_2lagrange_2scene_2scene_8h_source.html">lagrange/scene/Scene.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
@@ -140,53 +145,76 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>MeshType</b> = <a cl
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af06e6e34dcc21d371d23186d126f8c13" id="r_af06e6e34dcc21d371d23186d126f8c13"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
-<tr class="memitem:af06e6e34dcc21d371d23186d126f8c13"><td class="memTemplItemLeft" align="right" valign="top">ElementId&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#af06e6e34dcc21d371d23186d126f8c13">add</a> (T &amp;&amp;value)</td></tr>
-<tr class="memdesc:af06e6e34dcc21d371d23186d126f8c13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add an element to the scene.  <br /></td></tr>
+<tr class="memitem:af06e6e34dcc21d371d23186d126f8c13"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#af06e6e34dcc21d371d23186d126f8c13">add</a> (T &amp;&amp;value)</td></tr>
+<tr class="memdesc:af06e6e34dcc21d371d23186d126f8c13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an element by copying an lvalue or moving an rvalue.  <br /></td></tr>
 <tr class="separator:af06e6e34dcc21d371d23186d126f8c13"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a06bcd3e7459435cb146cd5d20cb7b151" id="r_a06bcd3e7459435cb146cd5d20cb7b151"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06bcd3e7459435cb146cd5d20cb7b151">add_child</a> (ElementId parent_id, ElementId child_id)</td></tr>
-<tr class="memdesc:a06bcd3e7459435cb146cd5d20cb7b151"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a child node to a given parent node.  <br /></td></tr>
+<tr class="memitem:a06bcd3e7459435cb146cd5d20cb7b151" id="r_a06bcd3e7459435cb146cd5d20cb7b151"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06bcd3e7459435cb146cd5d20cb7b151">add_child</a> (<a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a> parent_id, <a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a> child_id)</td></tr>
+<tr class="memdesc:a06bcd3e7459435cb146cd5d20cb7b151"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends child_id to the parent's children and sets the child's parent.  <br /></td></tr>
 <tr class="separator:a06bcd3e7459435cb146cd5d20cb7b151"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a9b45b3e13bd9167aab02e17e08916231" id="r_a9b45b3e13bd9167aab02e17e08916231"><td class="memItemLeft" align="right" valign="top"><a id="a9b45b3e13bd9167aab02e17e08916231" name="a9b45b3e13bd9167aab02e17e08916231"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name</b></td></tr>
+<tr class="memdesc:a9b45b3e13bd9167aab02e17e08916231"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scene name. <br /></td></tr>
 <tr class="separator:a9b45b3e13bd9167aab02e17e08916231"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2b73423830e370c3c48834251263a440" id="r_a2b73423830e370c3c48834251263a440"><td class="memItemLeft" align="right" valign="top"><a id="a2b73423830e370c3c48834251263a440" name="a2b73423830e370c3c48834251263a440"></a>
 SafeVector&lt; <a class="el" href="structlagrange_1_1scene_1_1_node.html">Node</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>nodes</b></td></tr>
+<tr class="memdesc:a2b73423830e370c3c48834251263a440"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nodes indexed by Node::parent, Node::children, and root_nodes. <br /></td></tr>
 <tr class="separator:a2b73423830e370c3c48834251263a440"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4245d0dcf3e971b1d7d0ec9b67d9b638" id="r_a4245d0dcf3e971b1d7d0ec9b67d9b638"><td class="memItemLeft" align="right" valign="top"><a id="a4245d0dcf3e971b1d7d0ec9b67d9b638" name="a4245d0dcf3e971b1d7d0ec9b67d9b638"></a>
-SafeVector&lt; ElementId &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>root_nodes</b></td></tr>
+SafeVector&lt; <a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>root_nodes</b></td></tr>
+<tr class="memdesc:a4245d0dcf3e971b1d7d0ec9b67d9b638"><td class="mdescLeft">&#160;</td><td class="mdescRight">Root-node indices into nodes. May be empty for an empty scene. <br /></td></tr>
 <tr class="separator:a4245d0dcf3e971b1d7d0ec9b67d9b638"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a141e9e48c747f3c9e654c5026a91fda3" id="r_a141e9e48c747f3c9e654c5026a91fda3"><td class="memItemLeft" align="right" valign="top"><a id="a141e9e48c747f3c9e654c5026a91fda3" name="a141e9e48c747f3c9e654c5026a91fda3"></a>
 SafeVector&lt; <a class="el" href="classlagrange_1_1_surface_mesh.html">MeshType</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>meshes</b></td></tr>
+<tr class="memdesc:a141e9e48c747f3c9e654c5026a91fda3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source meshes, including meshes that may have no instances in the node graph. <br /></td></tr>
 <tr class="separator:a141e9e48c747f3c9e654c5026a91fda3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2732b25e3090870bc35b08ce388d7c8f" id="r_a2732b25e3090870bc35b08ce388d7c8f"><td class="memItemLeft" align="right" valign="top"><a id="a2732b25e3090870bc35b08ce388d7c8f" name="a2732b25e3090870bc35b08ce388d7c8f"></a>
 SafeVector&lt; <a class="el" href="structlagrange_1_1scene_1_1_image_experimental.html">ImageExperimental</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>images</b></td></tr>
+<tr class="memdesc:a2732b25e3090870bc35b08ce388d7c8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Images referenced by textures. <br /></td></tr>
 <tr class="separator:a2732b25e3090870bc35b08ce388d7c8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a97bc54f91aa247bfe6f8cbaead37b1d1" id="r_a97bc54f91aa247bfe6f8cbaead37b1d1"><td class="memItemLeft" align="right" valign="top"><a id="a97bc54f91aa247bfe6f8cbaead37b1d1" name="a97bc54f91aa247bfe6f8cbaead37b1d1"></a>
 SafeVector&lt; <a class="el" href="structlagrange_1_1scene_1_1_texture.html">Texture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>textures</b></td></tr>
+<tr class="memdesc:a97bc54f91aa247bfe6f8cbaead37b1d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Textures, which may reference images. <br /></td></tr>
 <tr class="separator:a97bc54f91aa247bfe6f8cbaead37b1d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab06c9ba5fc99658c20464818b7363ea1" id="r_ab06c9ba5fc99658c20464818b7363ea1"><td class="memItemLeft" align="right" valign="top"><a id="ab06c9ba5fc99658c20464818b7363ea1" name="ab06c9ba5fc99658c20464818b7363ea1"></a>
 SafeVector&lt; <a class="el" href="structlagrange_1_1scene_1_1_material_experimental.html">MaterialExperimental</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>materials</b></td></tr>
+<tr class="memdesc:ab06c9ba5fc99658c20464818b7363ea1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Materials, which may reference textures. <br /></td></tr>
 <tr class="separator:ab06c9ba5fc99658c20464818b7363ea1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6cf5a2857630003e48de14a07732a683" id="r_a6cf5a2857630003e48de14a07732a683"><td class="memItemLeft" align="right" valign="top"><a id="a6cf5a2857630003e48de14a07732a683" name="a6cf5a2857630003e48de14a07732a683"></a>
 SafeVector&lt; <a class="el" href="structlagrange_1_1scene_1_1_light.html">Light</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>lights</b></td></tr>
+<tr class="memdesc:a6cf5a2857630003e48de14a07732a683"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lights referenced by nodes. <br /></td></tr>
 <tr class="separator:a6cf5a2857630003e48de14a07732a683"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5926314eec36f73caf74c1db6973d64b" id="r_a5926314eec36f73caf74c1db6973d64b"><td class="memItemLeft" align="right" valign="top"><a id="a5926314eec36f73caf74c1db6973d64b" name="a5926314eec36f73caf74c1db6973d64b"></a>
 SafeVector&lt; <a class="el" href="structlagrange_1_1scene_1_1_camera.html">Camera</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>cameras</b></td></tr>
+<tr class="memdesc:a5926314eec36f73caf74c1db6973d64b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cameras referenced by nodes. The first camera, if any, is the default view. <br /></td></tr>
 <tr class="separator:a5926314eec36f73caf74c1db6973d64b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a203b77df672fab45d92ca655bbf508b0" id="r_a203b77df672fab45d92ca655bbf508b0"><td class="memItemLeft" align="right" valign="top"><a id="a203b77df672fab45d92ca655bbf508b0" name="a203b77df672fab45d92ca655bbf508b0"></a>
 SafeVector&lt; <a class="el" href="structlagrange_1_1scene_1_1_skeleton.html">Skeleton</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>skeletons</b></td></tr>
+<tr class="memdesc:a203b77df672fab45d92ca655bbf508b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skeleton metadata. <br /></td></tr>
 <tr class="separator:a203b77df672fab45d92ca655bbf508b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad84c79d40fcc758e8a7fe8c0703973c7" id="r_ad84c79d40fcc758e8a7fe8c0703973c7"><td class="memItemLeft" align="right" valign="top"><a id="ad84c79d40fcc758e8a7fe8c0703973c7" name="ad84c79d40fcc758e8a7fe8c0703973c7"></a>
 SafeVector&lt; <a class="el" href="structlagrange_1_1scene_1_1_animation.html">Animation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>animations</b></td></tr>
+<tr class="memdesc:ad84c79d40fcc758e8a7fe8c0703973c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Animation metadata; currently unused. <br /></td></tr>
 <tr class="separator:ad84c79d40fcc758e8a7fe8c0703973c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a08936f4f41506b0b95105d8e620a9a96" id="r_a08936f4f41506b0b95105d8e620a9a96"><td class="memItemLeft" align="right" valign="top"><a id="a08936f4f41506b0b95105d8e620a9a96" name="a08936f4f41506b0b95105d8e620a9a96"></a>
 <a class="el" href="structlagrange_1_1scene_1_1_extensions.html">Extensions</a>&#160;</td><td class="memItemRight" valign="bottom"><b>extensions</b></td></tr>
+<tr class="memdesc:a08936f4f41506b0b95105d8e620a9a96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Application- or format-specific scene data. <br /></td></tr>
 <tr class="separator:a08936f4f41506b0b95105d8e620a9a96"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt;<br />
+struct lagrange::scene::Scene&lt; Scalar, Index &gt;</div><p>Scene container owning meshes, graph nodes, and rendering metadata. </p>
+<p>References between elements are indices into the corresponding vectors and must remain valid when vectors change. The node hierarchy must be acyclic, with matching parent/children links and root_nodes. Node transforms use single precision independently of the mesh scalar type.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Mesh index type, distinct from the scene's ElementId index type. </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="af06e6e34dcc21d371d23186d126f8c13" name="af06e6e34dcc21d371d23186d126f8c13"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af06e6e34dcc21d371d23186d126f8c13">&#9670;&#160;</a></span>add()</h2>
 
@@ -198,7 +226,7 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 template&lt;typename T&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">ElementId add </td>
+          <td class="memname"><a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a> add </td>
           <td>(</td>
           <td class="paramtype">T &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
           <td></td>
@@ -206,14 +234,15 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Add an element to the scene. </p>
+<p>Appends an element by copying an lvalue or moving an rvalue. </p>
+<p>Adding a node does not attach it to the hierarchy or update root_nodes; adding a mesh does not instantiate it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">value</td><td>The element to add. It can be node, mesh, image, texture, material, light, camera, skeleton or animation.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The element id of the added element. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Index of the new element in its corresponding scene vector. </dd></dl>
 
 </div>
 </div>
@@ -228,22 +257,22 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
         <tr>
           <td class="memname">void add_child </td>
           <td>(</td>
-          <td class="paramtype">ElementId</td>          <td class="paramname"><span class="paramname"><em>parent_id</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a></td>          <td class="paramname"><span class="paramname"><em>parent_id</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ElementId</td>          <td class="paramname"><span class="paramname"><em>child_id</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="group__module-scene.html#gac2ca6d951c61e46074af509b60daf304">ElementId</a></td>          <td class="paramname"><span class="paramname"><em>child_id</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Add a child node to a given parent node. </p>
-<p>The parent-child relationship will be updated for both nodes.</p>
+<p>Appends child_id to the parent's children and sets the child's parent. </p>
+<p>Both nodes must already exist. Does not remove a previous parent link, deduplicate children, update root_nodes, or detect cycles; callers must preserve a valid hierarchy.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">parent_id</td><td>The parent node id. </td></tr>
-    <tr><td class="paramname">child_id</td><td>The child node id. </td></tr>
+    <tr><td class="paramname">parent_id</td><td>Valid index into nodes of the parent. </td></tr>
+    <tr><td class="paramname">child_id</td><td>Valid index into nodes of the child. </td></tr>
   </table>
   </dd>
 </dl>
@@ -251,7 +280,7 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following files:<ul>
-<li>lagrange/scene/<a class="el" href="include_2lagrange_2scene_2_scene_8h_source.html">Scene.h</a></li>
+<li>lagrange/scene/<a class="el" href="include_2lagrange_2scene_2scene_8h_source.html">Scene.h</a></li>
 <li><b>Scene.cpp</b></li>
 </ul>
 </div><!-- contents -->
@@ -260,7 +289,7 @@ template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacelagrange.html">lagrange</a></li><li class="navelem"><b>scene</b></li><li class="navelem"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

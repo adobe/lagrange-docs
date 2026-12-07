@@ -9,7 +9,8 @@ var group__group_surfacemesh_cleanup =
     ] ],
     [ "RemoveDuplicateVerticesOptions", "structlagrange_1_1_remove_duplicate_vertices_options.html", [
       [ "extra_attributes", "structlagrange_1_1_remove_duplicate_vertices_options.html#a1f3274faf4d13c22001e47b145c5ff3f", null ],
-      [ "boundary_only", "structlagrange_1_1_remove_duplicate_vertices_options.html#abe1380fd152e7c39c5509136339422d0", null ]
+      [ "boundary_only", "structlagrange_1_1_remove_duplicate_vertices_options.html#abe1380fd152e7c39c5509136339422d0", null ],
+      [ "old_to_new", "structlagrange_1_1_remove_duplicate_vertices_options.html#a8ca2dfbd022a4160b199e114358efe5c", null ]
     ] ],
     [ "RemoveNullAreaFacetsOptions", "structlagrange_1_1_remove_null_area_facets_options.html", [
       [ "null_area_threshold", "structlagrange_1_1_remove_null_area_facets_options.html#ad49f5977fbc988e5d27cb0ece3e6cb00", null ],

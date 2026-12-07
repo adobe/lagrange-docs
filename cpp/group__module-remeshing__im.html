@@ -122,23 +122,102 @@ $(function(){initNavTree('group__module-remeshing__im.html',''); initResizable(t
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">Remeshing-Instant-Meshes Module</div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>This module provides a headless API to the Instant Meshes library.  
-</p>
+<a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1remeshing__im_1_1_remeshing_options.html">RemeshingOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options for the remeshing process.  <a href="structlagrange_1_1remeshing__im_1_1_remeshing_options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga2aa8594649ac046eff00e06ca510723e" id="r_ga2aa8594649ac046eff00e06ca510723e"><td class="memItemLeft" align="right" valign="top"><a id="ga2aa8594649ac046eff00e06ca510723e" name="ga2aa8594649ac046eff00e06ca510723e"></a>enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga2aa8594649ac046eff00e06ca510723e">PosyType</a> : uint8_t { <b>Triangle</b> = 3
+, <b>Quad</b> = 4
+ }</td></tr>
+<tr class="memdesc:ga2aa8594649ac046eff00e06ca510723e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Positional symmetry type. <br /></td></tr>
+<tr class="separator:ga2aa8594649ac046eff00e06ca510723e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga576b3882192b8bfcd1f4d632bdbf5cb4" id="r_ga576b3882192b8bfcd1f4d632bdbf5cb4"><td class="memItemLeft" align="right" valign="top"><a id="ga576b3882192b8bfcd1f4d632bdbf5cb4" name="ga576b3882192b8bfcd1f4d632bdbf5cb4"></a>enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga576b3882192b8bfcd1f4d632bdbf5cb4">RosyType</a> : uint8_t { <b>Line</b> = 2
+, <b>Cross</b> = 4
+, <b>Hex</b> = 6
+ }</td></tr>
+<tr class="memdesc:ga576b3882192b8bfcd1f4d632bdbf5cb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotational symmetry type. <br /></td></tr>
+<tr class="separator:ga576b3882192b8bfcd1f4d632bdbf5cb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:gae85a9421e1ecda643c077dc5259f810a" id="r_gae85a9421e1ecda643c077dc5259f810a"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:gae85a9421e1ecda643c077dc5259f810a"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gae85a9421e1ecda643c077dc5259f810a">remesh</a> (<a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;mesh, const <a class="el" href="structlagrange_1_1remeshing__im_1_1_remeshing_options.html">RemeshingOptions</a> &amp;options={})</td></tr>
+<tr class="memdesc:gae85a9421e1ecda643c077dc5259f810a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remeshes the input surface mesh using the Instant Meshes algorithm.  <br /></td></tr>
+<tr class="separator:gae85a9421e1ecda643c077dc5259f810a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>This module provides a headless API to the Instant Meshes library. </p>
-<p>It exposes <code>lagrange::remeshing_im::remesh()</code>, which wraps the field-aligned remeshing algorithm described in:</p>
+<ul>
+<li>Field-aligned surface remeshing using Instant Meshes: <a class="el" href="#gae85a9421e1ecda643c077dc5259f810a">remesh</a>.</li>
+</ul>
+<p>Algorithm reference:</p>
 <blockquote class="doxtable">
 <p>Wenzel Jakob, Marco Tarini, Daniele Panozzo, Olga Sorkine-Hornung. <b>Instant Field-Aligned Meshes.</b> <em>ACM Transactions on Graphics (Proc. SIGGRAPH Asia)</em>, 34(6), 2015. DOI: <a href="https://doi.org/10.1145/2816795.2818078">10.1145/2816795.2818078</a> </p>
 </blockquote>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="gae85a9421e1ecda643c077dc5259f810a" name="gae85a9421e1ecda643c077dc5259f810a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae85a9421e1ecda643c077dc5259f810a">&#9670;&#160;</a></span>remesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; remesh </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1remeshing__im_1_1_remeshing_options.html">RemeshingOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/remeshing_im/remesh.h&gt;</code></p>
+
+<p>Remeshes the input surface mesh using the Instant Meshes algorithm. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Scalar type of the mesh geometry. </td></tr>
+    <tr><td class="paramname">Index</td><td>Index type of the mesh connectivity.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mesh</td><td>Input surface mesh to be remeshed. This mesh may be modified in-place during the remeshing process (for example, to compute auxiliary attributes or perform preprocessing steps). </td></tr>
+    <tr><td class="paramname">options</td><td>Options controlling the remeshing process.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A new surface mesh containing the remeshed output. </dd></dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

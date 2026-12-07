@@ -122,20 +122,1340 @@ $(function(){initNavTree('group__module-scene.html',''); initResizable(true); })
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">Scene Module</div></div>
 </div><!--header-->
 <div class="contents">
 
 <p>Scene graph data structures.  
-</p>
+<a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_remeshing_options.html">RemeshingOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Options that define how remeshing algorithms (tessellate, decimate, quadrangulate) treat meshes within a scene.  <a href="structlagrange_1_1scene_1_1_remeshing_options.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_scene_mesh_instance.html">SceneMeshInstance</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A mesh reference and its instance-specific material bindings, attached to a Node.  <a href="structlagrange_1_1scene_1_1_scene_mesh_instance.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_node.html">Node</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A scene-graph node. Element references are zero-based indices into the owning Scene's vectors.  <a href="structlagrange_1_1scene_1_1_node.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_image_buffer_experimental.html">ImageBufferExperimental</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimal image buffer storing interleaved channel values in row-major (y, x, channel) order.  <a href="structlagrange_1_1scene_1_1_image_buffer_experimental.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_image_experimental.html">ImageExperimental</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Image data and/or a reference to an external image file.  <a href="structlagrange_1_1scene_1_1_image_experimental.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_texture_info.html">TextureInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture reference with the index of the mesh UV set to sample.  <a href="structlagrange_1_1scene_1_1_texture_info.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_material_experimental.html">MaterialExperimental</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Experimental metallic-roughness PBR material based on glTF; the material model may change.  <a href="structlagrange_1_1scene_1_1_material_experimental.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_texture.html">Texture</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Image reference, sampling parameters, and texture-coordinate transform.  <a href="structlagrange_1_1scene_1_1_texture.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_light.html">Light</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Light parameters in the coordinate system of each node referencing this light.  <a href="structlagrange_1_1scene_1_1_light.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_camera.html">Camera</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Camera parameters in the coordinate system of each node referencing this camera.  <a href="structlagrange_1_1scene_1_1_camera.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_animation.html">Animation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Animation metadata; animation channels are not represented by this type.  <a href="structlagrange_1_1scene_1_1_animation.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_skeleton.html">Skeleton</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skeleton metadata; joint and skinning data are not represented by this type.  <a href="structlagrange_1_1scene_1_1_skeleton.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene&lt; Scalar, Index &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scene container owning meshes, graph nodes, and rendering metadata.  <a href="structlagrange_1_1scene_1_1_scene.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_meshes_and_materials_result.html">MeshesAndMaterialsResult&lt; Scalar, Index &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result structure for scene to meshes and materials conversion.  <a href="structlagrange_1_1scene_1_1_meshes_and_materials_result.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlagrange_1_1scene_1_1_value.html">Value</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">JSON-like owning value for scene extensions, with additional binary-buffer support and no null alternative.  <a href="classlagrange_1_1scene_1_1_value.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_user_data_converter.html">UserDataConverter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts named scene extensions between generic Value objects and application-defined data during I/O.  <a href="structlagrange_1_1scene_1_1_user_data_converter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_extensions.html">Extensions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Named scene extensions, stored either as generic values or application-defined objects.  <a href="structlagrange_1_1scene_1_1_extensions.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlagrange_1_1scene_1_1_mesh_instance.html">MeshInstance&lt; Scalar, Index, Dimension &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A single mesh instance in a scene.  <a href="structlagrange_1_1scene_1_1_mesh_instance.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene&lt; Scalar, Index, Dimension &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simple scene container for instanced meshes.  <a href="classlagrange_1_1scene_1_1_simple_scene.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ga89ca0139b139fc24726664586be60508" id="r_ga89ca0139b139fc24726664586be60508"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga89ca0139b139fc24726664586be60508">LA_SCENE_X</a>(mode,  data)</td></tr>
+<tr class="memdesc:ga89ca0139b139fc24726664586be60508"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a href="https://en.wikipedia.org/wiki/X_Macro">X Macro</a> arguments for the Scene&lt;&gt; class.  <br /></td></tr>
+<tr class="separator:ga89ca0139b139fc24726664586be60508"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf59e7bf3241680176751b61a990f0dab" id="r_gaf59e7bf3241680176751b61a990f0dab"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf59e7bf3241680176751b61a990f0dab">LA_SIMPLE_SCENE_X</a>(mode,  data)</td></tr>
+<tr class="memdesc:gaf59e7bf3241680176751b61a990f0dab"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a href="https://en.wikipedia.org/wiki/X_Macro">X Macro</a> arguments for the SimpleScene&lt;&gt; class.  <br /></td></tr>
+<tr class="separator:gaf59e7bf3241680176751b61a990f0dab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:gac2ca6d951c61e46074af509b60daf304" id="r_gac2ca6d951c61e46074af509b60daf304"><td class="memItemLeft" align="right" valign="top"><a id="gac2ca6d951c61e46074af509b60daf304" name="gac2ca6d951c61e46074af509b60daf304"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>ElementId</b> = size_t</td></tr>
+<tr class="memdesc:gac2ca6d951c61e46074af509b60daf304"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero-based index into a scene element vector. Each element type has its own index space. <br /></td></tr>
+<tr class="separator:gac2ca6d951c61e46074af509b60daf304"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacb3fc99b50697079a4d5d62967194bb7" id="r_gacb3fc99b50697079a4d5d62967194bb7"><td class="memItemLeft" align="right" valign="top"><a id="gacb3fc99b50697079a4d5d62967194bb7" name="gacb3fc99b50697079a4d5d62967194bb7"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>Scene32f</b> = <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt;float, uint32_t&gt;</td></tr>
+<tr class="separator:gacb3fc99b50697079a4d5d62967194bb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad1e14c49a2228afc6f5b6634874b3a98" id="r_gad1e14c49a2228afc6f5b6634874b3a98"><td class="memItemLeft" align="right" valign="top"><a id="gad1e14c49a2228afc6f5b6634874b3a98" name="gad1e14c49a2228afc6f5b6634874b3a98"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>Scene32d</b> = <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt;double, uint32_t&gt;</td></tr>
+<tr class="separator:gad1e14c49a2228afc6f5b6634874b3a98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gac706a616f5a9935d3671dc79872b085b" id="r_gac706a616f5a9935d3671dc79872b085b"><td class="memItemLeft" align="right" valign="top"><a id="gac706a616f5a9935d3671dc79872b085b" name="gac706a616f5a9935d3671dc79872b085b"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>Scene64f</b> = <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt;float, uint64_t&gt;</td></tr>
+<tr class="separator:gac706a616f5a9935d3671dc79872b085b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gabc576991f115120a52502e82de3a2307" id="r_gabc576991f115120a52502e82de3a2307"><td class="memItemLeft" align="right" valign="top"><a id="gabc576991f115120a52502e82de3a2307" name="gabc576991f115120a52502e82de3a2307"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>Scene64d</b> = <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt;double, uint64_t&gt;</td></tr>
+<tr class="separator:gabc576991f115120a52502e82de3a2307"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga29637a042e6a241e11b1ec6bbaaab878" id="r_ga29637a042e6a241e11b1ec6bbaaab878"><td class="memItemLeft" align="right" valign="top"><a id="ga29637a042e6a241e11b1ec6bbaaab878" name="ga29637a042e6a241e11b1ec6bbaaab878"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>SimpleScene32f2</b> = <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt;float, uint32_t, 2u&gt;</td></tr>
+<tr class="separator:ga29637a042e6a241e11b1ec6bbaaab878"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab8dc862af235e23dd629bd2d425b3893" id="r_gab8dc862af235e23dd629bd2d425b3893"><td class="memItemLeft" align="right" valign="top"><a id="gab8dc862af235e23dd629bd2d425b3893" name="gab8dc862af235e23dd629bd2d425b3893"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>SimpleScene32d2</b> = <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt;double, uint32_t, 2u&gt;</td></tr>
+<tr class="separator:gab8dc862af235e23dd629bd2d425b3893"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8941ea08c1fa3ac1732ee621628eced6" id="r_ga8941ea08c1fa3ac1732ee621628eced6"><td class="memItemLeft" align="right" valign="top"><a id="ga8941ea08c1fa3ac1732ee621628eced6" name="ga8941ea08c1fa3ac1732ee621628eced6"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>SimpleScene64f2</b> = <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt;float, uint64_t, 2u&gt;</td></tr>
+<tr class="separator:ga8941ea08c1fa3ac1732ee621628eced6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0a001685ebe495ecb9f4ff7d983975d5" id="r_ga0a001685ebe495ecb9f4ff7d983975d5"><td class="memItemLeft" align="right" valign="top"><a id="ga0a001685ebe495ecb9f4ff7d983975d5" name="ga0a001685ebe495ecb9f4ff7d983975d5"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>SimpleScene64d2</b> = <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt;double, uint64_t, 2u&gt;</td></tr>
+<tr class="separator:ga0a001685ebe495ecb9f4ff7d983975d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga41ba4cd4869dd0db34b2e87603f3db57" id="r_ga41ba4cd4869dd0db34b2e87603f3db57"><td class="memItemLeft" align="right" valign="top"><a id="ga41ba4cd4869dd0db34b2e87603f3db57" name="ga41ba4cd4869dd0db34b2e87603f3db57"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>SimpleScene32f3</b> = <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt;float, uint32_t, 3u&gt;</td></tr>
+<tr class="separator:ga41ba4cd4869dd0db34b2e87603f3db57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3cbe18d848be71a2e85d618321ec35cc" id="r_ga3cbe18d848be71a2e85d618321ec35cc"><td class="memItemLeft" align="right" valign="top"><a id="ga3cbe18d848be71a2e85d618321ec35cc" name="ga3cbe18d848be71a2e85d618321ec35cc"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>SimpleScene32d3</b> = <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt;double, uint32_t, 3u&gt;</td></tr>
+<tr class="separator:ga3cbe18d848be71a2e85d618321ec35cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacc844100a92f2472549bccf599093545" id="r_gacc844100a92f2472549bccf599093545"><td class="memItemLeft" align="right" valign="top"><a id="gacc844100a92f2472549bccf599093545" name="gacc844100a92f2472549bccf599093545"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>SimpleScene64f3</b> = <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt;float, uint64_t, 3u&gt;</td></tr>
+<tr class="separator:gacc844100a92f2472549bccf599093545"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf9ee43646f55f720172bd26cb3a0bdfa" id="r_gaf9ee43646f55f720172bd26cb3a0bdfa"><td class="memItemLeft" align="right" valign="top"><a id="gaf9ee43646f55f720172bd26cb3a0bdfa" name="gaf9ee43646f55f720172bd26cb3a0bdfa"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>SimpleScene64d3</b> = <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt;double, uint64_t, 3u&gt;</td></tr>
+<tr class="separator:gaf9ee43646f55f720172bd26cb3a0bdfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ga9c97015695acc557d64d2ce87b74994e" id="r_ga9c97015695acc557d64d2ce87b74994e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga9c97015695acc557d64d2ce87b74994e">FacetAllocationStrategy</a> { <a class="el" href="#gga9c97015695acc557d64d2ce87b74994ea53f3ae582f7b2f0b05b27f248f6aac01">EvenSplit</a>
+, <a class="el" href="#gga9c97015695acc557d64d2ce87b74994eaa066663568662538e77a0c1a048eecf9">RelativeToMeshArea</a>
+, <a class="el" href="#gga9c97015695acc557d64d2ce87b74994ea9ba400af48b18bd6935f7bf09a629e2d">RelativeToNumFacets</a>
+, <a class="el" href="#gga9c97015695acc557d64d2ce87b74994eafda39cc5b167799979a72d7ebb73171e">Synchronized</a>
+ }</td></tr>
+<tr class="memdesc:ga9c97015695acc557d64d2ce87b74994e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Facet allocation strategy.  <a href="#ga9c97015695acc557d64d2ce87b74994e">More...</a><br /></td></tr>
+<tr class="separator:ga9c97015695acc557d64d2ce87b74994e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1cfbb86d542665b709608fed403b9fa7" id="r_ga1cfbb86d542665b709608fed403b9fa7"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1cfbb86d542665b709608fed403b9fa7">UninstantiatedMeshesStrategy</a> { <a class="el" href="#gga1cfbb86d542665b709608fed403b9fa7a6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="#gga1cfbb86d542665b709608fed403b9fa7a72ef2b9b6965d078e3c7f95487a82d1c">Skip</a>
+, <a class="el" href="#gga1cfbb86d542665b709608fed403b9fa7a189c7fe98a47f83133560f401a704bcc">ReplaceWithEmpty</a>
+ }</td></tr>
+<tr class="memdesc:ga1cfbb86d542665b709608fed403b9fa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strategy for processing meshes without instances in a scene.  <a href="#ga1cfbb86d542665b709608fed403b9fa7">More...</a><br /></td></tr>
+<tr class="separator:ga1cfbb86d542665b709608fed403b9fa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga6bd3a96927a47046f06d73049da97986" id="r_ga6bd3a96927a47046f06d73049da97986"><td class="memTemplParams" colspan="2">template&lt;typename ToScalar, typename ToIndex, typename FromScalar, typename FromIndex, size_t Dimension&gt; </td></tr>
+<tr class="memitem:ga6bd3a96927a47046f06d73049da97986"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; ToScalar, ToIndex, Dimension &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga6bd3a96927a47046f06d73049da97986">cast</a> (const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">scene::SimpleScene</a>&lt; FromScalar, FromIndex, Dimension &gt; &amp;source_scene, const <a class="el" href="structlagrange_1_1_attribute_filter.html">AttributeFilter</a> &amp;convertible_attributes={}, std::vector&lt; std::string &gt; *converted_attributes_names=nullptr)</td></tr>
+<tr class="memdesc:ga6bd3a96927a47046f06d73049da97986"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cast a simple scene to different scalar and/or index types, preserving mesh and instance order.  <br /></td></tr>
+<tr class="separator:ga6bd3a96927a47046f06d73049da97986"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga34693529fb3347ce750e4a5d7c73668e" id="r_ga34693529fb3347ce750e4a5d7c73668e"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </td></tr>
+<tr class="memitem:ga34693529fb3347ce750e4a5d7c73668e"><td class="memTemplItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga34693529fb3347ce750e4a5d7c73668e">compute_mesh_weights</a> (const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;scene, const <a class="el" href="#ga9c97015695acc557d64d2ce87b74994e">FacetAllocationStrategy</a> facet_allocation_strategy)</td></tr>
+<tr class="memdesc:ga34693529fb3347ce750e4a5d7c73668e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes one weight per source mesh, indexed by mesh index.  <br /></td></tr>
+<tr class="separator:ga34693529fb3347ce750e4a5d7c73668e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6fa97550a48f13dbe7f3137028b625a1" id="r_ga6fa97550a48f13dbe7f3137028b625a1"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </td></tr>
+<tr class="memitem:ga6fa97550a48f13dbe7f3137028b625a1"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga6fa97550a48f13dbe7f3137028b625a1">filter_instances</a> (const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;scene, <a class="el" href="classlagrange_1_1function__ref.html">function_ref</a>&lt; bool(detail::type_identity_t&lt; Index &gt;, detail::type_identity_t&lt; Index &gt;)&gt; keep)</td></tr>
+<tr class="memdesc:ga6fa97550a48f13dbe7f3137028b625a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a new SimpleScene keeping only instances for which <code>keep(mesh_index, instance_index)</code> returns true.  <br /></td></tr>
+<tr class="separator:ga6fa97550a48f13dbe7f3137028b625a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga51b9798863603b878cdb7eff476319ee" id="r_ga51b9798863603b878cdb7eff476319ee"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga51b9798863603b878cdb7eff476319ee"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga51b9798863603b878cdb7eff476319ee">mesh_to_scene</a> (<a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; mesh)</td></tr>
+<tr class="memdesc:ga51b9798863603b878cdb7eff476319ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a single mesh into a scene with a single identity instance of the input mesh.  <br /></td></tr>
+<tr class="separator:ga51b9798863603b878cdb7eff476319ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga56e1615046607709bd72240d2de2f927" id="r_ga56e1615046607709bd72240d2de2f927"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga56e1615046607709bd72240d2de2f927"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga56e1615046607709bd72240d2de2f927">meshes_to_scene</a> (std::vector&lt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt; meshes)</td></tr>
+<tr class="memdesc:ga56e1615046607709bd72240d2de2f927"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a list of meshes into a scene with a single identity instance of each input mesh.  <br /></td></tr>
+<tr class="separator:ga56e1615046607709bd72240d2de2f927"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaeb00a60a2a77a52e8ee72fe4a779de8b" id="r_gaeb00a60a2a77a52e8ee72fe4a779de8b"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:gaeb00a60a2a77a52e8ee72fe4a779de8b"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gaeb00a60a2a77a52e8ee72fe4a779de8b">scene_to_mesh</a> (const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;scene, const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;transform_options={}, bool preserve_attributes=true)</td></tr>
+<tr class="memdesc:gaeb00a60a2a77a52e8ee72fe4a779de8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a scene into a concatenated mesh with all the transforms applied.  <br /></td></tr>
+<tr class="separator:gaeb00a60a2a77a52e8ee72fe4a779de8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9b88938ebf276ef06505d730c31a2a33" id="r_ga9b88938ebf276ef06505d730c31a2a33"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga9b88938ebf276ef06505d730c31a2a33"><td class="memTemplItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga9b88938ebf276ef06505d730c31a2a33">scene_to_meshes</a> (const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;scene, const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;transform_options={})</td></tr>
+<tr class="memdesc:ga9b88938ebf276ef06505d730c31a2a33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a scene into a list of meshes with all the transforms applied.  <br /></td></tr>
+<tr class="separator:ga9b88938ebf276ef06505d730c31a2a33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab749e0576c5189f84005cf6cd9241244" id="r_gab749e0576c5189f84005cf6cd9241244"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:gab749e0576c5189f84005cf6cd9241244"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gab749e0576c5189f84005cf6cd9241244">scene_to_simple_scene</a> (const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;scene)</td></tr>
+<tr class="memdesc:gab749e0576c5189f84005cf6cd9241244"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a Scene into a SimpleScene.  <br /></td></tr>
+<tr class="separator:gab749e0576c5189f84005cf6cd9241244"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa0f262159c42253594a399a7f9d79055" id="r_gaa0f262159c42253594a399a7f9d79055"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:gaa0f262159c42253594a399a7f9d79055"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gaa0f262159c42253594a399a7f9d79055">simple_scene_to_scene</a> (const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;simple_scene)</td></tr>
+<tr class="memdesc:gaa0f262159c42253594a399a7f9d79055"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a SimpleScene into a Scene.  <br /></td></tr>
+<tr class="separator:gaa0f262159c42253594a399a7f9d79055"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3372b73d7b0be57f1954c9a9cbe0498e" id="r_ga3372b73d7b0be57f1954c9a9cbe0498e"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga3372b73d7b0be57f1954c9a9cbe0498e"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structlagrange_1_1scene_1_1_meshes_and_materials_result.html">MeshesAndMaterialsResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga3372b73d7b0be57f1954c9a9cbe0498e">scene_to_meshes_and_materials</a> (const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;scene, const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;transform_options={})</td></tr>
+<tr class="memdesc:ga3372b73d7b0be57f1954c9a9cbe0498e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a scene into a list of meshes with all the transforms applied and a list of material IDs.  <br /></td></tr>
+<tr class="separator:ga3372b73d7b0be57f1954c9a9cbe0498e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaa909c3a7f394ad87d0f95fc5aa1ca57" id="r_gaaa909c3a7f394ad87d0f95fc5aa1ca57"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaaa909c3a7f394ad87d0f95fc5aa1ca57">add_child</a> (<a class="el" href="structlagrange_1_1scene_1_1_node.html">Node</a> &amp;node, <a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a> child_index)</td></tr>
+<tr class="memdesc:gaaa909c3a7f394ad87d0f95fc5aa1ca57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends an existing node index to node.children.  <br /></td></tr>
+<tr class="separator:gaaa909c3a7f394ad87d0f95fc5aa1ca57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga29d27a87bd42450cb385d13dede91931" id="r_ga29d27a87bd42450cb385d13dede91931"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga29d27a87bd42450cb385d13dede91931"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga29d27a87bd42450cb385d13dede91931">add_child</a> (<a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;scene, <a class="el" href="structlagrange_1_1scene_1_1_node.html">Node</a> &amp;node, <a class="el" href="structlagrange_1_1scene_1_1_node.html">Node</a> child)</td></tr>
+<tr class="memdesc:ga29d27a87bd42450cb385d13dede91931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a node to scene.nodes and appends its index to node.children.  <br /></td></tr>
+<tr class="separator:ga29d27a87bd42450cb385d13dede91931"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad0da72e9758a0c38f491f3b3659d6b6b" id="r_gad0da72e9758a0c38f491f3b3659d6b6b"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:gad0da72e9758a0c38f491f3b3659d6b6b"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gad0da72e9758a0c38f491f3b3659d6b6b">add_mesh</a> (<a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;scene, <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; mesh)</td></tr>
+<tr class="memdesc:gad0da72e9758a0c38f491f3b3659d6b6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a mesh to the scene and returns its index.  <br /></td></tr>
+<tr class="separator:gad0da72e9758a0c38f491f3b3659d6b6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga64e13a43d04b0aae5334cd2394efb68f" id="r_ga64e13a43d04b0aae5334cd2394efb68f"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga64e13a43d04b0aae5334cd2394efb68f"><td class="memTemplItemLeft" align="right" valign="top">Eigen::Affine3f&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga64e13a43d04b0aae5334cd2394efb68f">compute_global_node_transform</a> (const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;scene, <a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a> node_idx)</td></tr>
+<tr class="memdesc:ga64e13a43d04b0aae5334cd2394efb68f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the node-to-world transform by multiplying local transforms along the parent chain.  <br /></td></tr>
+<tr class="separator:ga64e13a43d04b0aae5334cd2394efb68f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaa258c99151e9636347e30c8183bca7f9" id="r_gaa258c99151e9636347e30c8183bca7f9"><td class="memItemLeft" align="right" valign="top">Eigen::Affine3f&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaa258c99151e9636347e30c8183bca7f9">camera_view_transform</a> (const <a class="el" href="structlagrange_1_1scene_1_1_camera.html">Camera</a> &amp;camera, const Eigen::Affine3f &amp;world_from_local=Eigen::Affine3f::Identity())</td></tr>
+<tr class="memdesc:gaa258c99151e9636347e30c8183bca7f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the (extrinsic) view matrix transform (world space -&gt; camera space).  <br /></td></tr>
+<tr class="separator:gaa258c99151e9636347e30c8183bca7f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab33fac209bf7550ccf96ef940050862c" id="r_gab33fac209bf7550ccf96ef940050862c"><td class="memItemLeft" align="right" valign="top">Eigen::Affine3f&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gab33fac209bf7550ccf96ef940050862c">camera_view_transform</a> (const <a class="el" href="structlagrange_1_1scene_1_1_camera.html">Camera</a> &amp;camera, const Eigen::Isometry3f &amp;world_from_local)</td></tr>
+<tr class="memdesc:gab33fac209bf7550ccf96ef940050862c"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.Overload accepting an isometry (rotation + translation, no scale).  <br /></td></tr>
+<tr class="separator:gab33fac209bf7550ccf96ef940050862c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga666bf41e9d01d035543058d808b7fd9e" id="r_ga666bf41e9d01d035543058d808b7fd9e"><td class="memItemLeft" align="right" valign="top">Eigen::Projective3f&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga666bf41e9d01d035543058d808b7fd9e">camera_projection_transform</a> (const <a class="el" href="structlagrange_1_1scene_1_1_camera.html">Camera</a> &amp;camera)</td></tr>
+<tr class="memdesc:ga666bf41e9d01d035543058d808b7fd9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the intrinsic projection transform from camera space to OpenGL-style clip space.  <br /></td></tr>
+<tr class="separator:ga666bf41e9d01d035543058d808b7fd9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga495b6d1c8886f6aaa05819c20431572d" id="r_ga495b6d1c8886f6aaa05819c20431572d"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga495b6d1c8886f6aaa05819c20431572d"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga495b6d1c8886f6aaa05819c20431572d">convert_texcoord_uv_st</a> (<a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;mesh, <a class="el" href="group__group-surfacemesh-attr.html#ga4d115376c2c766084ef808c837348fc3">AttributeId</a> attribute_id=<a class="el" href="group__group-utils-misc.html#ga6c3e5aabde25a440beb7fc174ab081df">invalid</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#ga4d115376c2c766084ef808c837348fc3">AttributeId</a> &gt;())</td></tr>
+<tr class="memdesc:ga495b6d1c8886f6aaa05819c20431572d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flips the second texture-coordinate component in place: (u, v) -&gt; (u, 1 - v).  <br /></td></tr>
+<tr class="separator:ga495b6d1c8886f6aaa05819c20431572d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaaa5b3f952d4d6a36fafc439cb1b1726e" id="r_gaaa5b3f952d4d6a36fafc439cb1b1726e"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </td></tr>
+<tr class="memitem:gaaa5b3f952d4d6a36fafc439cb1b1726e"><td class="memTemplItemLeft" align="right" valign="top">Eigen::AlignedBox&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, static_cast&lt; int &gt;(Dimension)&gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#gaaa5b3f952d4d6a36fafc439cb1b1726e">simple_scene_bbox</a> (const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;scene)</td></tr>
+<tr class="memdesc:gaaa5b3f952d4d6a36fafc439cb1b1726e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the axis-aligned bounding box of all instantiated mesh vertices in a simple scene.  <br /></td></tr>
+<tr class="separator:gaaa5b3f952d4d6a36fafc439cb1b1726e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga66fa0999567e4ef0a528bd9d68d844f5" id="r_ga66fa0999567e4ef0a528bd9d68d844f5"><td class="memTemplParams" colspan="2">template&lt;size_t Dimension = 3, typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga66fa0999567e4ef0a528bd9d68d844f5"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga66fa0999567e4ef0a528bd9d68d844f5">mesh_to_simple_scene</a> (<a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; mesh)</td></tr>
+<tr class="memdesc:ga66fa0999567e4ef0a528bd9d68d844f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a single mesh into a simple scene with a single identity instance of the input mesh.  <br /></td></tr>
+<tr class="separator:ga66fa0999567e4ef0a528bd9d68d844f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3616cd8191f237f266c3f1e86da9bf6e" id="r_ga3616cd8191f237f266c3f1e86da9bf6e"><td class="memTemplParams" colspan="2">template&lt;size_t Dimension = 3, typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </td></tr>
+<tr class="memitem:ga3616cd8191f237f266c3f1e86da9bf6e"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga3616cd8191f237f266c3f1e86da9bf6e">meshes_to_simple_scene</a> (std::vector&lt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt; meshes)</td></tr>
+<tr class="memdesc:ga3616cd8191f237f266c3f1e86da9bf6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a list of meshes into a simple scene with a single identity instance of each input mesh.  <br /></td></tr>
+<tr class="separator:ga3616cd8191f237f266c3f1e86da9bf6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3c7e145285c7cafb3867b9d6037026fe" id="r_ga3c7e145285c7cafb3867b9d6037026fe"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </td></tr>
+<tr class="memitem:ga3c7e145285c7cafb3867b9d6037026fe"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga3c7e145285c7cafb3867b9d6037026fe">simple_scene_to_mesh</a> (const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;scene, const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;transform_options={}, bool preserve_attributes=true)</td></tr>
+<tr class="memdesc:ga3c7e145285c7cafb3867b9d6037026fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concatenates all mesh instances with their transforms applied.  <br /></td></tr>
+<tr class="separator:ga3c7e145285c7cafb3867b9d6037026fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga44f82990f27b18612deeaa5b269c5cca" id="r_ga44f82990f27b18612deeaa5b269c5cca"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </td></tr>
+<tr class="memitem:ga44f82990f27b18612deeaa5b269c5cca"><td class="memTemplItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="#ga44f82990f27b18612deeaa5b269c5cca">simple_scene_to_meshes</a> (const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;scene, const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;transform_options={})</td></tr>
+<tr class="memdesc:ga44f82990f27b18612deeaa5b269c5cca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts each mesh instance into a mesh with its transform applied.  <br /></td></tr>
+<tr class="separator:ga44f82990f27b18612deeaa5b269c5cca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:gabcfc6111948248269f9343761b98a57b" id="r_gabcfc6111948248269f9343761b98a57b"><td class="memItemLeft" align="right" valign="top"><a id="gabcfc6111948248269f9343761b98a57b" name="gabcfc6111948248269f9343761b98a57b"></a>
+constexpr <a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a>&#160;</td><td class="memItemRight" valign="bottom"><b>invalid_element</b> = <a class="el" href="group__group-utils-misc.html#ga6c3e5aabde25a440beb7fc174ab081df">lagrange::invalid</a>&lt;<a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a>&gt;()</td></tr>
+<tr class="memdesc:gabcfc6111948248269f9343761b98a57b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentinel for an absent scene element reference. <br /></td></tr>
+<tr class="separator:gabcfc6111948248269f9343761b98a57b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Scene graph data structures. </p>
-<p>Scene and SimpleScene representations holding meshes, materials, lights, cameras, and node hierarchies, with extension and casting utilities. </p>
+<ul>
+<li>Scene graphs with meshes, materials, lights, cameras, and node hierarchies: <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>.</li>
+<li>Simple scenes for instanced meshes: <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>.</li>
+<li>Mesh conversion: <a class="el" href="#ga51b9798863603b878cdb7eff476319ee">mesh_to_scene</a>, <a class="el" href="#ga66fa0999567e4ef0a528bd9d68d844f5">mesh_to_simple_scene</a>.</li>
+<li>Scene bounds: <a class="el" href="#gaaa5b3f952d4d6a36fafc439cb1b1726e">simple_scene_bbox</a>.</li>
+<li>Scene extensions: <a class="el" href="structlagrange_1_1scene_1_1_extensions.html">Extensions</a>. </li>
+</ul>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ga89ca0139b139fc24726664586be60508" name="ga89ca0139b139fc24726664586be60508"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga89ca0139b139fc24726664586be60508">&#9670;&#160;</a></span>LA_SCENE_X</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LA_SCENE_X</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/SceneTypes.h&gt;</code></p>
+<b>Value:</b><div class="fragment"><div class="line">    LA_X_##mode(data, <span class="keywordtype">float</span>, uint32_t) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">double</span>, uint32_t) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">float</span>, uint64_t) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">double</span>, uint64_t)</div>
+</div><!-- fragment -->
+<p><a href="https://en.wikipedia.org/wiki/X_Macro">X Macro</a> arguments for the Scene&lt;&gt; class. </p>
+<p>Since other modules might need to explicitly instantiate their own functions, this file is a public header.</p>
+<p>Use in a .cpp as follows:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;lagrange/scene/SceneTypes.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#define LA_X_foo(_, Scalar, Index) template void my_function(const Scene&lt;Scalar, Index&gt; &amp;);</span></div>
+<div class="line"><a class="code hl_define" href="#ga89ca0139b139fc24726664586be60508">LA_SCENE_X</a>(foo, 0)</div>
+<div class="ttc" id="agroup__module-scene_html_ga89ca0139b139fc24726664586be60508"><div class="ttname"><a href="#ga89ca0139b139fc24726664586be60508">LA_SCENE_X</a></div><div class="ttdeci">#define LA_SCENE_X(mode, data)</div><div class="ttdoc">X Macro arguments for the Scene&lt;&gt; class.</div><div class="ttdef"><b>Definition</b> SceneTypes.h:43</div></div>
+</div><!-- fragment --><p>The <code>data</code> argument is forwarded as the first argument of each X macro, for example to implement Cartesian products when instantiating nested types. Pass a dummy value when unused.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>Suffix to apply to the LA_X_* macro. </td></tr>
+    <tr><td class="paramname">data</td><td>Data to be passed around as the first argument of the X macro.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Expansion of LA_X_#mode() for each type to be instantiated. </dd></dl>
+
+</div>
+</div>
+<a id="gaf59e7bf3241680176751b61a990f0dab" name="gaf59e7bf3241680176751b61a990f0dab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf59e7bf3241680176751b61a990f0dab">&#9670;&#160;</a></span>LA_SIMPLE_SCENE_X</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LA_SIMPLE_SCENE_X</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/SimpleSceneTypes.h&gt;</code></p>
+<b>Value:</b><div class="fragment"><div class="line">    LA_X_##mode(data, <span class="keywordtype">float</span>, uint32_t, 2u) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">double</span>, uint32_t, 2u) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">float</span>, uint64_t, 2u) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">double</span>, uint64_t, 2u) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">float</span>, uint32_t, 3u) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">double</span>, uint32_t, 3u) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">float</span>, uint64_t, 3u) \</div>
+<div class="line">    LA_X_##mode(data, <span class="keywordtype">double</span>, uint64_t, 3u)</div>
+</div><!-- fragment -->
+<p><a href="https://en.wikipedia.org/wiki/X_Macro">X Macro</a> arguments for the SimpleScene&lt;&gt; class. </p>
+<p>Since other modules might need to explicitly instantiate their own functions, this file is a public header.</p>
+<p>Use in a .cpp as follows:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;lagrange/scene/SimpleSceneTypes.h&gt;</span></div>
+<div class="line"><span class="preprocessor">#define LA_X_foo(_, Scalar, Index, Dim) template void my_function(const SimpleScene&lt;Scalar, Index, Dim&gt; &amp;);</span></div>
+<div class="line"><a class="code hl_define" href="#gaf59e7bf3241680176751b61a990f0dab">LA_SIMPLE_SCENE_X</a>(foo, 0)</div>
+<div class="ttc" id="agroup__module-scene_html_gaf59e7bf3241680176751b61a990f0dab"><div class="ttname"><a href="#gaf59e7bf3241680176751b61a990f0dab">LA_SIMPLE_SCENE_X</a></div><div class="ttdeci">#define LA_SIMPLE_SCENE_X(mode, data)</div><div class="ttdoc">X Macro arguments for the SimpleScene&lt;&gt; class.</div><div class="ttdef"><b>Definition</b> SimpleSceneTypes.h:47</div></div>
+</div><!-- fragment --><p>The <code>data</code> argument is forwarded as the first argument of each X macro, for example to implement Cartesian products when instantiating nested types. Pass a dummy value when unused.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>Suffix to apply to the LA_X_* macro. </td></tr>
+    <tr><td class="paramname">data</td><td>Data to be passed around as the first argument of the X macro.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Expansion of LA_X_#mode() for each type to be instantiated. </dd></dl>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga9c97015695acc557d64d2ce87b74994e" name="ga9c97015695acc557d64d2ce87b74994e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9c97015695acc557d64d2ce87b74994e">&#9670;&#160;</a></span>FacetAllocationStrategy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga9c97015695acc557d64d2ce87b74994e">FacetAllocationStrategy</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/RemeshingOptions.h&gt;</code></p>
+
+<p>Facet allocation strategy. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga9c97015695acc557d64d2ce87b74994ea53f3ae582f7b2f0b05b27f248f6aac01" name="gga9c97015695acc557d64d2ce87b74994ea53f3ae582f7b2f0b05b27f248f6aac01"></a>EvenSplit&#160;</td><td class="fielddoc"><p>Split facet budget evenly between all meshes in a scene. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9c97015695acc557d64d2ce87b74994eaa066663568662538e77a0c1a048eecf9" name="gga9c97015695acc557d64d2ce87b74994eaa066663568662538e77a0c1a048eecf9"></a>RelativeToMeshArea&#160;</td><td class="fielddoc"><p>Allocate facet budget according to the mesh area in the scene. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9c97015695acc557d64d2ce87b74994ea9ba400af48b18bd6935f7bf09a629e2d" name="gga9c97015695acc557d64d2ce87b74994ea9ba400af48b18bd6935f7bf09a629e2d"></a>RelativeToNumFacets&#160;</td><td class="fielddoc"><p>Allocate facet budget according to the mesh number of facets. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga9c97015695acc557d64d2ce87b74994eafda39cc5b167799979a72d7ebb73171e" name="gga9c97015695acc557d64d2ce87b74994eafda39cc5b167799979a72d7ebb73171e"></a>Synchronized&#160;</td><td class="fielddoc"><p>Synchronize simplification between multiple meshes in a scene by computing a conservative threshold on the QEF error of all edges in the scene. </p>
+<p>This option gives the best result in terms of facet budget allocation, but is a bit slower than other options. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga1cfbb86d542665b709608fed403b9fa7" name="ga1cfbb86d542665b709608fed403b9fa7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1cfbb86d542665b709608fed403b9fa7">&#9670;&#160;</a></span>UninstantiatedMeshesStrategy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga1cfbb86d542665b709608fed403b9fa7">UninstantiatedMeshesStrategy</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/RemeshingOptions.h&gt;</code></p>
+
+<p>Strategy for processing meshes without instances in a scene. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga1cfbb86d542665b709608fed403b9fa7a6adf97f83acf6453d4a6a4b1070f3754" name="gga1cfbb86d542665b709608fed403b9fa7a6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"><p>Use backend-specific default behavior. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1cfbb86d542665b709608fed403b9fa7a72ef2b9b6965d078e3c7f95487a82d1c" name="gga1cfbb86d542665b709608fed403b9fa7a72ef2b9b6965d078e3c7f95487a82d1c"></a>Skip&#160;</td><td class="fielddoc"><p>Skip meshes with zero instances, leaving the original in the output scene. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga1cfbb86d542665b709608fed403b9fa7a189c7fe98a47f83133560f401a704bcc" name="gga1cfbb86d542665b709608fed403b9fa7a189c7fe98a47f83133560f401a704bcc"></a>ReplaceWithEmpty&#160;</td><td class="fielddoc"><p>Replace meshes with zero instances with an empty mesh instead. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ga6bd3a96927a47046f06d73049da97986" name="ga6bd3a96927a47046f06d73049da97986"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6bd3a96927a47046f06d73049da97986">&#9670;&#160;</a></span>cast()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename ToScalar, typename ToIndex, typename FromScalar, typename FromIndex, size_t Dimension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; ToScalar, ToIndex, Dimension &gt; cast </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">scene::SimpleScene</a>&lt; FromScalar, FromIndex, Dimension &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>source_scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1_attribute_filter.html">AttributeFilter</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>convertible_attributes</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::string &gt; *</td>          <td class="paramname"><span class="paramname"><em>converted_attributes_names</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/cast.h&gt;</code></p>
+
+<p>Cast a simple scene to different scalar and/or index types, preserving mesh and instance order. </p>
+<p>Instance transforms are converted to ToScalar and instance user data is copied unchanged.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">source_scene</td><td>Input scene. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">convertible_attributes</td><td>Filter selecting which non-reserved mesh attributes may change type; unselected attributes retain their type. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">converted_attributes_names</td><td>Optional list of non-reserved attribute names converted to a different type. When supplied, every mesh must produce the same ordered list or a runtime assertion fails. Unchanged when the scene contains no meshes.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">ToScalar</td><td>Scalar type of the output scene. </td></tr>
+    <tr><td class="paramname">ToIndex</td><td>Index type of the output scene. </td></tr>
+    <tr><td class="paramname">FromScalar</td><td>Scalar type of the input scene. </td></tr>
+    <tr><td class="paramname">FromIndex</td><td>Index type of the input scene. </td></tr>
+    <tr><td class="paramname">Dimension</td><td>Scene dimension.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Output scene. </dd></dl>
+
+</div>
+</div>
+<a id="ga34693529fb3347ce750e4a5d7c73668e" name="ga34693529fb3347ce750e4a5d7c73668e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga34693529fb3347ce750e4a5d7c73668e">&#9670;&#160;</a></span>compute_mesh_weights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; compute_mesh_weights </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ga9c97015695acc557d64d2ce87b74994e">FacetAllocationStrategy</a></td>          <td class="paramname"><span class="paramname"><em>facet_allocation_strategy</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/compute_mesh_weights.h&gt;</code></p>
+
+<p>Computes one weight per source mesh, indexed by mesh index. </p>
+<p>EvenSplit includes all meshes equally. RelativeToNumFacets uses each source mesh's facet count, independent of instances. RelativeToMeshArea uses the maximum transformed surface area over each mesh's instances; a mesh without instances has zero area weight. Synchronized gives the best facet budget allocation but is not weight-based: it is handled directly by the remeshing backends, and passing it to this function throws a std::runtime_error.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scene</td><td>Input scene. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">facet_allocation_strategy</td><td>Strategy used to compute the weights distribution.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Scalar type of scene. </td></tr>
+    <tr><td class="paramname">Index</td><td>Index type of scene. </td></tr>
+    <tr><td class="paramname">Dimension</td><td>Dimension value of scene.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Weights in [0, 1], normalized to sum to one when the total weight is positive. If all areas or facet counts are zero, the corresponding strategy returns all zeros. An empty scene returns an empty vector.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the strategy is FacetAllocationStrategy::Synchronized. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga6fa97550a48f13dbe7f3137028b625a1" name="ga6fa97550a48f13dbe7f3137028b625a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6fa97550a48f13dbe7f3137028b625a1">&#9670;&#160;</a></span>filter_instances()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; filter_instances </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classlagrange_1_1function__ref.html">function_ref</a>&lt; bool(detail::type_identity_t&lt; Index &gt;, detail::type_identity_t&lt; Index &gt;)&gt;</td>          <td class="paramname"><span class="paramname"><em>keep</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/filter_instances.h&gt;</code></p>
+
+<p>Build a new SimpleScene keeping only instances for which <code>keep(mesh_index, instance_index)</code> returns true. </p>
+<p>Meshes with no remaining instances are dropped; mesh indices are compacted. Retained meshes and instances preserve their relative order, transforms, attributes, and user data. Each retained instance's mesh index is updated to refer to the compacted mesh list.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scene</td><td>Input scene. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">keep</td><td>Predicate receiving the input mesh index and the instance index local to that mesh, called once per instance in mesh-major order.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The filtered scene.</dd></dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Mesh index type. </td></tr>
+    <tr><td class="paramname">Dimension</td><td>Spatial dimension of the scene. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga51b9798863603b878cdb7eff476319ee" name="ga51b9798863603b878cdb7eff476319ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga51b9798863603b878cdb7eff476319ee">&#9670;&#160;</a></span>mesh_to_scene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; mesh_to_scene </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_convert.h&gt;</code></p>
+
+<p>Converts a single mesh into a scene with a single identity instance of the input mesh. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>Input mesh to convert.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Input mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Input mesh index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Scene containing the input mesh. </dd></dl>
+
+</div>
+</div>
+<a id="ga56e1615046607709bd72240d2de2f927" name="ga56e1615046607709bd72240d2de2f927"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga56e1615046607709bd72240d2de2f927">&#9670;&#160;</a></span>meshes_to_scene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; meshes_to_scene </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>meshes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_convert.h&gt;</code></p>
+
+<p>Converts a list of meshes into a scene with a single identity instance of each input mesh. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">meshes</td><td>Input meshes to convert.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Input mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Input mesh index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Scene containing the input meshes. </dd></dl>
+
+</div>
+</div>
+<a id="gaeb00a60a2a77a52e8ee72fe4a779de8b" name="gaeb00a60a2a77a52e8ee72fe4a779de8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaeb00a60a2a77a52e8ee72fe4a779de8b">&#9670;&#160;</a></span>scene_to_mesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; scene_to_mesh </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>transform_options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>preserve_attributes</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_convert.h&gt;</code></p>
+
+<p>Converts a scene into a concatenated mesh with all the transforms applied. </p>
+<p>Only mesh instances are included; uninstantiated meshes are omitted. Instance transforms are accumulated along each node's parent chain. See scene_to_meshes_and_materials() for material attribute conventions.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scene</td><td>Scene to convert. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">transform_options</td><td>Options to use when applying mesh transformations. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">preserve_attributes</td><td>Preserve shared attributes and map them to the output mesh.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Input scene scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Input scene index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Concatenated mesh. </dd></dl>
+
+</div>
+</div>
+<a id="ga9b88938ebf276ef06505d730c31a2a33" name="ga9b88938ebf276ef06505d730c31a2a33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9b88938ebf276ef06505d730c31a2a33">&#9670;&#160;</a></span>scene_to_meshes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt; scene_to_meshes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>transform_options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_convert.h&gt;</code></p>
+
+<p>Converts a scene into a list of meshes with all the transforms applied. </p>
+<p>Outputs follow node index order, then instance order within each node. All nodes are visited, regardless of membership in <code>Scene::root_nodes</code>; meshes without instances are omitted. See scene_to_meshes_and_materials() for material attribute conventions.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scene</td><td>Scene to convert. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">transform_options</td><td>Options to use when applying mesh transformations.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Input scene scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Input scene index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>List of meshes with transforms applied. Each mesh carries a <code>material_id</code> facet attribute (see <a class="el" href="structlagrange_1_1_attribute_name.html#a684f770f2cc5ec13c7f32d1a4b3a50ef">material_id</a>) whose values are global indices into <code>Scene::materials</code>. Facets with no associated material are marked with <code>invalid&lt;Index&gt;()</code>. </dd></dl>
+
+</div>
+</div>
+<a id="gab749e0576c5189f84005cf6cd9241244" name="gab749e0576c5189f84005cf6cd9241244"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab749e0576c5189f84005cf6cd9241244">&#9670;&#160;</a></span>scene_to_simple_scene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; scene_to_simple_scene </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_convert.h&gt;</code></p>
+
+<p>Converts a Scene into a SimpleScene. </p>
+<p>Each mesh instance in every node becomes a MeshInstance with the accumulated world transform. All source meshes are copied in index order, including meshes without instances. Materials and other scene metadata (images, textures, cameras, lights) are not preserved. Mesh attributes are copied unchanged, including any instance-local <code>material_id</code> values.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scene</td><td>Input scene to convert.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Mesh index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>SimpleScene containing all mesh instances from the scene. </dd></dl>
+
+</div>
+</div>
+<a id="gaa0f262159c42253594a399a7f9d79055" name="gaa0f262159c42253594a399a7f9d79055"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa0f262159c42253594a399a7f9d79055">&#9670;&#160;</a></span>simple_scene_to_scene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; simple_scene_to_scene </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>simple_scene</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_convert.h&gt;</code></p>
+
+<p>Converts a SimpleScene into a Scene. </p>
+<p>Each mesh instance becomes a node with the instance transform, converted to single precision. All instance nodes are direct children of a single root node. All source meshes are copied in index order, including meshes without instances. Instance user data is not preserved, and no scene materials are created.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">simple_scene</td><td>Input simple scene to convert.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Mesh index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Scene containing the meshes and instances from the SimpleScene. </dd></dl>
+
+</div>
+</div>
+<a id="ga3372b73d7b0be57f1954c9a9cbe0498e" name="ga3372b73d7b0be57f1954c9a9cbe0498e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3372b73d7b0be57f1954c9a9cbe0498e">&#9670;&#160;</a></span>scene_to_meshes_and_materials()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlagrange_1_1scene_1_1_meshes_and_materials_result.html">MeshesAndMaterialsResult</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; scene_to_meshes_and_materials </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>transform_options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_convert.h&gt;</code></p>
+
+<p>Converts a scene into a list of meshes with all the transforms applied and a list of material IDs. </p>
+<p>In addition to the per-mesh <code>material_ids</code> list, every output mesh is given a <code>material_id</code> facet attribute holding the global scene material index used by each facet, so that the facet-to-material assignment is preserved even when a single mesh uses multiple materials.</p>
+<p>Outputs follow node index order, then instance order within each node. All nodes are visited, regardless of membership in <code>Scene::root_nodes</code>; meshes without instances are omitted.</p>
+<p><b>Convention for existing <code>material_id</code> attributes:</b> If an input mesh already carries a <code>material_id</code> facet attribute, its values are interpreted as <em>instance-local</em> indices into the corresponding <code>SceneMeshInstance::materials</code> list. Because instances are flattened and meshes are duplicated, this function remaps them to global <code>Scene::materials</code> indices on output.</p>
+<p>The existing attribute must have one channel and be facet-associated; its values are cast to <code>Index</code>. Invalid local slots or scene material indices become <code>invalid&lt;Index&gt;()</code>. If no attribute exists, every facet uses the first listed material, or <code>invalid&lt;Index&gt;()</code> if no valid first material is available.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scene</td><td>Scene to convert. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">transform_options</td><td>Options to use when applying mesh transformations.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Input scene scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Input scene index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A result containing one globally transformed mesh per scene mesh instance and a parallel list of material-ID lists. <code>material_ids[i]</code> is the instance's unchanged <code>SceneMeshInstance::materials</code> list for <code>meshes[i]</code>, with IDs referring to <code>Scene::materials</code>; lists are not deduplicated or validated. </dd></dl>
+
+</div>
+</div>
+<a id="gaaa909c3a7f394ad87d0f95fc5aa1ca57" name="gaaa909c3a7f394ad87d0f95fc5aa1ca57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaa909c3a7f394ad87d0f95fc5aa1ca57">&#9670;&#160;</a></span>add_child() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void add_child </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structlagrange_1_1scene_1_1_node.html">Node</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>node</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a></td>          <td class="paramname"><span class="paramname"><em>child_index</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_utils.h&gt;</code></p>
+
+<p>Appends an existing node index to node.children. </p>
+<p>Does not update the child's parent or the scene's root_nodes. Prefer Scene::add_child() to maintain both sides of the relationship. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000023">Deprecated</a></b></dt><dd>Use Scene::add_child instead. </dd></dl>
+
+</div>
+</div>
+<a id="ga29d27a87bd42450cb385d13dede91931" name="ga29d27a87bd42450cb385d13dede91931"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga29d27a87bd42450cb385d13dede91931">&#9670;&#160;</a></span>add_child() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a> add_child </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structlagrange_1_1scene_1_1_node.html">Node</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>node</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structlagrange_1_1scene_1_1_node.html">Node</a></td>          <td class="paramname"><span class="paramname"><em>child</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_utils.h&gt;</code></p>
+
+<p>Adds a node to scene.nodes and appends its index to node.children. </p>
+<p>Does not set child.parent or update root_nodes. The node reference must remain valid while scene.nodes grows. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000024">Deprecated</a></b></dt><dd>Use Scene::add_child instead. </dd></dl>
+
+</div>
+</div>
+<a id="gad0da72e9758a0c38f491f3b3659d6b6b" name="gad0da72e9758a0c38f491f3b3659d6b6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad0da72e9758a0c38f491f3b3659d6b6b">&#9670;&#160;</a></span>add_mesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a> add_mesh </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_utils.h&gt;</code></p>
+
+<p>Adds a mesh to the scene and returns its index. </p>
+<p>Does not create a node or mesh instance. </p><dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000025">Deprecated</a></b></dt><dd>Use Scene::add instead. </dd></dl>
+
+</div>
+</div>
+<a id="ga64e13a43d04b0aae5334cd2394efb68f" name="ga64e13a43d04b0aae5334cd2394efb68f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga64e13a43d04b0aae5334cd2394efb68f">&#9670;&#160;</a></span>compute_global_node_transform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Affine3f compute_global_node_transform </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1scene_1_1_scene.html">Scene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#gac2ca6d951c61e46074af509b60daf304">ElementId</a></td>          <td class="paramname"><span class="paramname"><em>node_idx</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_utils.h&gt;</code></p>
+
+<p>Computes the node-to-world transform by multiplying local transforms along the parent chain. </p>
+<p>The chain must be acyclic and contain valid node indices, ending at invalid_element. Passing invalid_element returns identity. Recomputes the chain on each call; root_nodes is not used. </p>
+
+</div>
+</div>
+<a id="gaa258c99151e9636347e30c8183bca7f9" name="gaa258c99151e9636347e30c8183bca7f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa258c99151e9636347e30c8183bca7f9">&#9670;&#160;</a></span>camera_view_transform() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Affine3f camera_view_transform </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1scene_1_1_camera.html">Camera</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>camera</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Affine3f &amp;</td>          <td class="paramname"><span class="paramname"><em>world_from_local</em></span><span class="paramdefsep"> = </span><span class="paramdefval">Eigen::Affine3f::Identity()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_utils.h&gt;</code></p>
+
+<p>Computes the (extrinsic) view matrix transform (world space -&gt; camera space). </p>
+<p>Following glTF 2.0 §3.10.2, the view matrix is derived from the node's global transform with scaling ignored. This overload extracts the closest proper rotation from the linear part of <code class="param">world_from_local</code> via polar decomposition (SVD), correctly handling scale and shear. For scale-free transforms, prefer the Isometry3f overload to avoid the SVD cost. The camera's position and look_at target are expressed in node-local coordinates. Camera space looks along negative Z with positive Y up.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">camera</td><td>Camera object. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">world_from_local</td><td>Local -&gt; world transform of the node containing the camera instance. Any scale/shear component is stripped before use.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The view transform mapping world space -&gt; camera space. </dd></dl>
+
+</div>
+</div>
+<a id="gab33fac209bf7550ccf96ef940050862c" name="gab33fac209bf7550ccf96ef940050862c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab33fac209bf7550ccf96ef940050862c">&#9670;&#160;</a></span>camera_view_transform() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Affine3f camera_view_transform </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1scene_1_1_camera.html">Camera</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>camera</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Isometry3f &amp;</td>          <td class="paramname"><span class="paramname"><em>world_from_local</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_utils.h&gt;</code></p>
+
+<p>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.Overload accepting an isometry (rotation + translation, no scale). </p>
+<p>Use this when the transform is known to have no scale component, to skip the SVD decomposition.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">camera</td><td>Camera object. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">world_from_local</td><td>Local -&gt; world transform of the node containing the camera instance.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The view transform mapping world space -&gt; camera space. </dd></dl>
+
+</div>
+</div>
+<a id="ga666bf41e9d01d035543058d808b7fd9e" name="ga666bf41e9d01d035543058d808b7fd9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga666bf41e9d01d035543058d808b7fd9e">&#9670;&#160;</a></span>camera_projection_transform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Projective3f camera_projection_transform </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1scene_1_1_camera.html">Camera</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>camera</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_utils.h&gt;</code></p>
+
+<p>Computes the intrinsic projection transform from camera space to OpenGL-style clip space. </p>
+<p>After perspective division, the near and far planes map to Z = -1 and Z = 1, respectively.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">camera</td><td>Camera with positive aspect ratio and near-plane distance. Perspective cameras require a field of view in (0, pi); an absent far plane means infinite depth. Orthographic cameras require positive orthographic_width and a far plane. A finite far-plane distance must exceed the near plane.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The projection transform mapping camera space -&gt; clip space. </dd></dl>
+
+</div>
+</div>
+<a id="ga495b6d1c8886f6aaa05819c20431572d" name="ga495b6d1c8886f6aaa05819c20431572d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga495b6d1c8886f6aaa05819c20431572d">&#9670;&#160;</a></span>convert_texcoord_uv_st()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void convert_texcoord_uv_st </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__group-surfacemesh-attr.html#ga4d115376c2c766084ef808c837348fc3">AttributeId</a></td>          <td class="paramname"><span class="paramname"><em>attribute_id</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="group__group-utils-misc.html#ga6c3e5aabde25a440beb7fc174ab081df">invalid</a>&lt;<a class="el" href="group__group-surfacemesh-attr.html#ga4d115376c2c766084ef808c837348fc3">AttributeId</a>&gt;()</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/scene_utils.h&gt;</code></p>
+
+<p>Flips the second texture-coordinate component in place: (u, v) -&gt; (u, 1 - v). </p>
+<p>This operation is its own inverse and is used by glTF I/O to convert texture conventions. Selected attributes must have two channels. For indexed attributes, only the value table is modified; indices are unchanged.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Scene mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Scene mesh index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">mesh</td><td>The mesh to modify. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">attribute_id</td><td>Attribute to change, regardless of usage. By default selects all attributes with AttributeUsage::UV. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaaa5b3f952d4d6a36fafc439cb1b1726e" name="gaaa5b3f952d4d6a36fafc439cb1b1726e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaaa5b3f952d4d6a36fafc439cb1b1726e">&#9670;&#160;</a></span>simple_scene_bbox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::AlignedBox&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, static_cast&lt; int &gt;(Dimension)&gt; simple_scene_bbox </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/simple_scene_bbox.h&gt;</code></p>
+
+<p>Compute the axis-aligned bounding box of all instantiated mesh vertices in a simple scene. </p>
+<p>Each mesh is transformed independently by each of its instance transformations. Meshes without instances do not contribute to the bounding box. If the scene contains no instantiated vertices, the returned bounding box is empty.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scene</td><td>Input scene.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Scene scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Scene index type. </td></tr>
+    <tr><td class="paramname">Dimension</td><td>Spatial dimension of the scene. Must be 2 or 3.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The axis-aligned bounding box of all transformed instance vertices. </dd></dl>
+
+</div>
+</div>
+<a id="ga66fa0999567e4ef0a528bd9d68d844f5" name="ga66fa0999567e4ef0a528bd9d68d844f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga66fa0999567e4ef0a528bd9d68d844f5">&#9670;&#160;</a></span>mesh_to_simple_scene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;size_t Dimension = 3, typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; mesh_to_simple_scene </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt;</td>          <td class="paramname"><span class="paramname"><em>mesh</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/simple_scene_convert.h&gt;</code></p>
+
+<p>Converts a single mesh into a simple scene with a single identity instance of the input mesh. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mesh</td><td>Input mesh, whose dimension must equal <code class="param">Dimension</code>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Dimension</td><td>Output scene dimension. </td></tr>
+    <tr><td class="paramname">Scalar</td><td>Input mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Input mesh index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Simple scene containing the input mesh. </dd></dl>
+
+</div>
+</div>
+<a id="ga3616cd8191f237f266c3f1e86da9bf6e" name="ga3616cd8191f237f266c3f1e86da9bf6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3616cd8191f237f266c3f1e86da9bf6e">&#9670;&#160;</a></span>meshes_to_simple_scene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;size_t Dimension = 3, typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; meshes_to_simple_scene </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>meshes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/simple_scene_convert.h&gt;</code></p>
+
+<p>Converts a list of meshes into a simple scene with a single identity instance of each input mesh. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">meshes</td><td>Input meshes, each of dimension <code class="param">Dimension</code>, retained in input order.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Dimension</td><td>Output scene dimension. </td></tr>
+    <tr><td class="paramname">Scalar</td><td>Input mesh scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Input mesh index type.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Simple scene containing the input meshes. </dd></dl>
+
+</div>
+</div>
+<a id="ga3c7e145285c7cafb3867b9d6037026fe" name="ga3c7e145285c7cafb3867b9d6037026fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3c7e145285c7cafb3867b9d6037026fe">&#9670;&#160;</a></span>simple_scene_to_mesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; simple_scene_to_mesh </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>transform_options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>preserve_attributes</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/simple_scene_convert.h&gt;</code></p>
+
+<p>Concatenates all mesh instances with their transforms applied. </p>
+<p>Meshes without instances are omitted; each instance contributes a separate copy of its source mesh.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scene</td><td>Scene to convert. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">transform_options</td><td>Options to use when applying mesh transformations. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">preserve_attributes</td><td>Preserve shared attributes and map them to the output mesh.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Input scene scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Input scene index type. </td></tr>
+    <tr><td class="paramname">Dimension</td><td>Input scene dimension.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Concatenated mesh. </dd></dl>
+
+</div>
+</div>
+<a id="ga44f82990f27b18612deeaa5b269c5cca" name="ga44f82990f27b18612deeaa5b269c5cca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga44f82990f27b18612deeaa5b269c5cca">&#9670;&#160;</a></span>simple_scene_to_meshes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classlagrange_1_1_surface_mesh.html">SurfaceMesh</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index &gt; &gt; simple_scene_to_meshes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlagrange_1_1scene_1_1_simple_scene.html">SimpleScene</a>&lt; <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, Index, Dimension &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scene</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlagrange_1_1_transform_options.html">TransformOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>transform_options</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/scene/simple_scene_convert.h&gt;</code></p>
+
+<p>Converts each mesh instance into a mesh with its transform applied. </p>
+<p>Meshes without instances are omitted. The input scene is not modified.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">scene</td><td>Scene to convert. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">transform_options</td><td>Options to use when applying mesh transformations.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Scalar</td><td>Input scene scalar type. </td></tr>
+    <tr><td class="paramname">Index</td><td>Input scene index type. </td></tr>
+    <tr><td class="paramname">Dimension</td><td>Input scene dimension.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>One transformed mesh per instance, ordered by source mesh index, then local instance index. Instance user data is not included. </dd></dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

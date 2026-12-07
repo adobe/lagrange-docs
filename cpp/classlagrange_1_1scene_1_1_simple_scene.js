@@ -16,6 +16,6 @@ var classlagrange_1_1scene_1_1_simple_scene =
     [ "add_instance", "classlagrange_1_1scene_1_1_simple_scene.html#aee865214b169909469888a928e60b0f5", null ],
     [ "foreach_instances_for_mesh", "classlagrange_1_1scene_1_1_simple_scene.html#a5c2b4d94c8052010d3b068ff661771af", null ],
     [ "foreach_instances", "classlagrange_1_1scene_1_1_simple_scene.html#a603481ebb7e4221af817562fe98e0171", null ],
-    [ "m_meshes", "classlagrange_1_1scene_1_1_simple_scene.html#a942aa050392e89d1c2cfe006dde7d5e2", null ],
-    [ "m_instances", "classlagrange_1_1scene_1_1_simple_scene.html#a7be28437e7ccc9c3b84e2ced1faba164", null ]
+    [ "m_meshes", "classlagrange_1_1scene_1_1_simple_scene.html#ab5c8f6a992d5acdeee1d66fd870979dd", null ],
+    [ "m_instances", "classlagrange_1_1scene_1_1_simple_scene.html#a6beaadc109d486fcce8f3833c7b94fbb", null ]
 ];

@@ -198,7 +198,7 @@ $(function(){initNavTree('legacy_2mesh__to__volume_8h_source.html',''); initResi
 </div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> MeshType, <span class="keyword">typename</span> Gr<span class="keywordtype">id</span>Type = openvdb::FloatGr<span class="keywordtype">id</span>&gt;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="keyword">auto</span> mesh_to_volume(<span class="keyword">const</span> MeshType&amp; mesh, <span class="keywordtype">double</span> voxel_size) -&gt; <span class="keyword">typename</span> GridType::Ptr</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><span class="keyword">auto</span> <a class="code hl_function" href="group__module-volume.html#gaadd383498b302cec6f6b9efcb58bd8b7">mesh_to_volume</a>(<span class="keyword">const</span> MeshType&amp; mesh, <span class="keywordtype">double</span> voxel_size) -&gt; <span class="keyword">typename</span> GridType::Ptr</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>{</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keyword">static_assert</span>(MeshTrait&lt;MeshType&gt;::is_mesh(), <span class="stringliteral">&quot;Input type is not Mesh&quot;</span>);</div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
@@ -227,6 +227,7 @@ $(function(){initNavTree('legacy_2mesh__to__volume_8h_source.html',''); initResi
 <div class="ttc" id="aclasslagrange_1_1volume_1_1legacy_1_1_mesh_adapter_html_aea02a94cdb9e9cecdf097605d9cd8c09"><div class="ttname"><a href="classlagrange_1_1volume_1_1legacy_1_1_mesh_adapter.html#aea02a94cdb9e9cecdf097605d9cd8c09">lagrange::volume::legacy::MeshAdapter::getIndexSpacePoint</a></div><div class="ttdeci">void getIndexSpacePoint(size_t f, size_t lv, openvdb::Vec3d &amp;pos) const</div><div class="ttdoc">Return a vertex position in the grid index space.</div><div class="ttdef"><b>Definition</b> mesh_to_volume.h:71</div></div>
 <div class="ttc" id="agroup__group-logger_html_ga84167f554a5d7594c0ba4ae760f31599"><div class="ttname"><a href="group__group-logger.html#ga84167f554a5d7594c0ba4ae760f31599">lagrange::logger</a></div><div class="ttdeci">spdlog::logger &amp; logger()</div><div class="ttdoc">Retrieves the current logger.</div><div class="ttdef"><b>Definition</b> Logger.cpp:40</div></div>
 <div class="ttc" id="agroup__group-surfacemesh-utils_html_gab7596be540e8db5808abc8c322fd7460"><div class="ttname"><a href="group__group-surfacemesh-utils.html#gab7596be540e8db5808abc8c322fd7460">lagrange::cast</a></div><div class="ttdeci">SurfaceMesh&lt; ToScalar, ToIndex &gt; cast(const SurfaceMesh&lt; FromScalar, FromIndex &gt; &amp;source_mesh, const AttributeFilter &amp;convertible_attributes={}, std::vector&lt; std::string &gt; *converted_attributes_names=nullptr)</div><div class="ttdoc">Cast a mesh to a mesh of different scalar and/or index type.</div></div>
+<div class="ttc" id="agroup__module-volume_html_gaadd383498b302cec6f6b9efcb58bd8b7"><div class="ttname"><a href="group__module-volume.html#gaadd383498b302cec6f6b9efcb58bd8b7">lagrange::volume::mesh_to_volume</a></div><div class="ttdeci">auto mesh_to_volume(const SurfaceMesh&lt; Scalar, Index &gt; &amp;mesh, const MeshToVolumeOptions &amp;options={}) -&gt; typename Grid&lt; GridScalar &gt;::Ptr</div><div class="ttdoc">Converts a mesh to an OpenVDB sparse voxel grid.</div><div class="ttdef"><b>Definition</b> mesh_to_volume.cpp:101</div></div>
 <div class="ttc" id="anamespacelagrange_html"><div class="ttname"><a href="namespacelagrange.html">lagrange</a></div><div class="ttdoc">Main namespace for Lagrange.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -234,7 +235,7 @@ $(function(){initNavTree('legacy_2mesh__to__volume_8h_source.html',''); initResi
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_1d1ff0452e52df8ea11f58e7137b0f92.html">lagrange</a></li><li class="navelem"><a class="el" href="dir_d327f035e7d6209a4b4aa03c51acf42d.html">volume</a></li><li class="navelem"><a class="el" href="dir_771f8260b065049c4b64b1e2ec281b57.html">legacy</a></li><li class="navelem"><b>mesh_to_volume.h</b></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

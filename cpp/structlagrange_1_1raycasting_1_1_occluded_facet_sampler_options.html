@@ -129,7 +129,7 @@ $(function(){initNavTree('structlagrange_1_1raycasting_1_1_occluded_facet_sample
 </div><!--header-->
 <div class="contents">
 
-<p>Options for OccludedFacetSampler.  
+<p>Options for occluded-facet visibility sampling.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="remove__occluded__facets_8h_source.html">lagrange/raycasting/remove_occluded_facets.h</a>&gt;</code></p>
@@ -143,15 +143,23 @@ Public Attributes</h2></td></tr>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>size_influence</b> = 0.5</td></tr>
 <tr class="memdesc:a21cbe997171f6bd6cf609654eb309e45"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much a facet size counts toward keeping it. <code>0</code> = size-independent, <code>1</code> = area-weighted. <br /></td></tr>
 <tr class="separator:a21cbe997171f6bd6cf609654eb309e45"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afcfbedec6ebde62c6a091ce335836ef1" id="r_afcfbedec6ebde62c6a091ce335836ef1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcfbedec6ebde62c6a091ce335836ef1">threshold</a> = 5e-06</td></tr>
-<tr class="memdesc:afcfbedec6ebde62c6a091ce335836ef1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keep-threshold for <code>M = mean_visibility * (area_f / mean_face_area)^size_influence</code>.  <br /></td></tr>
-<tr class="separator:afcfbedec6ebde62c6a091ce335836ef1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8c98cc73d232c563bfa868a0f0695fc" id="r_ad8c98cc73d232c563bfa868a0f0695fc"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8c98cc73d232c563bfa868a0f0695fc">max_visibility_threshold</a> = 5e-06</td></tr>
+<tr class="memdesc:ad8c98cc73d232c563bfa868a0f0695fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Early-keep sampling retirement cutoff on the size-weighted visibility measure <code>M = mean_visibility * (area_f / mean_face_area)^size_influence</code>.  <br /></td></tr>
+<tr class="separator:ad8c98cc73d232c563bfa868a0f0695fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7619dbfb4848e968def6ecee4c0ecb24" id="r_a7619dbfb4848e968def6ecee4c0ecb24"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7619dbfb4848e968def6ecee4c0ecb24">confidence</a> = 0.9</td></tr>
 <tr class="memdesc:a7619dbfb4848e968def6ecee4c0ecb24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-facet confidence for anytime-valid early-keep retirement.  <br /></td></tr>
 <tr class="separator:a7619dbfb4848e968def6ecee4c0ecb24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33e86a40d7b095182af1c99e7e78e509" id="r_a33e86a40d7b095182af1c99e7e78e509"><td class="memItemLeft" align="right" valign="top"><a id="a33e86a40d7b095182af1c99e7e78e509" name="a33e86a40d7b095182af1c99e7e78e509"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>num_rays</b> = 1600000000ULL</td></tr>
+<tr class="memdesc:a33e86a40d7b095182af1c99e7e78e509"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total ray budget. If 0, a non-null cancellation flag is required. <br /></td></tr>
+<tr class="separator:a33e86a40d7b095182af1c99e7e78e509"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6eac282097305a7910913b7e171d924" id="r_ab6eac282097305a7910913b7e171d924"><td class="memItemLeft" align="right" valign="top"><a id="ab6eac282097305a7910913b7e171d924" name="ab6eac282097305a7910913b7e171d924"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>batch_size</b> = 50000000ULL</td></tr>
+<tr class="memdesc:ab6eac282097305a7910913b7e171d924"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rays per batch. Cancellation and progress are checked at batch boundaries. <br /></td></tr>
+<tr class="separator:ab6eac282097305a7910913b7e171d924"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Options for OccludedFacetSampler. </p>
+<div class="textblock"><p>Options for occluded-facet visibility sampling. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="abb340bea3a4d57ec3a5daa6bc1d6ecba" name="abb340bea3a4d57ec3a5daa6bc1d6ecba"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abb340bea3a4d57ec3a5daa6bc1d6ecba">&#9670;&#160;</a></span>adaptive</h2>
@@ -170,20 +178,20 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>size_influence</b> 
 
 </div>
 </div>
-<a id="afcfbedec6ebde62c6a091ce335836ef1" name="afcfbedec6ebde62c6a091ce335836ef1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afcfbedec6ebde62c6a091ce335836ef1">&#9670;&#160;</a></span>threshold</h2>
+<a id="ad8c98cc73d232c563bfa868a0f0695fc" name="ad8c98cc73d232c563bfa868a0f0695fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8c98cc73d232c563bfa868a0f0695fc">&#9670;&#160;</a></span>max_visibility_threshold</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">double threshold = 5e-06</td>
+          <td class="memname">double max_visibility_threshold = 5e-06</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Keep-threshold for <code>M = mean_visibility * (area_f / mean_face_area)^size_influence</code>. </p>
-<p>A facet is kept when <code>M &gt;= threshold</code>. </p>
+<p>Early-keep sampling retirement cutoff on the size-weighted visibility measure <code>M = mean_visibility * (area_f / mean_face_area)^size_influence</code>. </p>
+<p>Also bounds the subsequent filter's visibility_threshold, not the facet's measure. </p>
 
 </div>
 </div>
@@ -213,7 +221,7 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>size_influence</b> 
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacelagrange.html">lagrange</a></li><li class="navelem"><a class="el" href="namespacelagrange_1_1raycasting.html">raycasting</a></li><li class="navelem"><a class="el" href="structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html">OccludedFacetSamplerOptions</a></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

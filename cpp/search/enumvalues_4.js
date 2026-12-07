@@ -8,8 +8,10 @@ var searchData=
   ['edgeonly_5',['EdgeOnly',['../group__module-subdivision.html#gga4189a9f8863a8107f9686281bdbe9364a45617d4a3cb846d3bf2fda69d7d00c06',1,'lagrange::subdivision']]],
   ['error_6',['Error',['../namespacelagrange.html#af15e960c877b7516935402a9080b7e1aa902b0d55fddef6f8d651fe1035b7d4bd',1,'lagrange']]],
   ['errorifexternal_7',['ErrorIfExternal',['../group__group-surfacemesh-attr.html#gga790f065d45f011268208d588a8251846a9e7163ae7c790d007e084e24693b2303',1,'lagrange::ErrorIfExternal'],['../group__group-surfacemesh-attr.html#gga4dfaa0766598cfdf33ee2a4a8288f9f0a9e7163ae7c790d007e084e24693b2303',1,'lagrange::ErrorIfExternal'],['../group__group-surfacemesh-attr.html#gga4ffa0a4eff5003941fab38ce5e9fd3e6a9e7163ae7c790d007e084e24693b2303',1,'lagrange::ErrorIfExternal'],['../group__group-surfacemesh-attr.html#gga7f5c3f54af0c081c331ab314f6e8813da9e7163ae7c790d007e084e24693b2303',1,'lagrange::ErrorIfExternal']]],
-  ['errorifreadonly_8',['ErrorIfReadOnly',['../group__group-surfacemesh-attr.html#ggae33502272f9bf0b7ca929b1418472853a61eb7df0ff95cbd596ba2a4c7ee06b32',1,'lagrange']]],
-  ['errorifreserved_9',['ErrorIfReserved',['../group__group-surfacemesh-attr.html#gga3c6b1487bdfd6da7e65b5d05c9d45537afc443f72fcb562a73b40af34ddb599a3',1,'lagrange::ErrorIfReserved'],['../group__group-surfacemesh-attr.html#ggaa5f89459aeed8658ab8daf64e9b570e9afc443f72fcb562a73b40af34ddb599a3',1,'lagrange::ErrorIfReserved']]],
-  ['exactmatchonly_10',['ExactMatchOnly',['../structlagrange_1_1io_1_1_save_options.html#a0499c692f6cd7738a8051378e29f122ca6fc92a44e2922b9f272a831ad7181ded',1,'lagrange::io::SaveOptions']]],
-  ['exterior_11',['Exterior',['../group__module-raycasting.html#gga11f6a306cbbe434415ce7498b22290e3ad9b3dceaf520ba1fa45c371c498c6baf',1,'lagrange::raycasting']]]
+  ['errorifmultiple_8',['ErrorIfMultiple',['../group__module-xatlas.html#gga373c9e15af5ca5f7c8a1f462397d6100a09f7e9ec7bf1ac72e9f41f9d2009f12b',1,'lagrange::xatlas']]],
+  ['errorifreadonly_9',['ErrorIfReadOnly',['../group__group-surfacemesh-attr.html#ggae33502272f9bf0b7ca929b1418472853a61eb7df0ff95cbd596ba2a4c7ee06b32',1,'lagrange']]],
+  ['errorifreserved_10',['ErrorIfReserved',['../group__group-surfacemesh-attr.html#gga3c6b1487bdfd6da7e65b5d05c9d45537afc443f72fcb562a73b40af34ddb599a3',1,'lagrange::ErrorIfReserved'],['../group__group-surfacemesh-attr.html#ggaa5f89459aeed8658ab8daf64e9b570e9afc443f72fcb562a73b40af34ddb599a3',1,'lagrange::ErrorIfReserved']]],
+  ['evensplit_11',['EvenSplit',['../group__module-scene.html#gga9c97015695acc557d64d2ce87b74994ea53f3ae582f7b2f0b05b27f248f6aac01',1,'lagrange::scene']]],
+  ['exactmatchonly_12',['ExactMatchOnly',['../structlagrange_1_1io_1_1_save_options.html#a0499c692f6cd7738a8051378e29f122ca6fc92a44e2922b9f272a831ad7181ded',1,'lagrange::io::SaveOptions']]],
+  ['exterior_13',['Exterior',['../group__module-raycasting.html#gga11f6a306cbbe434415ce7498b22290e3ad9b3dceaf520ba1fa45c371c498c6baf',1,'lagrange::raycasting']]]
 ];

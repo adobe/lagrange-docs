@@ -8,5 +8,6 @@ var searchData=
   ['selectiontype_5',['SelectionType',['../classlagrange_1_1subdivision_1_1_interpolated_attributes.html#acffca3b33fddce63d3220bc7487e879d',1,'lagrange::subdivision::InterpolatedAttributes']]],
   ['semanticlabel_6',['SemanticLabel',['../group__module-primitive.html#gae521e500502eae3849d46dc92a5ab7fe',1,'lagrange::primitive']]],
   ['shouldbewritable_7',['ShouldBeWritable',['../namespacelagrange_1_1internal.html#a8131b5d272d562a69c79fbca67db5209',1,'lagrange::internal']]],
-  ['sign_8',['Sign',['../structlagrange_1_1volume_1_1_mesh_to_volume_options.html#ad870f3a2c3baacb65e34071ae73c66cb',1,'lagrange::volume::MeshToVolumeOptions']]]
+  ['sign_8',['Sign',['../structlagrange_1_1volume_1_1_mesh_to_volume_options.html#ad870f3a2c3baacb65e34071ae73c66cb',1,'lagrange::volume::MeshToVolumeOptions']]],
+  ['status_9',['Status',['../group__module-solver.html#ga67a0db04d321a74b7e7fcfd3f1a3f70b',1,'lagrange::solver']]]
 ];

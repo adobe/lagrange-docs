@@ -1,0 +1,106 @@
+lagrange.sampling
+=================
+
+.. py:module:: lagrange.sampling
+
+.. autoapi-nested-parse::
+
+   sampling module
+
+
+
+Exceptions
+----------
+
+.. autoapisummary::
+
+   lagrange.sampling.DensityError
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   lagrange.sampling.blue_noise_sample
+   lagrange.sampling.sample_blue_noise
+   lagrange.sampling.sample_epsilon
+   lagrange.sampling.sample_uniform
+   lagrange.sampling.uniform_sample
+
+
+Module Contents
+---------------
+
+.. py:exception:: DensityError
+
+   Bases: :py:obj:`Exception`
+
+
+   Common base class for all non-exit exceptions.
+
+
+.. py:function:: blue_noise_sample(mesh, num_samples, seed = 0, bias = 0.0, oversample_ratio = 8.0, rmax_factor = 4.0, density_attribute = None)
+
+   Deprecated alias for :func:`sample_blue_noise`.
+
+
+.. py:function:: sample_blue_noise(mesh, num_samples, seed = 0, bias = 0.0, oversample_ratio = 8.0, rmax_factor = 4.0, density_attribute = None)
+
+   Compute blue noise (Poisson disk) samples on a mesh.
+
+   :param mesh: Input triangle mesh
+   :param num_samples: Number of desired output samples
+   :param seed: Random seed
+   :param bias: Bias between 0 (prescribed density) and 1 (uniform density)
+   :param oversample_ratio: Oversampling ratio (increase for better quality)
+   :param rmax_factor: Neighborhood size ratio (increase for better quality)
+   :param density_attribute: Optional attribute name for per-facet or per-vertex density
+
+   :raises DensityError: If the density contains invalid values (non-finite, negative, or zero sum).
+
+   :return: A tuple of (samples, facet_indices, densities) where `samples` is a matrix of sampled points,
+       `facet_indices` is a vector of the source facets,
+       and `densities` is a vector of density values at each sample.
+
+
+.. py:function:: sample_epsilon(mesh, lfs_attribute, epsilon, seed = 0, max_failed_attempts = 1000, compute_barycentric = False, ensure_vertex_coverage = False)
+
+   Compute an epsilon sampling of a triangle mesh graded by a local feature size field.
+
+   Sampling aims for every surface point to lie within `epsilon * lfs` of some sample, where `lfs` is
+   the local feature size interpolated from the given per-vertex attribute. Sampling terminates after
+   `max_failed_attempts` consecutive rejected darts, so coverage is probabilistic, not strict; pass a
+   larger `max_failed_attempts` or set `ensure_vertex_coverage=True` for more complete coverage.
+   Sampling is denser where the feature size is small. The total number of samples is not specified;
+   it emerges from `epsilon` and the feature size field.
+
+   :param mesh: Input triangle mesh
+   :param lfs_attribute: Name of a per-vertex, single-channel, strictly-positive scalar attribute holding the local feature size
+   :param epsilon: Sampling density constant (strictly positive)
+   :param seed: Random seed
+   :param max_failed_attempts: Number of consecutive rejected darts before termination
+   :param compute_barycentric: Whether to also compute barycentric coordinates for each sample
+   :param ensure_vertex_coverage: Deterministically add any mesh vertex not covered within epsilon * lfs as a sample
+
+   :return: A tuple of (samples, facet_indices, barycentric) where `samples` is a matrix of sampled points,
+       `facet_indices` is a vector of the source facets of the samples, and `barycentric` is a matrix of
+       barycentric coordinates (one row per sample). `barycentric` is empty unless `compute_barycentric` is True.
+
+
+.. py:function:: sample_uniform(mesh, num_samples, seed = 0)
+
+   Compute uniform random samples on a mesh.
+
+   :param mesh: Input mesh
+   :param num_samples: Number of samples
+   :param seed: Random seed
+
+   :return: A pair of (samples, facet_indices) where `samples` is a matrix of sampled points, and `facet_indices` is a vector of the source facets of the samples.
+
+
+.. py:function:: uniform_sample(mesh, num_samples, seed = 0)
+
+   Deprecated alias for :func:`sample_uniform`.
+
+

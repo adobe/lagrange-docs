@@ -4,8 +4,8 @@ var searchData=
   ['facetcentroidoptions_1',['FacetCentroidOptions',['../structlagrange_1_1_facet_centroid_options.html',1,'lagrange']]],
   ['facetcircumcenteroptions_2',['FacetCircumcenterOptions',['../structlagrange_1_1_facet_circumcenter_options.html',1,'lagrange']]],
   ['facetinstancedata_3',['FacetInstanceData',['../structlagrange_1_1raycasting_1_1detail_1_1_facet_instance_data.html',1,'lagrange::raycasting::detail']]],
-  ['facetnormaloptions_4',['FacetNormalOptions',['../structlagrange_1_1_facet_normal_options.html',1,'lagrange']]],
-  ['facetstats_5',['FacetStats',['../structlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler_1_1_impl_1_1_facet_stats.html',1,'lagrange::raycasting::internal::OccludedFacetSampler::Impl']]],
+  ['facetinstancemeasures_4',['FacetInstanceMeasures',['../structlagrange_1_1raycasting_1_1_facet_instance_measures.html',1,'lagrange::raycasting']]],
+  ['facetnormaloptions_5',['FacetNormalOptions',['../structlagrange_1_1_facet_normal_options.html',1,'lagrange']]],
   ['facettriangle_6',['FacetTriangle',['../structlagrange_1_1raycasting_1_1detail_1_1_facet_triangle.html',1,'lagrange::raycasting::detail']]],
   ['facetvectorareaoptions_7',['FacetVectorAreaOptions',['../structlagrange_1_1_facet_vector_area_options.html',1,'lagrange']]],
   ['fastwindingnumber_8',['FastWindingNumber',['../classlagrange_1_1winding_1_1_fast_winding_number.html',1,'lagrange::winding']]],
@@ -25,5 +25,6 @@ var searchData=
   ['function_5fref_3c_20void_28index_20f_2c_20span_3c_20index_20_3e_20t_29_3e_22',['function_ref&lt; void(Index f, span&lt; Index &gt; t)&gt;',['../classlagrange_1_1function__ref.html',1,'lagrange']]],
   ['function_5fref_3c_20void_28index_20v_2c_20span_3c_20scalar_20_3e_20p_29_3e_23',['function_ref&lt; void(Index v, span&lt; Scalar &gt; p)&gt;',['../classlagrange_1_1function__ref.html',1,'lagrange']]],
   ['function_5fref_3c_20void_28scalar_2c_20index_2c_20const_20rowvectortype_20_26_29_3e_24',['function_ref&lt; void(Scalar, Index, const RowVectorType &amp;)&gt;',['../classlagrange_1_1function__ref.html',1,'lagrange']]],
-  ['function_5fref_3c_20void_28span_3c_20index_20_3e_20t_29_3e_25',['function_ref&lt; void(span&lt; Index &gt; t)&gt;',['../classlagrange_1_1function__ref.html',1,'lagrange']]]
+  ['function_5fref_3c_20void_28span_3c_20const_20uint8_5ft_20_3e_20keep_5fmask_2c_20span_3c_20const_20uint64_5ft_20_3e_20view_5findices_2c_20span_3c_20double_20_3e_20errors_29_3e_25',['function_ref&lt; void(span&lt; const uint8_t &gt; keep_mask, span&lt; const uint64_t &gt; view_indices, span&lt; double &gt; errors)&gt;',['../classlagrange_1_1function__ref.html',1,'lagrange']]],
+  ['function_5fref_3c_20void_28span_3c_20index_20_3e_20t_29_3e_26',['function_ref&lt; void(span&lt; Index &gt; t)&gt;',['../classlagrange_1_1function__ref.html',1,'lagrange']]]
 ];

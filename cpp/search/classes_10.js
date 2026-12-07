@@ -27,7 +27,7 @@ var searchData=
   ['scopedloglevel_24',['ScopedLogLevel',['../classlagrange_1_1_scoped_log_level.html',1,'lagrange']]],
   ['scopedtimer_25',['ScopedTimer',['../classlagrange_1_1_scoped_timer.html',1,'lagrange']]],
   ['seamedgesoptions_26',['SeamEdgesOptions',['../structlagrange_1_1_seam_edges_options.html',1,'lagrange']]],
-  ['seed_27',['Seed',['../structlagrange_1_1raycasting_1_1internal_1_1_occluded_facet_sampler_1_1_impl_1_1_adaptive_sampling_policy_1_1_seed.html',1,'lagrange::raycasting::internal::OccludedFacetSampler::Impl::AdaptiveSamplingPolicy']]],
+  ['seed_27',['Seed',['../structlagrange_1_1raycasting_1_1_occluded_facet_sampler_1_1_adaptive_sampling_policy_1_1_seed.html',1,'lagrange::raycasting::OccludedFacetSampler::AdaptiveSamplingPolicy']]],
   ['seedreservoir_28',['SeedReservoir',['../structlagrange_1_1raycasting_1_1detail_1_1_seed_reservoir.html',1,'lagrange::raycasting::detail']]],
   ['selected_29',['Selected',['../structlagrange_1_1ui_1_1_selected.html',1,'lagrange::ui']]],
   ['selectedevent_30',['SelectedEvent',['../structlagrange_1_1ui_1_1_selected_event.html',1,'lagrange::ui']]],

@@ -208,7 +208,7 @@ Module Contents
 
    .. py:method:: set_horizontal_fov_from_vertical_fov(vfov)
 
-      Set horizontal fov from vertical fov. Make sure aspect_ratio is set before calling this
+      Set horizontal field of view from vfov in radians, using the current aspect_ratio
 
 
 
@@ -230,14 +230,14 @@ Module Contents
       :type: float | None
 
 
-      Distance of the far clipping plane
+      Far clipping distance. None selects an infinite far plane for perspective cameras; orthographic cameras require a value
 
 
    .. py:property:: get_vertical_fov
       :type: float
 
 
-      Get the vertical field of view. Make sure aspect_ratio is set before calling this
+      Vertical field of view in radians, computed using the current aspect_ratio
 
 
    .. py:property:: horizontal_fov
@@ -251,7 +251,7 @@ Module Contents
       :type: Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=3, order='C')]
 
 
-      Camera look-at point
+      Look-at point in the containing node's coordinates, not a direction
 
 
    .. py:property:: name
@@ -293,7 +293,7 @@ Module Contents
       :type: Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=3, order='C')]
 
 
-      Camera up vector
+      Camera up vector in the containing node's coordinates
 
 
 .. py:class:: CameraList
@@ -464,6 +464,9 @@ Module Contents
 
 .. py:class:: Extensions
 
+   Named JSON-like scene extension values
+
+
    .. py:method:: __repr__()
 
 
@@ -471,17 +474,21 @@ Module Contents
       :type: dict[str, int | float | str | list | dict | bool]
 
 
-      Raw data stored in this extension as a dict
+      Dictionary of named extension values, recursively containing numbers, strings, lists, and string-keyed dictionaries. The getter returns a copy; assign the whole dictionary back to persist edits. None is not supported as a value
 
 
    .. py:property:: empty
       :type: bool
 
 
+      Whether both extension stores are empty
+
 
    .. py:property:: size
       :type: int
 
+
+      Number of JSON-like and C++ user-data extensions
 
 
 .. py:class:: FacetAllocationStrategy
@@ -503,14 +510,14 @@ Module Contents
       :value: 1
 
 
-      Allocate facet budget according to the mesh area in the scene.
+      Allocate facet budget in proportion to each mesh's maximum area over its transformed instances.
 
 
    .. py:attribute:: RelativeToNumFacets
       :value: 2
 
 
-      Allocate facet budget according to the number of facets.
+      Allocate facet budget in proportion to source mesh facet counts, ignoring instance counts.
 
 
    .. py:attribute:: Synchronized
@@ -568,7 +575,7 @@ Module Contents
       :type: Annotated[numpy.typing.NDArray, dict(order='C', device='cpu')]
 
 
-      Raw buffer of size (width * height * num_channels * num_bits_per_element / 8) bytes containing image data
+      Writable C-contiguous NumPy view of shape (height, width, num_channels). Assigning a 3D array copies its data and updates the dimensions and dtype. Supported dtypes are signed/unsigned 8-, 16-, 32-, and 64-bit integers, float32, and float64
 
 
    .. py:property:: dtype
@@ -745,14 +752,14 @@ Module Contents
       :type: float | None
 
 
-      Inner angle of a spot light's light cone. 2PI for point lights, undefined for directional lights
+      Inner angle of a spot light's light cone, in radians. 2PI for point lights, undefined for directional lights
 
 
    .. py:property:: angle_outer_cone
       :type: float | None
 
 
-      Outer angle of a spot light's light cone. 2PI for point lights, undefined for directional lights
+      Outer angle of a spot light's light cone, in radians. 2PI for point lights, undefined for directional lights
 
 
    .. py:property:: attenuation_constant
@@ -810,7 +817,7 @@ Module Contents
       :type: Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=3, order='C')]
 
 
-      Light direction
+      Light direction in the containing node's coordinates
 
 
    .. py:property:: extensions
@@ -866,7 +873,7 @@ Module Contents
       :type: Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=3, order='C')]
 
 
-      Light up vector
+      Light up vector in the containing node's coordinates
 
 
 .. py:class:: LightList
@@ -1071,7 +1078,9 @@ Module Contents
       :type: float
 
 
-      Normal scaling factor. normal = normalize(<sampled tex value> * 2 - 1) * vec3(scale, scale, 1)
+      normalize((2 * sample - 1) * (scale, scale, 1))
+
+      :type: Normal-map XY scaling factor, applied before normalization
 
 
    .. py:property:: normal_texture
@@ -1201,10 +1210,11 @@ Module Contents
       :type: Annotated[numpy.typing.NDArray[numpy.float64], dict(order='C', device='cpu')]
 
 
-      4x4 transformation matrix for this instance.
+      4x4 float64 affine matrix mapping mesh coordinates to world coordinates using
+      homogeneous column vectors.
 
-      The transformation matrix is stored in column-major order. Both row-major and column-major
-      input tensors are supported for setting the transform.
+      The getter returns a writable column-major NumPy view. Both row-major and column-major
+      dense input tensors are supported for setting the transform.
 
 
 .. py:class:: Node
@@ -1219,14 +1229,14 @@ Module Contents
       :type: ElementIdList
 
 
-      List of cameras contained in this node
+      Camera indices in scene.cameras attached to this node
 
 
    .. py:property:: children
       :type: ElementIdList
 
 
-      Children indices. May be empty
+      Child indices in scene.nodes. May be empty
 
 
    .. py:property:: extensions
@@ -1238,14 +1248,14 @@ Module Contents
       :type: ElementIdList
 
 
-      List of lights contained in this node
+      Light indices in scene.lights attached to this node
 
 
    .. py:property:: meshes
       :type: SceneMeshInstanceList
 
 
-      List of meshes contained in this node
+      Mesh instances attached to this node
 
 
    .. py:property:: name
@@ -1259,14 +1269,14 @@ Module Contents
       :type: int | None
 
 
-      Parent index. May be invalid if the node has no parent (e.g. the root)
+      Parent index in scene.nodes, or None if there is no parent. Setting this does not update the parent's children list
 
 
    .. py:property:: transform
       :type: Annotated[numpy.typing.NDArray[numpy.float32], dict(shape=(4, 4), order='F')]
 
 
-      Transform of the node, relative to its parent
+      4x4 float32 affine matrix mapping node coordinates to parent coordinates using homogeneous column vectors. The getter returns a writable column-major NumPy view
 
 
 .. py:class:: NodeList
@@ -1354,6 +1364,9 @@ Module Contents
 
 .. py:class:: RemeshingOptions
 
+   Options controlling how scene remeshing algorithms allocate work among source meshes
+
+
    .. py:property:: facet_allocation_strategy
       :type: FacetAllocationStrategy
 
@@ -1365,14 +1378,14 @@ Module Contents
       :type: int
 
 
-      Minimum amount of facets for meshes in the scene.
+      Minimum facet count per source mesh. The default unsigned-integer sentinel selects the backend-specific default
 
 
    .. py:property:: per_instance_importance
       :type: list[float]
 
 
-      Optional per-instance weights/importance. Must be > 0.
+      Optional positive per-instance importance weights. Leave empty for default behavior; otherwise provide one value per instance, ordered by mesh index and then local instance index.
 
 
    .. py:property:: uninstantiated_meshes_strategy
@@ -1392,22 +1405,23 @@ Module Contents
 
    .. py:method:: add(element)
 
-      Add an element to the scene.
+      Append an element to its corresponding scene list. Adding a node does not register it in root_nodes.
 
       :param element: The element to add to the scene. E.g. node, mesh, image, texture, material, light, camera, skeleton, or animation.
 
-      :returns: The id of the added element.
+      :returns: The zero-based index of the element in its corresponding list.
 
 
 
    .. py:method:: add_child(parent_id, child_id)
 
-      Add a child node to a parent node. The parent-child relationship will be updated for both nodes.
+      Append child_id to the parent's children and set the child's parent to parent_id.
 
-      :param parent_id: The parent node id.
-      :param child_id: The child node id.
+      This does not remove an existing parent-child link or update root_nodes; callers must keep the
+      hierarchy consistent and acyclic.
 
-      :returns: The id of the added child node.
+      :param parent_id: The parent index in scene.nodes.
+      :param child_id: The child index in scene.nodes.
 
 
 
@@ -1478,7 +1492,7 @@ Module Contents
       :type: ElementIdList
 
 
-      Root nodes. This is typically one. Must be at least one
+      Root node indices in scene.nodes. May be empty for an empty scene
 
 
    .. py:property:: skeletons
@@ -1507,7 +1521,7 @@ Module Contents
       :type: ElementIdList
 
 
-      Material indices in the scene.materials vector. This is typically a single material index. When a single mesh uses multiple materials, the AttributeName::material_id facet attribute should be defined.
+      Material indices in scene.materials. A mesh's single-channel ``material_id`` facet attribute indexes this list, not scene.materials directly. If absent, conversion assigns every facet to the first listed material, or no material if the list is empty.
 
 
    .. py:property:: mesh
@@ -1602,14 +1616,14 @@ Module Contents
 
 .. py:class:: SimpleScene3D
 
-   Simple scene container for instanced meshes
+   Flat 3D scene of meshes and their world-space instances; no materials or node hierarchy
 
 
    .. py:method:: add_instance(instance)
 
       Adds an instance to the scene.
 
-      :param instance: Mesh instance to add.
+      :param instance: Mesh instance to copy into the scene. Its mesh_index must reference an existing mesh.
 
       :return: Index of the newly added instance for its mesh.
 
@@ -1617,7 +1631,7 @@ Module Contents
 
    .. py:method:: add_mesh(mesh)
 
-      Adds a mesh to the scene.
+      Adds a mesh to the scene without creating any instances.
 
       :param mesh: Mesh to add.
 
@@ -1627,12 +1641,12 @@ Module Contents
 
    .. py:method:: get_instance(mesh_index, instance_index)
 
-      Gets a specific instance of a mesh.
+      Gets a copy of a specific instance of a mesh. Use ref_instance to modify the stored instance.
 
       :param mesh_index: Index of the mesh.
-      :param instance_index: Index of the instance for that mesh.
+      :param instance_index: Zero-based instance index local to that mesh, not a scene-wide index.
 
-      :return: The mesh instance.
+      :return: Copy of the mesh instance.
 
 
 
@@ -1656,13 +1670,29 @@ Module Contents
 
 
 
+   .. py:method:: ref_instance(mesh_index, instance_index)
+
+      Gets a mutable reference to a specific instance of a mesh.
+
+      Changes to the returned instance's transform update the instance stored in the scene. Do not change
+      its mesh_index: instances remain grouped by their original source mesh.
+      The reference keeps the scene alive and remains valid when meshes or instances are added or reserved.
+
+      :param mesh_index: Index of the mesh.
+      :param instance_index: Index of the instance for that mesh.
+
+      :return: Mutable reference to the mesh instance.
+
+
+
    .. py:method:: ref_mesh(mesh_index)
 
-      Gets a reference to the mesh at the specified index.
+      Gets a copy of the mesh at the specified index.
 
       :param mesh_index: Index of the mesh.
 
-      :return: Reference to the mesh.
+      :return: Copy-on-write copy of the mesh. Writable NumPy views may still share buffers with the
+          stored mesh; modifying such a view can affect both copies.
 
 
 
@@ -2194,7 +2224,11 @@ Module Contents
 
 .. py:function:: camera_transforms_from_scene(scene)
 
-   Extract view and projection transforms for every camera referenced by a node in the scene.
+   Extract camera transforms in scene.nodes order, then each node's cameras order.
+
+   View transforms map world space to camera space, ignoring node scale and shear. Projection
+   transforms map camera space to OpenGL-style clip space (NDC depth in [-1, 1]). Unreferenced
+   cameras are omitted; a camera referenced by multiple nodes produces multiple entries.
 
    :param scene: The input scene.
 
@@ -2203,28 +2237,27 @@ Module Contents
 
 .. py:function:: compute_global_node_transform(scene, node_idx)
 
-   Compute the global transform associated with a node.
+   Compute the 4x4 float32 transform mapping node coordinates to world coordinates.
 
-   :param scene: The input scene.
-   :param node_idx: The index of the target node.
+   :param scene: The input scene, with consistent, acyclic parent links.
+   :param node_idx: The index of the target node in scene.nodes.
 
-   :returns: The global transform of the target node, which is the combination of transforms from this node all the way to the root.
+   :returns: The product ``root.transform @ ... @ node.transform``, acting on homogeneous column vectors.
 
 
 .. py:function:: compute_mesh_weights(scene, facet_allocation_strategy = FacetAllocationStrategy.EvenSplit)
 
-   Computes mesh weights of a scene.
+   Compute one weight per source mesh, indexed by mesh_index.
 
-   :param scene: Input scene. Must contain at least one mesh. For
-       ``RelativeToMeshArea``, if the scene contains no instances (or only
-       degenerate transforms) the total transformed area is zero and all returned
-       weights are zero. For ``RelativeToNumFacets`` the total facet count must be
-       positive, otherwise the returned weights will contain non-finite values.
-   :param facet_allocation_strategy: Strategy used to compute the weights distribution. Defaults to
-       ``FacetAllocationStrategy.EvenSplit``. ``FacetAllocationStrategy.Synchronized``
-       is not supported by this function and will raise :class:`RuntimeError`.
+   EvenSplit gives each mesh equal weight. RelativeToMeshArea uses each mesh's maximum area
+   over its transformed instances, not the sum of instance areas; meshes without instances have
+   zero area. RelativeToNumFacets uses each source mesh's facet count, ignoring instances.
 
-   :return: Weights for each mesh of the scene that sum to unity, each in [0, 1].
+   :param scene: Input scene. An empty scene returns an empty list.
+   :param facet_allocation_strategy: Weighting strategy. Synchronized is unsupported and raises RuntimeError.
+
+   :return: Nonnegative weights summing to one, or all zeros when the total area or facet count
+       is zero for the corresponding strategy.
 
 
 .. py:function:: filter_instances(scene, keep)
@@ -2233,7 +2266,8 @@ Module Contents
    returns True. Meshes with no remaining instances are dropped; mesh indices are compacted.
 
    :param scene: Input scene.
-   :param keep:  Callable ``(mesh_index, instance_index) -> bool``.
+   :param keep: Callable ``(mesh_index, instance_index) -> bool`` using input scene indices; the
+       instance index is local to its mesh. Retained meshes and instances keep their relative order.
 
    :return: Filtered scene.
 
@@ -2251,7 +2285,7 @@ Module Contents
 
    Converts a single mesh into a simple scene with a single identity instance of the input mesh.
 
-   :param mesh: Input mesh to convert.
+   :param mesh: Input 3D mesh to convert.
 
    :return: Simple scene containing the input mesh.
 
@@ -2269,7 +2303,7 @@ Module Contents
 
    Converts a list of meshes into a simple scene with a single identity instance of each input mesh.
 
-   :param meshes: Input meshes to convert.
+   :param meshes: Input 3D meshes to convert.
 
    :return: Simple scene containing the input meshes.
 
@@ -2284,7 +2318,8 @@ Module Contents
    :param reorient: If enabled, flip facets and reorient attributes for instances with a negative-determinant transform.
    :param preserve_attributes: Preserve shared attributes and map them to the output mesh.
 
-   :return: Concatenated mesh.
+   :return: Concatenated world-space mesh, excluding uninstantiated meshes. With preserve_attributes,
+       the material_id facet attribute uses global scene.materials indices (invalid_index for no material).
 
 
 .. py:function:: scene_to_meshes(scene, *, normalize_normals = True, normalize_tangents_bitangents = True, reorient = False)
@@ -2296,7 +2331,9 @@ Module Contents
    :param normalize_tangents_bitangents: If enabled, tangents and bitangents are normalized after transformation.
    :param reorient: If enabled, flip facets and reorient attributes for instances with a negative-determinant transform.
 
-   :return: List of transformed meshes.
+   :return: One world-space mesh per instance, in scene.nodes order and then node.meshes order.
+       Uninstantiated meshes are omitted. Each mesh has a material_id facet attribute with global
+       scene.materials indices (invalid_index for no material).
 
 
 .. py:function:: scene_to_meshes_and_materials(scene, *, normalize_normals = True, normalize_tangents_bitangents = True, reorient = False)
@@ -2305,14 +2342,23 @@ Module Contents
 
    Each output mesh also carries a ``material_id`` facet attribute holding the global scene material
    index used by each facet, so the facet-to-material assignment is preserved even when a single mesh
-   uses multiple materials. Facets with no associated material are marked with ``invalid_index``.
+   uses multiple materials. Facets with no associated material, invalid local material slots, or
+   out-of-range scene material IDs are marked with ``invalid_index``. If the source mesh has no
+   ``material_id`` attribute, every facet uses the first listed material, or no material if none is listed.
 
    :param scene: Scene to convert.
    :param normalize_normals: If enabled, normals are normalized after transformation.
    :param normalize_tangents_bitangents: If enabled, tangents and bitangents are normalized after transformation.
    :param reorient: If enabled, flip facets and reorient attributes for instances with a negative-determinant transform.
 
-   :return: List of meshes with transforms applied and a list of material IDs.
+   :return: A tuple ``(meshes, material_ids)``. ``meshes`` contains one globally transformed mesh per
+       scene mesh instance, in scene.nodes order and then node.meshes order; uninstantiated meshes
+       are omitted. ``material_ids`` is a list of lists of integers, with one entry per output
+       mesh: ``material_ids[i]`` is an unchanged copy of the instance's material-ID list for
+       ``meshes[i]``. IDs refer to ``scene.materials``; material objects are not returned. The lists
+       are not deduplicated or validated and may contain invalid IDs or materials unused by any facet.
+       For exact facet-to-material assignments, use each mesh's ``material_id`` facet attribute, whose values index
+       ``scene.materials`` directly, not ``material_ids[i]``.
 
 
 .. py:function:: scene_to_simple_scene(scene)
@@ -2351,7 +2397,8 @@ Module Contents
    :param normalize_tangents_bitangents: If enabled, tangents and bitangents are normalized after transformation.
    :param reorient: If enabled, flip facets and reorient attributes for instances with a negative-determinant transform.
 
-   :return: List of transformed meshes.
+   :return: One world-space mesh per instance, ordered by mesh index and then local instance index.
+       Meshes without instances are omitted.
 
 
 .. py:function:: simple_scene_to_scene(simple_scene)
@@ -2359,8 +2406,8 @@ Module Contents
    Converts a SimpleScene into a Scene.
 
    Each mesh instance in the SimpleScene becomes a node in the Scene with the instance
-   transform. All nodes are direct children of a single root node. Meshes are copied
-   by index.
+   transform, converted to float32. All instance nodes are direct children of a single root node.
+   Meshes are copied by index, including meshes without instances; no materials are created.
 
    :param simple_scene: Input simple scene to convert.
 

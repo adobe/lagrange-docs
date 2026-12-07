@@ -220,6 +220,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>enable_fpe</b> ()</td
 void&#160;</td><td class="memItemRight" valign="bottom"><b>disable_fpe</b> ()</td></tr>
 <tr class="memdesc:gabe7e2f24aa07f2b2e38829ef368a0f59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disable previously-enabled fpe. <br /></td></tr>
 <tr class="separator:gabe7e2f24aa07f2b2e38829ef368a0f59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaf18c809b5aa17e77ceca379365c58e79" id="r_gaf18c809b5aa17e77ceca379365c58e79"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaf18c809b5aa17e77ceca379365c58e79">with_fpe</a> (<a class="el" href="classlagrange_1_1function__ref.html">function_ref</a>&lt; void()&gt; func)</td></tr>
+<tr class="memdesc:gaf18c809b5aa17e77ceca379365c58e79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run a function with floating-point exceptions enabled, including on the TBB worker threads it uses, then restore the previous floating-point environment (also if the function throws).  <br /></td></tr>
+<tr class="separator:gaf18c809b5aa17e77ceca379365c58e79"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga626fd0cc926eb83e8adb607687c3c8e2" id="r_ga626fd0cc926eb83e8adb607687c3c8e2"><td class="memTemplParams" colspan="2"><a id="ga626fd0cc926eb83e8adb607687c3c8e2" name="ga626fd0cc926eb83e8adb607687c3c8e2"></a>
 template&lt;typename R, typename... Args&gt; </td></tr>
 <tr class="memitem:ga626fd0cc926eb83e8adb607687c3c8e2"><td class="memTemplItemLeft" align="right" valign="top">constexpr void&#160;</td><td class="memTemplItemRight" valign="bottom"><b>swap</b> (<a class="el" href="classlagrange_1_1function__ref.html">function_ref</a>&lt; R(Args...)&gt; &amp;lhs, <a class="el" href="classlagrange_1_1function__ref.html">function_ref</a>&lt; R(Args...)&gt; &amp;rhs) noexcept</td></tr>
@@ -343,6 +346,34 @@ template&lt;typename T&gt; </div>
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="gaf18c809b5aa17e77ceca379365c58e79" name="gaf18c809b5aa17e77ceca379365c58e79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf18c809b5aa17e77ceca379365c58e79">&#9670;&#160;</a></span>with_fpe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void with_fpe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classlagrange_1_1function__ref.html">function_ref</a>&lt; void()&gt;</td>          <td class="paramname"><span class="paramname"><em>func</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;lagrange/utils/fpe.h&gt;</code></p>
+
+<p>Run a function with floating-point exceptions enabled, including on the TBB worker threads it uses, then restore the previous floating-point environment (also if the function throws). </p>
+<p>Unlike calling enable_fpe() and disable_fpe() around the code, the traps do not leak into TBB tasks run after this call, and traps that were already enabled stay enabled.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">func</td><td>Function to run with floating-point exceptions enabled. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="gabc213e8639504f32e944828c1634d13e" name="gabc213e8639504f32e944828c1634d13e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gabc213e8639504f32e944828c1634d13e">&#9670;&#160;</a></span>hash_combine()</h2>
 
@@ -991,7 +1022,7 @@ template&lt;typename T&gt; </div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

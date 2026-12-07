@@ -30,17 +30,52 @@ var group__module_raycasting =
     [ "OccludedFacetSamplerOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html", [
       [ "adaptive", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html#abb340bea3a4d57ec3a5daa6bc1d6ecba", null ],
       [ "size_influence", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html#a21cbe997171f6bd6cf609654eb309e45", null ],
-      [ "threshold", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html#afcfbedec6ebde62c6a091ce335836ef1", null ],
-      [ "confidence", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html#a7619dbfb4848e968def6ecee4c0ecb24", null ]
+      [ "max_visibility_threshold", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html#ad8c98cc73d232c563bfa868a0f0695fc", null ],
+      [ "confidence", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html#a7619dbfb4848e968def6ecee4c0ecb24", null ],
+      [ "num_rays", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html#a33e86a40d7b095182af1c99e7e78e509", null ],
+      [ "batch_size", "structlagrange_1_1raycasting_1_1_occluded_facet_sampler_options.html#ab6eac282097305a7910913b7e171d924", null ]
     ] ],
-    [ "OccludedFacetEstimateOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_estimate_options.html", [
-      [ "num_rays", "structlagrange_1_1raycasting_1_1_occluded_facet_estimate_options.html#a33e86a40d7b095182af1c99e7e78e509", null ],
-      [ "batch_size", "structlagrange_1_1raycasting_1_1_occluded_facet_estimate_options.html#ab6eac282097305a7910913b7e171d924", null ]
+    [ "OccludedFacetFilterOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_filter_options.html", [
+      [ "visibility_threshold", "structlagrange_1_1raycasting_1_1_occluded_facet_filter_options.html#a371be43ef05237ac1aa4694fd95305ad", null ],
+      [ "graphcut_smoothness", "structlagrange_1_1raycasting_1_1_occluded_facet_filter_options.html#a0f98e566f4b62c4998474083423e55d3", null ],
+      [ "instancing", "structlagrange_1_1raycasting_1_1_occluded_facet_filter_options.html#a60d308788e0732509735b2cb71ec834c", null ],
+      [ "visibility_attribute_name", "structlagrange_1_1raycasting_1_1_occluded_facet_filter_options.html#aea606fdf2fdc83fc519a435443a77e88", null ],
+      [ "keep_attribute_name", "structlagrange_1_1raycasting_1_1_occluded_facet_filter_options.html#a40fc66e6248d1545363d504fb246d996", null ]
+    ] ],
+    [ "OccludedFacetViewErrorOptions", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options.html", [
+      [ "max_view_error", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options.html#a0f3fae00dc4d9aedb757c37d5dd8a02c", null ],
+      [ "graphcut_smoothness_candidates", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options.html#a0622bd9cd4bc4c3fd2aee133ad5a832f", null ],
+      [ "num_threshold_iterations", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options.html#adec8bdaf63fae284fe5b22db1193f9c2", null ],
+      [ "num_refinement_iterations", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options.html#a4dc1d50ac0b7aa02d7994772548ad4bb", null ],
+      [ "num_views", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options.html#af2aded673a46d599360e398b2721a651", null ],
+      [ "smoothness_tradeoff", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_options.html#aed430673cc93b5f443060450292d7cd7", null ]
+    ] ],
+    [ "OccludedFacetViewErrorResult", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html", [
+      [ "graphcut_smoothness", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html#a8bd3637e45aed255d429f4f186214b50", null ],
+      [ "threshold", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html#afcfbedec6ebde62c6a091ce335836ef1", null ],
+      [ "removed_fraction", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html#a96a69d747eac27d6b299670178b8cb60", null ],
+      [ "num_isolated_facets", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html#a53713373687375adba5c979b9e14a523", null ],
+      [ "worst_view_error", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html#a596bd2e3a42e809a8bab5391f4cc504c", null ],
+      [ "within_error_budget", "structlagrange_1_1raycasting_1_1_occluded_facet_view_error_result.html#aa3bf671936d43d86b527910bb4e5bc23", null ]
+    ] ],
+    [ "OccludedFacetsFilter< Scalar, Index >", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html", [
+      [ "Impl", "structlagrange_1_1raycasting_1_1_occluded_facets_filter_1_1_impl.html", [
+        [ "OccludedFacetsFilter", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#ab547ecc264f7123aa23c99928d12a9c6", null ],
+        [ "estimate_visibility", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#a021c495e176768150595a8913a33b793", null ],
+        [ "apply", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#ab01ec30c16e8d24d50047c667837d9ce", null ],
+        [ "apply_with_view_error", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#adabf054c83fa1ac256136b7e2b3cc0d1", null ],
+        [ "get_max_visibility_threshold", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#a89eff0eae73b8af02c1ddefa74b25ec3", null ]
+      ] ],
+      [ "OccludedFacetsFilter", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#ab547ecc264f7123aa23c99928d12a9c6", null ],
+      [ "estimate_visibility", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#a021c495e176768150595a8913a33b793", null ],
+      [ "apply", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#ab01ec30c16e8d24d50047c667837d9ce", null ],
+      [ "apply_with_view_error", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#adabf054c83fa1ac256136b7e2b3cc0d1", null ],
+      [ "get_max_visibility_threshold", "classlagrange_1_1raycasting_1_1_occluded_facets_filter.html#a89eff0eae73b8af02c1ddefa74b25ec3", null ]
     ] ],
     [ "RemoveOccludedFacetsOptions", "structlagrange_1_1raycasting_1_1_remove_occluded_facets_options.html", [
       [ "sampler_options", "structlagrange_1_1raycasting_1_1_remove_occluded_facets_options.html#afea7d65f42d053e40178e3d86118e3f9", null ],
-      [ "estimate_options", "structlagrange_1_1raycasting_1_1_remove_occluded_facets_options.html#a063e50339d5bef342231139c4f04c99d", null ],
-      [ "instancing", "structlagrange_1_1raycasting_1_1_remove_occluded_facets_options.html#a60d308788e0732509735b2cb71ec834c", null ]
+      [ "instancing", "structlagrange_1_1raycasting_1_1_remove_occluded_facets_options.html#a60d308788e0732509735b2cb71ec834c", null ],
+      [ "graphcut_smoothness", "structlagrange_1_1raycasting_1_1_remove_occluded_facets_options.html#a0f98e566f4b62c4998474083423e55d3", null ]
     ] ],
     [ "OccludedInstanceSamplerOptions", "structlagrange_1_1raycasting_1_1_occluded_instance_sampler_options.html", [
       [ "threshold", "structlagrange_1_1raycasting_1_1_occluded_instance_sampler_options.html#afcfbedec6ebde62c6a091ce335836ef1", null ],
@@ -56,6 +91,7 @@ var group__module_raycasting =
       [ "sampler_options", "structlagrange_1_1raycasting_1_1_remove_occluded_instances_options.html#a2cf08d456fbb8838f4ea8931d3f4c98c", null ],
       [ "estimate_options", "structlagrange_1_1raycasting_1_1_remove_occluded_instances_options.html#a1f0a8c1069d05e645267fb466732418d", null ]
     ] ],
+    [ "RenderErrorEvaluator", "group__module-raycasting.html#ga6d1d46141dcc3035910ed842bbc07345", null ],
     [ "RayDirectionMode", "group__module-raycasting.html#ga11f6a306cbbe434415ce7498b22290e3", [
       [ "Interior", "group__module-raycasting.html#gga11f6a306cbbe434415ce7498b22290e3aebbcc9b3b8fc5c7d79d0126910b82a69", null ],
       [ "Exterior", "group__module-raycasting.html#gga11f6a306cbbe434415ce7498b22290e3ad9b3dceaf520ba1fa45c371c498c6baf", null ],
@@ -71,8 +107,9 @@ var group__module_raycasting =
     [ "project_closest_point", "group__module-raycasting.html#ga929807d1b87df4b8ad8f977e84a9bc04", null ],
     [ "project_closest_vertex", "group__module-raycasting.html#gaf5e54427a1d06af9caab5e9038c13d30", null ],
     [ "project_directional", "group__module-raycasting.html#gacdb81582cefe8f730daa8f6595a2ae76", null ],
-    [ "estimate_occluded_facet_measures", "group__module-raycasting.html#ga29aa56b2bae035ed56ef4cba2b7e1330", null ],
+    [ "estimate_facet_visibility", "group__module-raycasting.html#ga098073e26f0c6f3cb52a004b552789eb", null ],
     [ "remove_occluded_facets", "group__module-raycasting.html#ga8b1ca387513f44310588d34ca3d14c96", null ],
+    [ "remove_occluded_facets_with_view_error", "group__module-raycasting.html#ga63f24244e829679fc1a57a2d4f482704", null ],
     [ "estimate_occluded_instance_measures", "group__module-raycasting.html#ga41da80ba79566400557064400c8ed016", null ],
     [ "remove_occluded_instances", "group__module-raycasting.html#ga710b748c11348a1bd76157aa55d6d084", null ],
     [ "estimate_occluded_instances", "group__module-raycasting.html#gabd6c3a8a7b8e4b19a84d8d0139a420e6", null ],

@@ -127,7 +127,7 @@ $(function(){initNavTree('structlagrange_1_1scene_1_1_mesh_instance.html',''); i
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="#pub-static-attribs">Static Public Attributes</a> &#124;
 <a href="structlagrange_1_1scene_1_1_mesh_instance-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">MeshInstance&lt; Scalar, Index, Dimension &gt; Struct Template Reference</div></div>
+  <div class="headertitle"><div class="title">MeshInstance&lt; Scalar, Index, Dimension &gt; Struct Template Reference<div class="ingroups"><a class="el" href="group__module-scene.html">Scene Module</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -145,13 +145,12 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>AffineTransform</b> 
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a4b8c10b968567324a6129398346445f7" id="r_a4b8c10b968567324a6129398346445f7"><td class="memItemLeft" align="right" valign="top"><a id="a4b8c10b968567324a6129398346445f7" name="a4b8c10b968567324a6129398346445f7"></a>
-Index&#160;</td><td class="memItemRight" valign="bottom"><b>mesh_index</b> = <a class="el" href="group__group-utils-misc.html#ga6c3e5aabde25a440beb7fc174ab081df">invalid</a>&lt;Index&gt;()</td></tr>
-<tr class="memdesc:a4b8c10b968567324a6129398346445f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the source mesh in the scene. <br /></td></tr>
+<tr class="memitem:a4b8c10b968567324a6129398346445f7" id="r_a4b8c10b968567324a6129398346445f7"><td class="memItemLeft" align="right" valign="top">Index&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b8c10b968567324a6129398346445f7">mesh_index</a> = <a class="el" href="group__group-utils-misc.html#ga6c3e5aabde25a440beb7fc174ab081df">invalid</a>&lt;Index&gt;()</td></tr>
+<tr class="memdesc:a4b8c10b968567324a6129398346445f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the source mesh in the owning SimpleScene.  <br /></td></tr>
 <tr class="separator:a4b8c10b968567324a6129398346445f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abbd6ccea530a2fa33fb91927d25eee36" id="r_abbd6ccea530a2fa33fb91927d25eee36"><td class="memItemLeft" align="right" valign="top"><a id="abbd6ccea530a2fa33fb91927d25eee36" name="abbd6ccea530a2fa33fb91927d25eee36"></a>
 <a class="el" href="#ac5ad9a8ebae5ec9d5efaf22c7f5a8c50">AffineTransform</a>&#160;</td><td class="memItemRight" valign="bottom"><b>transform</b> = AffineTransform::Identity()</td></tr>
-<tr class="memdesc:abbd6ccea530a2fa33fb91927d25eee36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instance transformation. <br /></td></tr>
+<tr class="memdesc:abbd6ccea530a2fa33fb91927d25eee36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps source-mesh coordinates to scene coordinates; there is no transform hierarchy. <br /></td></tr>
 <tr class="separator:abbd6ccea530a2fa33fb91927d25eee36"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a5f37b178e8aae71d30389cf9f683cb" id="r_a2a5f37b178e8aae71d30389cf9f683cb"><td class="memItemLeft" align="right" valign="top"><a id="a2a5f37b178e8aae71d30389cf9f683cb" name="a2a5f37b178e8aae71d30389cf9f683cb"></a>
 std::any&#160;</td><td class="memItemRight" valign="bottom"><b>user_data</b> = {}</td></tr>
@@ -176,7 +175,27 @@ struct lagrange::scene::MeshInstance&lt; Scalar, Index, Dimension &gt;</div><p>A
   </table>
   </dd>
 </dl>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a4b8c10b968567324a6129398346445f7" name="a4b8c10b968567324a6129398346445f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b8c10b968567324a6129398346445f7">&#9670;&#160;</a></span>mesh_index</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="group__group-surfacemesh-attr.html#gga5a2f28c8b9e2f8fce6e70b2418c46e45af60357a8d17e45793298323f1b372a74">Scalar</a>, typename Index, size_t Dimension = 3&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Index mesh_index = <a class="el" href="group__group-utils-misc.html#ga6c3e5aabde25a440beb7fc174ab081df">invalid</a>&lt;Index&gt;()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Index of the source mesh in the owning SimpleScene. </p>
+<p>Must identify an existing mesh when passed to SimpleScene::add_instance(); do not change it through ref_instance(). </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li>lagrange/scene/<a class="el" href="_simple_scene_8h_source.html">SimpleScene.h</a></li>
 </ul>
 </div><!-- contents -->
@@ -185,7 +204,7 @@ struct lagrange::scene::MeshInstance&lt; Scalar, Index, Dimension &gt;</div><p>A
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacelagrange.html">lagrange</a></li><li class="navelem"><b>scene</b></li><li class="navelem"><a class="el" href="structlagrange_1_1scene_1_1_mesh_instance.html">MeshInstance</a></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>

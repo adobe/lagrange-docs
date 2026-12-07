@@ -192,12 +192,12 @@ $(function(){initNavTree('testing_2include_2lagrange_2testing_2common_8h_source.
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>LA_TESTING_API fs::path get_data_folder(<span class="keyword">const</span> fs::path&amp; relative_path);</div>
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>LA_TESTING_API fs::path get_test_output_path(<span class="keyword">const</span> fs::path&amp; relative_path);</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="preprocessor">#ifdef LAGRANGE_ENABLE_LEGACY_FUNCTIONS</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="preprocessor">#ifdef LAGRANGE_ENABLE_LEGACY_FUNCTIONS</span></div>
 <div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> MeshType&gt;</div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>std::unique_ptr&lt;MeshType&gt; load_mesh(<span class="keyword">const</span> fs::path&amp; relative_path)</div>
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>{</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keyword">auto</span> result = <a class="code hl_function" href="namespacelagrange_1_1io.html#a8606d6ccb4929c6235b3ef15991d5326">lagrange::io::load_mesh&lt;MeshType&gt;</a>(get_data_path(relative_path));</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keyword">auto</span> result = <a class="code hl_function" href="group__module-io.html#ga8606d6ccb4929c6235b3ef15991d5326">lagrange::io::load_mesh&lt;MeshType&gt;</a>(get_data_path(relative_path));</div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    REQUIRE(result);</div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordflow">return</span> result;</div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>}</div>
@@ -212,7 +212,7 @@ $(function(){initNavTree('testing_2include_2lagrange_2testing_2common_8h_source.
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    REQUIRE(lagrange::fs::exists(full_path));</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    io::LoadOptions options;</div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    options.quiet = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="namespacelagrange_1_1io.html#a8606d6ccb4929c6235b3ef15991d5326">lagrange::io::load_mesh&lt;SurfaceMesh&lt;Scalar, Index&gt;</a>&gt;(full_path, options);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="group__module-io.html#ga8606d6ccb4929c6235b3ef15991d5326">lagrange::io::load_mesh&lt;SurfaceMesh&lt;Scalar, Index&gt;</a>&gt;(full_path, options);</div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>}</div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>LA_TESTING_API <span class="keywordtype">void</span> setup_mkl_reproducibility();</div>
@@ -221,7 +221,7 @@ $(function(){initNavTree('testing_2include_2lagrange_2testing_2common_8h_source.
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>} <span class="comment">// namespace testing</span></div>
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>} <span class="comment">// namespace lagrange</span></div>
-<div class="ttc" id="anamespacelagrange_1_1io_html_a8606d6ccb4929c6235b3ef15991d5326"><div class="ttname"><a href="namespacelagrange_1_1io.html#a8606d6ccb4929c6235b3ef15991d5326">lagrange::io::load_mesh</a></div><div class="ttdeci">MeshType load_mesh(std::istream &amp;input_stream, const LoadOptions &amp;options={})</div><div class="ttdoc">Load a mesh from a stream.</div><div class="ttdef"><b>Definition</b> load_mesh.cpp:40</div></div>
+<div class="ttc" id="agroup__module-io_html_ga8606d6ccb4929c6235b3ef15991d5326"><div class="ttname"><a href="group__module-io.html#ga8606d6ccb4929c6235b3ef15991d5326">lagrange::io::load_mesh</a></div><div class="ttdeci">MeshType load_mesh(std::istream &amp;input_stream, const LoadOptions &amp;options={})</div><div class="ttdoc">Load a mesh from a stream.</div><div class="ttdef"><b>Definition</b> load_mesh.cpp:40</div></div>
 <div class="ttc" id="anamespacelagrange_html"><div class="ttname"><a href="namespacelagrange.html">lagrange</a></div><div class="ttdoc">Main namespace for Lagrange.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
@@ -229,7 +229,7 @@ $(function(){initNavTree('testing_2include_2lagrange_2testing_2common_8h_source.
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_3c7b96bdcc8bbb02267a81803c23c523.html">lagrange</a></li><li class="navelem"><a class="el" href="dir_18eea61d80da8821479e0bc4f5a5eab2.html">testing</a></li><li class="navelem"><b>common.h</b></li>
-    <li class="footer">Generated on Wed Nov 4 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
+    <li class="footer">Generated on Mon Dec 7 2026 for Lagrange by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>
 </body>
